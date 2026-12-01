@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --border-color: #e2e8f0;
+}
+
+.dark {
+  --bg-app: #0b1020;
+  --bg-surface: #131a2e;
+  --bg-elevated: #1a2340;
+  --border-color: #26304f;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}

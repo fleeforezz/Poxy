@@ -1,0 +1,215 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Terminal as XTerm } from '@xterm/xterm';
+import { FitAddon } from '@xterm/addon-fit';
+import '@xterm/xterm/css/xterm.css';
+import { Maximize2, RefreshCw, Terminal, Trash2 } from 'lucide-react';
+import { vpsApi } from '@/api/vps';
+import { extractErrorMessage } from '@/api/client';
+
+interface VpsConsoleProps {
+  vpsId: string;
+  running: boolean;
+}
+
+type ConnState = 'idle' | 'connecting' | 'connected' | 'disconnected' | 'error';
+
+const MAX_HISTORY_CHARS = 32_000;
+
+export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const termRef = useRef<XTerm | null>(null);
+  const fitRef = useRef<FitAddon | null>(null);
+  const wsRef = useRef<WebSocket | null>(null);
+  const pingRef = useRef<number | null>(null);
+  const historyRef = useRef<string>('');
+  const [state, setState] = useState<ConnState>('idle');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const storageKey = `poxy_console_buf_${vpsId}`;
+
+  const cleanup = useCallback(() => {
+    if (pingRef.current !== null) {
+      window.clearInterval(pingRef.current);
+      pingRef.current = null;
+    }
+    if (wsRef.current) {
+      wsRef.current.close();
+      wsRef.current = null;
+    }
+    if (termRef.current) {
+      termRef.current.dispose();
+      termRef.current = null;
+    }
+    fitRef.current = null;
+  }, []);
+
+  const connect = useCallback(async () => {
+    if (!running || !containerRef.current) return;
+    cleanup();
+    setState('connecting');
+    setErrorMsg(null);
+
+    const term = new XTerm({
+      cursorBlink: true,
+      scrollback: 5000,
+      fontFamily: '"JetBrains Mono", monospace',
+      fontSize: 13,
+      theme: {
+        background: '#0b1020',
+        foreground: '#e6eaf5',
+        cursor: '#22d3ee',
+      },
+    });
+    const fitAddon = new FitAddon();
+    term.loadAddon(fitAddon);
+    term.open(containerRef.current);
+    fitAddon.fit();
+
+    // Khôi phục lịch sử màn hình trước khi reload (nếu có)
+    const saved = sessionStorage.getItem(storageKey) ?? '';
+    historyRef.current = saved;
+    if (saved) {
+      term.write(saved);
+      term.write('\r\n\x1b[90m--- Khôi phục lịch sử phiên trước ---\x1b[0m\r\n');
+    }
+    term.focus();
+
+    termRef.current = term;
+    fitRef.current = fitAddon;
+
+    try {
+      const ticket = await vpsApi.consoleTicket(vpsId);
+      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+      const wsBase = apiBase.replace(/^https:\/\//, 'wss://').replace(/^http:\/\//, 'ws://').replace(/\/+$/, '');
+      const ws = new WebSocket(`${wsBase}${ticket.wsPath}`);
+      wsRef.current = ws;
+
+      ws.onopen = () => {
+        setState('connected');
+        fitAddon.fit();
+        ws.send(JSON.stringify({ type: 'resize', cols: term.cols, rows: term.rows }));
+        pingRef.current = window.setInterval(() => {
+          if (ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: 'ping' }));
+          }
+        }, 25000);
+      };
+
+      ws.onmessage = (ev) => {
+        if (typeof ev.data === 'string') {
+          term.write(ev.data);
+          const next = historyRef.current + ev.data;
+          historyRef.current = next.length > MAX_HISTORY_CHARS ? next.slice(-MAX_HISTORY_CHARS) : next;
+          sessionStorage.setItem(storageKey, historyRef.current);
+        }
+      };
+
+      ws.onerror = () => {
+        setState('error');
+        setErrorMsg('Lỗi kết nối Terminal tới Proxmox.');
+      };
+
+      ws.onclose = (ev) => {
+        if (pingRef.current !== null) {
+          window.clearInterval(pingRef.current);
+          pingRef.current = null;
+        }
+        setState(ev.wasClean ? 'disconnected' : 'error');
+        if (!ev.wasClean && ev.reason) {
+          setErrorMsg(ev.reason);
+        }
+      };
+
+      term.onData((data) => {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(JSON.stringify({ type: 'input', data }));
+        }
+      });
+
+      term.onResize(({ cols, rows }) => {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(JSON.stringify({ type: 'resize', cols, rows }));
+        }
+      });
+    } catch (err) {
+      setState('error');
+      setErrorMsg(extractErrorMessage(err, 'Không lấy được vé Console'));
+    }
+  }, [cleanup, running, storageKey, vpsId]);
+
+  useEffect(() => {
+    if (running) {
+      void connect();
+    } else {
+      cleanup();
+      setState('idle');
+    }
+    return () => cleanup();
+  }, [cleanup, connect, running]);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new ResizeObserver(() => {
+      fitRef.current?.fit();
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!running) {
+    return (
+      <div className="rounded-xl border border-border bg-surface p-10 text-center text-sm text-slate-500">
+        VPS đang tắt — Hãy bật máy để sử dụng Terminal Console.
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3 rounded-xl border border-border bg-surface p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs">
+          <Terminal className="h-4 w-4 text-primary-500" />
+          <span className="font-medium">
+            {state === 'connecting' && 'Đang kết nối Terminal...'}
+            {state === 'connected' && 'Đã kết nối Serial Terminal (xterm.js)'}
+            {state === 'disconnected' && 'Đã ngắt kết nối'}
+            {state === 'error' && (errorMsg || 'Lỗi kết nối')}
+            {state === 'idle' && 'Sẵn sàng'}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              historyRef.current = '';
+              sessionStorage.removeItem(storageKey);
+              termRef.current?.clear();
+            }}
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <Trash2 className="h-3.5 w-3.5" /> Xóa lịch sử
+          </button>
+          <button
+            type="button"
+            onClick={() => void containerRef.current?.requestFullscreen()}
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <Maximize2 className="h-3.5 w-3.5" /> Toàn màn hình
+          </button>
+          <button
+            type="button"
+            onClick={() => void connect()}
+            className="inline-flex h-8 items-center gap-1 rounded-lg bg-primary-500 px-3 text-xs font-medium text-white hover:bg-primary-600"
+          >
+            <RefreshCw className="h-3.5 w-3.5" /> Kết nối lại
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={containerRef}
+        className="h-[520px] w-full overflow-hidden rounded-lg border border-border bg-[#0b1020] p-2"
+      />
+    </div>
+  );
+}

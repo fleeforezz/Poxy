@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Eye, EyeOff } from 'lucide-react';
+import { authApi } from '@/api/auth';
+import { extractErrorMessage } from '@/api/client';
+import { useAuthStore } from '@/stores/auth.store';
+import { useUiStore } from '@/stores/ui.store';
+
+const schema = z.object({
+  email: z.string().email('Email không hợp lệ'),
+  password: z.string().min(1, 'Vui lòng nhập mật khẩu'),
+});
+type FormData = z.infer<typeof schema>;
+
+export function LoginPage() {
+  const [showPw, setShowPw] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const setSession = useAuthStore((s) => s.setSession);
+  const pushToast = useUiStore((s) => s.pushToast);
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormData>({ resolver: zodResolver(schema) });
+
+  const onSubmit = async (data: FormData) => {
+    setServerError(null);
+    try {
+      const res = await authApi.login(data);
+      setSession(res.accessToken, res.user);
+      pushToast('success', 'Đăng nhập thành công');
+      const redirect = params.get('redirect');
+      navigate(redirect && redirect.startsWith('/') ? redirect : res.user.role === 'ADMIN' ? '/admin' : '/app');
+    } catch (err) {
+      setServerError(extractErrorMessage(err, 'Email hoặc mật khẩu không đúng'));
+    }
+  };
+
+  return (
+    <div className="mx-auto flex max-w-md flex-col px-4 py-16">
+      <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+        <h1 className="text-2xl font-bold">Đăng nhập</h1>
+        <p className="mt-1 text-sm text-slate-500">Quản lý VPS và đơn hàng của bạn.</p>
+
+        {serverError && (
+          <div className="mt-4 rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400">
+            {serverError}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+          <div>
+            <label className="block text-sm font-medium">Email</label>
+            <input
+              type="email"
+              {...register('email')}
+              placeholder="ban@student.edu.vn"
+              className="mt-1.5 h-10 w-full rounded-lg border border-border bg-app px-3 text-sm outline-none focus:ring-2 focus:ring-primary-500"
+            />
+            {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium">Mật khẩu</label>
+            <div className="relative mt-1.5">
+              <input
+                type={showPw ? 'text' : 'password'}
+                {...register('password')}
+                className="h-10 w-full rounded-lg border border-border bg-app px-3 pr-10 text-sm outline-none focus:ring-2 focus:ring-primary-500"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPw((v) => !v)}
+                aria-label="Hiện/ẩn mật khẩu"
+                className="absolute right-2.5 top-2.5 text-slate-400"
+              >
+                {showPw ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+              </button>
+            </div>
+            {errors.password && <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>}
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="h-10 w-full rounded-lg bg-primary-500 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+          >
+            {isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-slate-500">
+          Chưa có tài khoản?{' '}
+          <Link to="/register" className="font-medium text-primary-500 hover:underline">
+            Đăng ký ngay
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

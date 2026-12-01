@@ -1,0 +1,90 @@
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
+import { useAuthStore } from '@/stores/auth.store';
+import { PublicLayout } from '@/layouts/PublicLayout';
+import { DashboardLayout } from '@/layouts/DashboardLayout';
+import { LandingPage } from '@/pages/public/LandingPage';
+import { PricingPage } from '@/pages/public/PricingPage';
+import { LoginPage } from '@/pages/public/LoginPage';
+import { RegisterPage } from '@/pages/public/RegisterPage';
+import { DashboardPage } from '@/pages/portal/DashboardPage';
+import { VpsListPage } from '@/pages/portal/VpsListPage';
+import { CheckoutPage } from '@/pages/portal/CheckoutPage';
+import { OrderPayPage } from '@/pages/portal/OrderPayPage';
+import { VpsDetailPage } from '@/pages/portal/VpsDetailPage';
+import { OrdersPage } from '@/pages/portal/OrdersPage';
+import { ProfilePage } from '@/pages/portal/ProfilePage';
+import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
+import {
+  AdminIpsPage,
+  AdminJobsPage,
+  AdminNodesPage,
+  AdminOrdersPage,
+  AdminPaymentsPage,
+  AdminPlansPage,
+  AdminTemplatesPage,
+  AdminVpsPage,
+} from '@/pages/admin/AdminPages';
+
+function ProtectedRoute() {
+  const token = useAuthStore((s) => s.accessToken);
+  if (!token) return <Navigate to="/login" replace />;
+  return <Outlet />;
+}
+
+function AdminRoute() {
+  const user = useAuthStore((s) => s.user);
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== 'ADMIN') return <Navigate to="/app" replace />;
+  return <Outlet />;
+}
+
+export const router = createBrowserRouter([
+  {
+    element: <PublicLayout />,
+    children: [
+      { path: '/', element: <LandingPage /> },
+      { path: '/pricing', element: <PricingPage /> },
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
+    ],
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: '/app',
+        element: <DashboardLayout />,
+        children: [
+          { index: true, element: <DashboardPage /> },
+          { path: 'vps', element: <VpsListPage /> },
+          { path: 'vps/new', element: <CheckoutPage /> },
+          { path: 'vps/:id', element: <VpsDetailPage /> },
+          { path: 'orders', element: <OrdersPage /> },
+          { path: 'orders/:id/pay', element: <OrderPayPage /> },
+          { path: 'profile', element: <ProfilePage /> },
+        ],
+      },
+    ],
+  },
+  {
+    element: <AdminRoute />,
+    children: [
+      {
+        path: '/admin',
+        element: <DashboardLayout admin />,
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'nodes', element: <AdminNodesPage /> },
+          { path: 'plans', element: <AdminPlansPage /> },
+          { path: 'os-templates', element: <AdminTemplatesPage /> },
+          { path: 'ip-pools', element: <AdminIpsPage /> },
+          { path: 'orders', element: <AdminOrdersPage /> },
+          { path: 'payments', element: <AdminPaymentsPage /> },
+          { path: 'vps', element: <AdminVpsPage /> },
+          { path: 'jobs', element: <AdminJobsPage /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+]);

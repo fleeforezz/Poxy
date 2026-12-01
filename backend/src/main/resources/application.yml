@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: poxy-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/poxy}
+    username: ${DB_USER:poxy}
+    password: ${DB_PASSWORD:poxy}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true
+    tags-sorter: alpha
+
+poxy:
+  # Khóa mã hóa token Proxmox / mật khẩu VPS. PHẢI đổi ở production.
+  encryption-key: ${ENCRYPTION_KEY:dev-only-encryption-key-change-me}
+  jwt:
+    # Tối thiểu 32 ký tự. PHẢI đổi ở production.
+    secret: ${JWT_SECRET:dev-only-jwt-secret-change-me-please-0123456789}
+    ttl-minutes: 1440
+  proxmox:
+    # true: dùng Proxmox giả lập (không cần server thật). false: gọi Proxmox API thật.
+    mock: ${PROXMOX_MOCK:true}
+    insecure-tls: ${PROXMOX_INSECURE_TLS:false}
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:dev-webhook-secret}
+    bank-id: ${PAYMENT_BANK_ID:MB}
+    account-no: ${PAYMENT_ACCOUNT_NO:0000000000}
+    account-name: ${PAYMENT_ACCOUNT_NAME:POXY VPS}
+  order:
+    expire-minutes: 15
+    max-pending-per-user: 3
+  lifecycle:
+    suspended-grace-days: 7
+  admin:
+    email: ${ADMIN_EMAIL:admin@poxy.local}
+    password: ${ADMIN_PASSWORD:Admin@12345}
+  dev:
+    seed-demo-data: ${SEED_DEMO_DATA:true}
+    # Cho phép endpoint giả lập thanh toán để test Swagger. TẮT ở production.
+    simulate-payment-enabled: ${SIMULATE_PAYMENT:true}
