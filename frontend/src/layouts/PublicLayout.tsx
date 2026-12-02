@@ -4,14 +4,15 @@ import { ArrowRight, BookOpen, Home, Menu, Moon, Package, Search, Server, Sparkl
 import { useAuthStore } from '@/stores/auth.store';
 import { useUiStore } from '@/stores/ui.store';
 import { usePlans } from '@/hooks/useQueries';
+import { UserAvatar } from '@/components/shared/UserAvatar';
 import { cn, formatVnd } from '@/lib/format';
 
 const NAV_LINKS = [
   { href: '/', label: 'Trang chủ', icon: Home, isRoute: true },
   { href: '/pricing', label: 'Gói cước', icon: Package, isRoute: true },
-  { href: '/#tinh-nang', label: 'Tính năng', icon: Sparkles, isRoute: false },
-  { href: '/#huong-dan', label: 'Hướng dẫn', icon: BookOpen, isRoute: false },
-  { href: '/#dung-lam-gi', label: 'Dùng làm gì?', icon: Terminal, isRoute: false },
+  { href: '/features', label: 'Tính năng', icon: Sparkles, isRoute: true },
+  { href: '/guide', label: 'Hướng dẫn', icon: BookOpen, isRoute: true },
+  { href: '/use-cases', label: 'Dùng làm gì?', icon: Terminal, isRoute: true },
 ];
 
 function Logo({ compact = false }: { compact?: boolean }) {
@@ -81,9 +82,9 @@ export function PublicLayout() {
     const quickItems = [
       { title: 'Bảng giá VPS', subtitle: 'Xem tất cả gói KVM & NAT cho sinh viên', to: '/pricing', badge: 'Trang' },
       { title: 'Thuê VPS mới', subtitle: 'Chọn gói, OS và thanh toán VietQR tự động', to: '/app/vps/new', badge: 'Hành động' },
-      { title: 'Tính năng nổi bật', subtitle: 'Cấp máy 60s, Web Console, ưu đãi -20%', to: '/#tinh-nang', badge: 'Mục' },
-      { title: 'Hướng dẫn 3 bước', subtitle: 'Cách khởi tạo VPS nhanh không cần thẻ Visa', to: '/#huong-dan', badge: 'Mục' },
-      { title: 'Câu hỏi thường gặp (FAQ)', subtitle: 'Giải đáp thanh toán, SSH và bảo mật', to: '/#faq', badge: 'Mục' },
+      { title: 'Tính năng hệ thống', subtitle: 'Cấp máy 60s, Web Console, ưu đãi -20%', to: '/features', badge: 'Trang' },
+      { title: 'Hướng dẫn sử dụng', subtitle: 'Quy trình 3 bước, kết nối SSH & cứu hộ Console', to: '/guide', badge: 'Trang' },
+      { title: 'Dùng làm gì?', subtitle: 'Deploy đồ án web, bot Discord, học Linux & DevOps', to: '/use-cases', badge: 'Trang' },
       user
         ? { title: 'Vào Portal quản lý', subtitle: 'Xem danh sách VPS & đơn hàng của bạn', to: '/app', badge: 'Portal' }
         : { title: 'Đăng nhập / Đăng ký', subtitle: 'Dùng email .edu.vn để giảm 20% tự động', to: '/login', badge: 'Tài khoản' },
@@ -109,9 +110,9 @@ export function PublicLayout() {
 
   const activeIndex = (() => {
     if (location.pathname === '/pricing') return 1;
-    if (location.pathname === '/' && location.hash === '#tinh-nang') return 2;
-    if (location.pathname === '/' && location.hash === '#huong-dan') return 3;
-    if (location.pathname === '/' && location.hash === '#dung-lam-gi') return 4;
+    if (location.pathname === '/features') return 2;
+    if (location.pathname === '/guide') return 3;
+    if (location.pathname === '/use-cases') return 4;
     if (location.pathname === '/') return 0;
     return -1;
   })();
@@ -218,9 +219,16 @@ export function PublicLayout() {
             {user ? (
               <Link
                 to="/app"
-                className="inline-flex h-[38px] shrink-0 items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+                className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-full bg-primary-500 pl-1.5 pr-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
               >
-                Vào Portal
+                <UserAvatar
+                  size="xs"
+                  name={user.fullName}
+                  email={user.email}
+                  avatarUrl={user.avatarUrl}
+                  className="ring-2 ring-white/30"
+                />
+                <span>Vào Portal</span>
               </Link>
             ) : (
               <>

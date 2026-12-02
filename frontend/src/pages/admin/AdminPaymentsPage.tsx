@@ -360,7 +360,7 @@ export function AdminPaymentsPage() {
                     type="button"
                     onClick={() => setDrawerClosed(true)}
                     aria-label="Đóng chi tiết"
-                    className="glass-hover rounded-full rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
+                    className="glass-hover rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
                   >
                     <X className="h-4 w-4" />
                   </button>

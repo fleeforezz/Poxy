@@ -75,6 +75,37 @@ public class MockProxmoxClient implements ProxmoxClient {
     }
 
     @Override
+    public NodeTelemetry nodeTelemetry(Node node) {
+        ThreadLocalRandom r = ThreadLocalRandom.current();
+        if (!node.isActive()) {
+            return new NodeTelemetry(false, "mock-8.2", 0, 0, node.getMaxVcpu(), 0,
+                    (long) node.getMaxRamMb() * 1024L * 1024L, 0, 500_000_000_000L, 0, 0, 0, 0, "Node đang bảo trì");
+        }
+        long memTotal = (long) node.getMaxRamMb() * 1024L * 1024L;
+        long memUsed = (long) (memTotal * r.nextDouble(0.35, 0.72));
+        long rootTotal = 500_000_000_000L;
+        long rootUsed = (long) (rootTotal * r.nextDouble(0.28, 0.55));
+        double cpu = Math.round(r.nextDouble(12.0, 58.0) * 10.0) / 10.0;
+        double ioWait = Math.round(r.nextDouble(0.4, 4.5) * 10.0) / 10.0;
+        return new NodeTelemetry(
+                true,
+                "mock-8.2",
+                cpu,
+                ioWait,
+                node.getMaxVcpu(),
+                memUsed,
+                memTotal,
+                rootUsed,
+                rootTotal,
+                3_894_120L,
+                Math.round((cpu / 12.0) * 100.0) / 100.0,
+                Math.round((cpu / 13.5) * 100.0) / 100.0,
+                Math.round((cpu / 15.0) * 100.0) / 100.0,
+                null
+        );
+    }
+
+    @Override
     public ConsoleTicket consoleTicket(Node node, int vmid) {
         return new ConsoleTicket("MOCK-" + UUID.randomUUID(), 5900 + (vmid % 100), "mock@pve", "MOCK-COOKIE");
     }

@@ -260,7 +260,7 @@ export function VpsListPage() {
                               type="button"
                               onClick={() => void handleCopy(v)}
                               aria-label="Sao chép IP"
-                              className="glass-hover rounded-full rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
+                              className="glass-hover rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
                             >
                               {copiedId === v.id ? (
                                 <Check className="h-3.5 w-3.5 text-emerald-500" />

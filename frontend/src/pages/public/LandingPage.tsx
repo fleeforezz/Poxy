@@ -1,15 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Bot,
   Check,
   ChevronDown,
+  Cpu,
   Gamepad2,
   Globe,
   GraduationCap,
   QrCode,
-  RefreshCw,
+  Server,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -200,93 +201,107 @@ function PlanCard({ plan, featured, soldOut }: { plan: PlanView; featured: boole
   );
 }
 
+const HERO_SLIDES = [
+  {
+    src: '/images/hero/slide-1.jpg',
+    alt: 'Góc làm việc lập trình viên và triển khai hệ thống',
+  },
+  {
+    src: '/images/hero/slide-2.jpg',
+    alt: 'Hệ thống cáp mạng và thiết bị switch máy chủ',
+  },
+  {
+    src: '/images/hero/slide-3.jpg',
+    alt: 'Màn hình code lập trình và phát triển ứng dụng',
+  },
+];
+
 export function LandingPage() {
   const { data: plans, isLoading } = usePlans();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const featuredPlans = (plans ?? []).slice(0, 3);
   const middleIdx = featuredPlans.length === 3 ? 1 : -1;
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[480px] bg-gradient-to-b from-primary-50/80 via-transparent to-transparent dark:from-primary-500/10" />
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/20 bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
-              <Sparkles className="h-3.5 w-3.5" />
-              Ưu đãi kỳ học mới: Giảm 20% cho sinh viên với email .edu.vn
+      {/* Hero with 100vh Atmospheric Background Slider */}
+      <section className="relative isolate -mt-[66px] flex min-h-screen flex-col justify-between overflow-hidden pt-[66px]">
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          {HERO_SLIDES.map((slide, idx) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              className={cn(
+                'absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-1000 ease-out motion-reduce:transition-none',
+                idx === slideIdx ? 'scale-100 opacity-60' : 'scale-105 opacity-0',
+              )}
+            />
+          ))}
+        </div>
+        {/* Atmospheric vignette fading seamlessly into the page background */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#0b1020]/60 via-[#0b1020]/45 to-app dark:to-[#0b1020]" />
+
+        {/* Centered Headline + Subtitle + Single Primary Pill CTA */}
+        <div className="relative z-20 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-4 py-20 text-center">
+          <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white drop-shadow-sm sm:text-5xl md:text-6xl">
+            Cloud VPS cho sinh viên
+            <br />
+            từ 30.000 ₫/tháng
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+            Triển khai tự động trong 60 giây, thanh toán VietQR 24/7 và cứu hộ qua Web Console — tự động giảm 20% với email .edu.vn.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/app/vps/new"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-7 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+            >
+              Thuê VPS ngay <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Bottom Infrastructure Trust Strip + Slider Dots */}
+        <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-8">
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-semibold tracking-wide text-slate-700/80 dark:text-white/75">
+            <span className="inline-flex items-center gap-2">
+              <Server className="h-4 w-4 text-primary-500" /> Proxmox VE
             </span>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl">
-              VPS cho sinh viên.
-              <br />
-              <span className="text-primary-500 underline decoration-accent-400/60 decoration-4 underline-offset-4">
-                Từ 30.000 ₫/tháng.
-              </span>
-            </h1>
-            <p className="mt-4 max-w-lg text-base text-slate-600 dark:text-slate-300">
-              Triển khai trong 1 phút, thanh toán bằng QR, console ngay trên web. Phục vụ học tập, làm đồ án và chạy
-              bot nhẹ nhàng.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/app/vps/new"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-6 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
-              >
-                Thuê ngay <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/pricing"
-                className="glass-hover inline-flex h-11 items-center rounded-full border border-slate-200/70 bg-white/60 px-6 text-sm font-semibold backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06]"
-              >
-                Xem bảng giá
-              </Link>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <Zap className="h-3.5 w-3.5 text-amber-500" /> Cấp máy tức thì
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" /> 99.9% Uptime
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <RefreshCw className="h-3.5 w-3.5 text-primary-500" /> Không tự động trừ
-              </span>
-            </div>
+            <span className="inline-flex items-center gap-2">
+              <Zap className="h-4 w-4 text-amber-500" /> VietQR 24/7
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Cpu className="h-4 w-4 text-cyan-500" /> NVMe Gen4
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-emerald-500" /> 99.9% Uptime
+            </span>
           </div>
 
-          {/* Terminal Mockup */}
-          <div className="overflow-hidden rounded-xl border border-slate-700/60 bg-[#0B1020] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-4 py-2.5">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              </div>
-              <span className="font-mono text-[11px] text-slate-400">poxy-vps · ssh · bash</span>
-              <span className="w-8" />
-            </div>
-            <div className="space-y-2 p-5 font-mono text-xs leading-relaxed text-slate-200">
-              <p className="rounded bg-white/5 px-2.5 py-1">
-                <span className="text-accent-400">localhost ~ $</span> poxy provision --plan sv-pro
-              </p>
-              <p className="text-emerald-400">[✓] Khởi tạo VM thành công (0.8s)</p>
-              <p className="text-cyan-300">[✓] IP Allocated: 103.179.xx.xx (VLAN Isolated)</p>
-              <p className="text-slate-300">[✓] OS Installed: Ubuntu 24.04 LTS (Ready for SSH)</p>
-              <p className="pt-1 text-slate-300">
-                <span className="text-emerald-400">root@sv-pro:~#</span> uname -a &amp;&amp; free -h
-              </p>
-              <p className="border-t border-white/10 pt-2 text-[11px] text-slate-400">
-                • Port 22: SSH · Web Console: xterm.js Active · Ping: 2ms
-              </p>
-            </div>
-            <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.03] px-4 py-2 text-[11px] text-slate-400">
-              <span>Hệ thống cấp phát tự động 24/7</span>
-              <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
-                ● ONLINE
-              </span>
-            </div>
+          <div className="mt-6 flex justify-center gap-1.5">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.src}
+                type="button"
+                onClick={() => setSlideIdx(idx)}
+                aria-label={`Chuyển ảnh nền ${idx + 1}: ${s.alt}`}
+                className={cn(
+                  'h-1.5 rounded-full transition-all duration-300 active:scale-90',
+                  idx === slideIdx ? 'w-6 bg-primary-500' : 'w-1.5 bg-slate-400/50 hover:bg-slate-400',
+                )}
+              />
+            ))}
           </div>
         </div>
       </section>

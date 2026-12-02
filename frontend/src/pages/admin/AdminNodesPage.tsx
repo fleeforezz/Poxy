@@ -1,12 +1,15 @@
-import { useState, type FormEvent } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Activity,
   Check,
   Copy,
   Cpu,
+  Eye,
   HardDrive,
   KeyRound,
+  MoreVertical,
   Network,
   PieChart,
   Plus,
@@ -30,6 +33,62 @@ export function AdminNodesPage() {
   const { data: vpsList } = useQuery({ queryKey: ['admin', 'vps'], queryFn: adminApi.listVps });
   const { data: plans } = useQuery({ queryKey: ['admin', 'plans'], queryFn: adminApi.listPlans });
 
+  const healthQueries = useQueries({
+    queries: (nodes ?? []).map((n) => ({
+      queryKey: ['admin', 'node-health', n.id],
+      queryFn: () => adminApi.testNode(n.id),
+      enabled: n.active,
+      refetchInterval: 10_000,
+      refetchIntervalInBackground: false,
+      retry: false,
+    })),
+  });
+
+  const healthMap = new Map(
+    (nodes ?? []).map((n, idx) => [n.id, healthQueries[idx]]),
+  );
+
+  const renderStatusDot = (n: NodeResponse) => {
+    const h = healthMap.get(n.id);
+    if (!n.active) {
+      return (
+        <span
+          title="Node đang bảo trì"
+          aria-label="Node đang bảo trì"
+          className="relative inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500 ring-4 ring-amber-500/20"
+        />
+      );
+    }
+    if (!h || h.isLoading) {
+      return (
+        <span
+          title="Đang kiểm tra kết nối..."
+          aria-label="Đang kiểm tra kết nối"
+          className="relative inline-flex h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-amber-400 ring-4 ring-amber-400/20"
+        />
+      );
+    }
+    if (h.isError || !h.data?.ok) {
+      return (
+        <span
+          title={`Mất kết nối Proxmox API${h.data?.error ? `: ${h.data.error}` : ''}`}
+          aria-label="Mất kết nối"
+          className="relative inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-red-500 ring-4 ring-red-500/20"
+        />
+      );
+    }
+    return (
+      <span
+        title={`Đang kết nối thời gian thực (${h.data.version ?? 'Proxmox VE'})`}
+        aria-label="Đang kết nối"
+        className="relative inline-flex h-2.5 w-2.5 shrink-0"
+      >
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-500/25" />
+      </span>
+    );
+  };
+
   const qc = useQueryClient();
   const pushToast = useUiStore((s) => s.pushToast);
 
@@ -37,9 +96,53 @@ export function AdminNodesPage() {
   const [search, setSearch] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
   const [consoleModalNode, setConsoleModalNode] = useState<NodeResponse | null>(null);
+  const [actionMenuNode, setActionMenuNode] = useState<NodeResponse | null>(null);
   const [consolePwInput, setConsolePwInput] = useState('');
   const [connVersions, setConnVersions] = useState<Record<string, { ok: boolean; text: string }>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // Resizable table column widths
+  const DEFAULT_COL_WIDTHS = [220, 290, 150, 175, 200, 100];
+  const MIN_COL_WIDTHS = [150, 180, 110, 130, 150, 80];
+  const [colWidths, setColWidths] = useState<number[]>(DEFAULT_COL_WIDTHS);
+  const [resizingIdx, setResizingIdx] = useState<number | null>(null);
+  const resizeCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      resizeCleanupRef.current?.();
+    };
+  }, []);
+
+  const startResize = (colIdx: number, e: ReactMouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const startX = e.clientX;
+    const startW = colWidths[colIdx];
+    const minW = MIN_COL_WIDTHS[colIdx] ?? 100;
+
+    setResizingIdx(colIdx);
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+
+    const onMove = (ev: MouseEvent) => {
+      const nextW = Math.max(minW, startW + (ev.clientX - startX));
+      setColWidths((prev) => prev.map((w, i) => (i === colIdx ? nextW : w)));
+    };
+
+    const onUp = () => {
+      setResizingIdx(null);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      resizeCleanupRef.current = null;
+    };
+
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    resizeCleanupRef.current = onUp;
+  };
 
   // Create node form state
   const [name, setName] = useState('pve');
@@ -80,6 +183,7 @@ export function AdminNodesPage() {
   const testConn = useMutation({
     mutationFn: (id: string) => adminApi.testNode(id),
     onSuccess: (res, id) => {
+      qc.setQueryData(['admin', 'node-health', id], res);
       if (res.ok) {
         setConnVersions((prev) => ({ ...prev, [id]: { ok: true, text: `PVE ${res.version}` } }));
         pushToast('success', `Kết nối Proxmox API thành công (${res.version})`);
@@ -302,15 +406,43 @@ export function AdminNodesPage() {
 
       {/* Nodes Table */}
       <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-        <table className="w-full min-w-[860px] text-left text-sm">
+        <table
+          className="w-full table-fixed text-left text-sm"
+          style={{ minWidth: `${colWidths.reduce((a, b) => a + b, 0)}px` }}
+        >
+          <colgroup>
+            {colWidths.map((w, idx) => (
+              <col key={idx} style={{ width: `${w}px` }} />
+            ))}
+          </colgroup>
           <thead className="border-b border-border bg-app/50 text-[11px] uppercase tracking-wider text-slate-500">
             <tr>
-              <th className="px-4 py-3">Tên Node &amp; Trạng thái</th>
-              <th className="px-4 py-3">API URL &amp; Token ID</th>
-              <th className="px-4 py-3">Storage Pool</th>
-              <th className="px-4 py-3">Network Bridge</th>
-              <th className="px-4 py-3">Tài nguyên (vCPU / RAM)</th>
-              <th className="px-4 py-3 text-right">Thao tác</th>
+              {[
+                { label: 'Tên Node & Trạng thái', align: 'text-left' },
+                { label: 'API URL & Token ID', align: 'text-left' },
+                { label: 'Storage Pool', align: 'text-left' },
+                { label: 'Network Bridge', align: 'text-left' },
+                { label: 'Tài nguyên (vCPU / RAM)', align: 'text-left' },
+                { label: 'Thao tác', align: 'text-right' },
+              ].map((col, idx) => (
+                <th key={col.label} className={cn('relative select-none px-4 py-3', col.align)}>
+                  <span className="block truncate">{col.label}</span>
+                  <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label={`Thay đổi độ rộng cột ${col.label}`}
+                    title="Kéo để thay đổi độ rộng · Double-click để đặt lại"
+                    onMouseDown={(e) => startResize(idx, e)}
+                    onDoubleClick={() => setColWidths(DEFAULT_COL_WIDTHS)}
+                    className={cn(
+                      'absolute right-0 top-1.5 bottom-1.5 w-1.5 cursor-col-resize rounded-full transition-colors',
+                      resizingIdx === idx
+                        ? 'bg-primary-500'
+                        : 'bg-transparent hover:bg-primary-500/45',
+                    )}
+                  />
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -336,18 +468,14 @@ export function AdminNodesPage() {
                 return (
                   <tr key={n.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                     <td className="px-4 py-3.5">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold">{n.name}</span>
-                        <span
-                          className={cn(
-                            'rounded-full px-2 py-0.5 text-[10px] font-semibold',
-                            n.active
-                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                              : 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
-                          )}
+                      <div className="flex items-center gap-2.5">
+                        {renderStatusDot(n)}
+                        <Link
+                          to={`/admin/nodes/${n.id}`}
+                          className="truncate font-bold hover:text-primary-500 hover:underline"
                         >
-                          {n.active ? '● ONLINE' : 'BẢO TRÌ'}
-                        </span>
+                          {n.name}
+                        </Link>
                       </div>
                       {ver && (
                         <p
@@ -370,7 +498,7 @@ export function AdminNodesPage() {
                           type="button"
                           onClick={() => void handleCopy(n.id, n.apiBaseUrl)}
                           aria-label="Sao chép API URL"
-                          className="glass-hover rounded-full rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
+                          className="glass-hover rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
                         >
                           {copiedId === n.id ? (
                             <Check className="h-3.5 w-3.5 text-emerald-500" />
@@ -422,26 +550,14 @@ export function AdminNodesPage() {
                     </td>
 
                     <td className="px-4 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setConsoleModalNode(n);
-                            setConsolePwInput('');
-                          }}
-                          className="glass-hover inline-flex h-8 items-center gap-1 rounded-full border border-border px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
-                        >
-                          <KeyRound className="h-3.5 w-3.5" /> Mật khẩu Console
-                        </button>
-                        <button
-                          type="button"
-                          disabled={testConn.isPending}
-                          onClick={() => testConn.mutate(n.id)}
-                          className="inline-flex h-8 items-center gap-1 rounded-full bg-primary-50 px-2.5 text-xs font-semibold text-primary-600 hover:bg-primary-500 hover:text-white dark:bg-primary-500/15 dark:text-primary-400 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
-                        >
-                          <Activity className="h-3.5 w-3.5" /> Test kết nối
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setActionMenuNode(n)}
+                        aria-label={`Thao tác cho ${n.name}`}
+                        className="glass-hover inline-grid size-[34px] place-items-center rounded-full border border-slate-200/70 bg-white/60 text-slate-600 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300"
+                      >
+                        <MoreVertical className="h-4 w-4" />
+                      </button>
                     </td>
                   </tr>
                 );
@@ -596,6 +712,90 @@ export function AdminNodesPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Node Actions Popup Modal */}
+      {actionMenuNode && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setActionMenuNode(null)}
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Thao tác cho ${actionMenuNode.name}`}
+            className="relative z-10 w-full max-w-sm overflow-hidden rounded-3xl border border-white/60 bg-white/90 p-5 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#131A2E]/95"
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200/60 pb-3.5 dark:border-white/10">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5">
+                  {renderStatusDot(actionMenuNode)}
+                  <h3 className="truncate text-base font-bold">{actionMenuNode.name}</h3>
+                </div>
+                <p className="mt-0.5 truncate font-mono text-[11px] text-slate-500">
+                  {actionMenuNode.apiBaseUrl}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActionMenuNode(null)}
+                aria-label="Đóng menu thao tác"
+                className="glass-hover grid size-8 shrink-0 place-items-center rounded-full text-slate-400 active:scale-90"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-2">
+              <Link
+                to={`/admin/nodes/${actionMenuNode.id}`}
+                onClick={() => setActionMenuNode(null)}
+                className="flex h-10 w-full items-center gap-2.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95"
+              >
+                <Eye className="h-4 w-4" /> Xem chi tiết Node Proxmox
+              </Link>
+
+              <button
+                type="button"
+                disabled={testConn.isPending}
+                onClick={() => {
+                  const targetId = actionMenuNode.id;
+                  setActionMenuNode(null);
+                  testConn.mutate(targetId);
+                }}
+                className="glass-hover flex h-10 w-full items-center gap-2.5 rounded-full border border-slate-200/70 bg-white/60 px-4 text-xs font-semibold text-slate-700 backdrop-blur-sm transition-[background-color,transform] duration-200 active:scale-95 disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
+              >
+                <Activity className="h-4 w-4 text-primary-500" /> Test kết nối Proxmox API
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const target = actionMenuNode;
+                  setActionMenuNode(null);
+                  setConsoleModalNode(target);
+                  setConsolePwInput('');
+                }}
+                className="glass-hover flex h-10 w-full items-center gap-2.5 rounded-full border border-slate-200/70 bg-white/60 px-4 text-xs font-semibold text-slate-700 backdrop-blur-sm transition-[background-color,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
+              >
+                <KeyRound className="h-4 w-4 text-amber-500" /> Đổi mật khẩu Console
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const target = actionMenuNode;
+                  setActionMenuNode(null);
+                  void handleCopy(target.id, target.apiBaseUrl);
+                }}
+                className="glass-hover flex h-10 w-full items-center gap-2.5 rounded-full border border-slate-200/70 bg-white/60 px-4 text-xs font-semibold text-slate-700 backdrop-blur-sm transition-[background-color,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
+              >
+                <Copy className="h-4 w-4 text-slate-500" /> Sao chép API URL
+              </button>
+            </div>
           </div>
         </div>
       )}

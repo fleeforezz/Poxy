@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  Camera,
   Check,
   CheckCircle2,
   Container,
@@ -10,6 +11,7 @@ import {
   GraduationCap,
   KeyRound,
   LifeBuoy,
+  Link2,
   LogOut,
   MessageSquare,
   Monitor,
@@ -18,11 +20,15 @@ import {
   ShieldCheck,
   Sun,
   Terminal,
+  Trash2,
+  Upload,
   User as UserIcon,
   Users,
   X,
 } from 'lucide-react';
 import { authApi } from '@/api/auth';
+import { extractErrorMessage } from '@/api/client';
+import { UserAvatar } from '@/components/shared/UserAvatar';
 import { useAuthStore } from '@/stores/auth.store';
 import { useUiStore, type ThemeMode } from '@/stores/ui.store';
 import { cn } from '@/lib/format';
@@ -87,17 +93,83 @@ const QUICK_DOCS: QuickDoc[] = [
   },
 ];
 
+async function compressImageToDataUrl(file: File, maxSize = 256): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Không đọc được file ảnh'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('File ảnh không hợp lệ'));
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Không thể xử lý ảnh'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const webp = canvas.toDataURL('image/webp', 0.85);
+        resolve(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function ProfilePage() {
   const { user, setUser, logout } = useAuthStore();
-  const { theme, setTheme } = useUiStore();
+  const { theme, setTheme, pushToast } = useUiStore();
   const navigate = useNavigate();
   const [activeDoc, setActiveDoc] = useState<QuickDoc | null>(null);
+  const [avatarLoading, setAvatarLoading] = useState(false);
+  const [showUrlInput, setShowUrlInput] = useState(false);
+  const [urlDraft, setUrlDraft] = useState('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     void authApi.me().then(setUser).catch(() => {});
   }, [setUser]);
 
-  const initial = (user?.fullName?.trim()?.[0] ?? user?.email?.[0] ?? 'P').toUpperCase();
+  const saveAvatar = async (nextUrl: string | null) => {
+    setAvatarLoading(true);
+    try {
+      const updated = await authApi.updateMe({ avatarUrl: nextUrl ?? '' });
+      setUser(updated);
+      pushToast('success', nextUrl ? 'Đã cập nhật ảnh đại diện' : 'Đã xóa ảnh đại diện');
+      setShowUrlInput(false);
+      setUrlDraft('');
+    } catch (err) {
+      pushToast('error', extractErrorMessage(err));
+    } finally {
+      setAvatarLoading(false);
+    }
+  };
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      pushToast('error', 'Vui lòng chọn tệp hình ảnh (PNG, JPG, WebP)');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      pushToast('error', 'Kích thước ảnh tối đa 5 MB');
+      return;
+    }
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      await saveAvatar(dataUrl);
+    } catch (err) {
+      pushToast('error', extractErrorMessage(err));
+    }
+  };
 
   const themeCards: { id: ThemeMode; label: string; desc: string; icon: typeof Sun }[] = [
     {
@@ -149,15 +221,34 @@ export function ProfilePage() {
             </span>
           </div>
 
-          <div className="mt-5 flex items-center gap-4 rounded-xl border border-border bg-app p-4">
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-500 text-xl font-bold text-white">
-              {initial}
-              {user?.studentVerified && (
-                <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-surface bg-emerald-500 text-white">
-                  <Check className="h-3 w-3" />
-                </span>
-              )}
+          <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-app p-4">
+            <div className="relative shrink-0">
+              <UserAvatar
+                size="xl"
+                name={user?.fullName}
+                email={user?.email}
+                avatarUrl={user?.avatarUrl}
+                verified={user?.studentVerified}
+              />
+              <button
+                type="button"
+                disabled={avatarLoading}
+                onClick={() => fileInputRef.current?.click()}
+                aria-label="Đổi ảnh đại diện"
+                title="Tải ảnh đại diện lên"
+                className="glass-hover absolute -left-1 -top-1 grid size-7 place-items-center rounded-full border border-border bg-surface text-slate-700 shadow-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-90 disabled:opacity-50 dark:text-slate-200"
+              >
+                <Camera className="h-3.5 w-3.5" />
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                onChange={(e) => void handleFileChange(e)}
+                className="hidden"
+              />
             </div>
+
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-base font-bold">{user?.fullName ?? '—'}</p>
@@ -168,8 +259,75 @@ export function ProfilePage() {
                 )}
               </div>
               <p className="mt-1 truncate font-mono text-xs text-slate-500">UID: {user?.id ?? '—'}</p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={avatarLoading}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  {avatarLoading ? 'Đang lưu...' : 'Tải ảnh lên'}
+                </button>
+                <button
+                  type="button"
+                  disabled={avatarLoading}
+                  onClick={() => {
+                    setUrlDraft(user?.avatarUrl?.startsWith('http') ? user.avatarUrl : '');
+                    setShowUrlInput((v) => !v);
+                  }}
+                  className="glass-hover inline-flex h-8 items-center gap-1.5 rounded-full border border-slate-200/70 bg-white/60 px-3 text-xs font-semibold backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.06]"
+                >
+                  <Link2 className="h-3.5 w-3.5" /> Dán URL
+                </button>
+                {user?.avatarUrl && (
+                  <button
+                    type="button"
+                    disabled={avatarLoading}
+                    onClick={() => void saveAvatar(null)}
+                    className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold text-red-500 transition-[background-color,transform] duration-200 hover:bg-red-500/10 active:scale-95 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" /> Xóa ảnh
+                  </button>
+                )}
+              </div>
             </div>
           </div>
+
+          {showUrlInput && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!urlDraft.trim()) return;
+                void saveAvatar(urlDraft.trim());
+              }}
+              className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-app p-3"
+            >
+              <input
+                type="url"
+                required
+                value={urlDraft}
+                onChange={(e) => setUrlDraft(e.target.value)}
+                placeholder="https://example.com/avatar.png"
+                className="h-9 min-w-[200px] flex-1 rounded-lg border border-border bg-surface px-3 text-xs outline-none focus:ring-2 focus:ring-primary-500"
+              />
+              <button
+                type="submit"
+                disabled={avatarLoading}
+                className="h-9 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50"
+              >
+                Lưu URL
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowUrlInput(false)}
+                className="glass-hover h-9 rounded-full border border-slate-200/70 bg-white/60 px-3 text-xs font-semibold active:scale-95 dark:border-white/10 dark:bg-white/[0.06]"
+              >
+                Hủy
+              </button>
+            </form>
+          )}
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-border bg-app p-3.5">

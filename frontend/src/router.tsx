@@ -4,6 +4,9 @@ import { PublicLayout } from '@/layouts/PublicLayout';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { LandingPage } from '@/pages/public/LandingPage';
 import { PricingPage } from '@/pages/public/PricingPage';
+import { FeaturesPage } from '@/pages/public/FeaturesPage';
+import { GuidePage } from '@/pages/public/GuidePage';
+import { UseCasesPage } from '@/pages/public/UseCasesPage';
 import { LoginPage } from '@/pages/public/LoginPage';
 import { NotFoundPage } from '@/pages/public/NotFoundPage';
 import { RegisterPage } from '@/pages/public/RegisterPage';
@@ -19,6 +22,7 @@ import { ProfilePage } from '@/pages/portal/ProfilePage';
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
 import { AdminIpsPage } from '@/pages/admin/AdminIpsPage';
 import { AdminJobsPage } from '@/pages/admin/AdminJobsPage';
+import { AdminNodeDetailPage } from '@/pages/admin/AdminNodeDetailPage';
 import { AdminNodesPage } from '@/pages/admin/AdminNodesPage';
 import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage';
 import { AdminPaymentsPage } from '@/pages/admin/AdminPaymentsPage';
@@ -46,6 +50,9 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <LandingPage /> },
       { path: '/pricing', element: <PricingPage /> },
+      { path: '/features', element: <FeaturesPage /> },
+      { path: '/guide', element: <GuidePage /> },
+      { path: '/use-cases', element: <UseCasesPage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
       { path: '*', element: <NotFoundPage /> },
@@ -81,6 +88,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <AdminDashboardPage /> },
           { path: 'nodes', element: <AdminNodesPage /> },
+          { path: 'nodes/:id', element: <AdminNodeDetailPage /> },
           { path: 'plans', element: <AdminPlansPage /> },
           { path: 'os-templates', element: <AdminTemplatesPage /> },
           { path: 'ip-pools', element: <AdminIpsPage /> },

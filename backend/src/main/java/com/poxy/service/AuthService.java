@@ -57,11 +57,32 @@ public class AuthService {
         return toInfo(users.findById(userId).orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Phiên không hợp lệ")));
     }
 
+    @Transactional
+    public UserInfo updateProfile(UUID userId, UpdateProfileRequest req) {
+        User u = users.findById(userId)
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Phiên không hợp lệ"));
+        if (req.fullName() != null && !req.fullName().isBlank()) {
+            u.setFullName(req.fullName().trim());
+        }
+        if (req.avatarUrl() != null) {
+            String trimmed = req.avatarUrl().trim();
+            if (trimmed.isEmpty()) {
+                u.setAvatarUrl(null);
+            } else if (trimmed.startsWith("https://") || trimmed.startsWith("http://") || trimmed.startsWith("data:image/")) {
+                u.setAvatarUrl(trimmed);
+            } else {
+                throw ApiException.badRequest("URL ảnh đại diện không hợp lệ");
+            }
+        }
+        u = users.save(u);
+        return toInfo(u);
+    }
+
     private AuthResponse toAuth(User u) {
         return new AuthResponse(jwt.generate(u), "Bearer", jwt.ttlSeconds(), toInfo(u));
     }
 
     private UserInfo toInfo(User u) {
-        return new UserInfo(u.getId(), u.getEmail(), u.getFullName(), u.getRole(), u.isStudentVerified());
+        return new UserInfo(u.getId(), u.getEmail(), u.getFullName(), u.getRole(), u.isStudentVerified(), u.getAvatarUrl());
     }
 }

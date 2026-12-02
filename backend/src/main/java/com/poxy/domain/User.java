@@ -19,6 +19,8 @@ public class User {
     private String email;
     private String passwordHash;
     private String fullName;
+    @Column(columnDefinition = "TEXT")
+    private String avatarUrl;
     @Enumerated(EnumType.STRING)
     private UserRole role;
     private boolean studentVerified;

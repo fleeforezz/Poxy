@@ -22,6 +22,8 @@ public interface ProxmoxClient {
 
     VmMetrics metrics(Node node, int vmid);
 
+    NodeTelemetry nodeTelemetry(Node node);
+
     ConsoleTicket consoleTicket(Node node, int vmid);
 
     record VmSpec(int vmid, String name, int templateVmid, VmType templateType, String ciUser, String ciPassword,
@@ -30,6 +32,12 @@ public interface ProxmoxClient {
 
     record VmMetrics(String status, double cpuPercent, long memUsedBytes, long memTotalBytes,
                      long uptimeSeconds, long netInBytes, long netOutBytes) {}
+
+    record NodeTelemetry(boolean connected, String pveVersion, double cpuPercent, double ioWaitPercent,
+                         int cpus, long memUsedBytes, long memTotalBytes,
+                         long rootfsUsedBytes, long rootfsTotalBytes,
+                         long uptimeSeconds, double loadAvg1, double loadAvg5, double loadAvg15,
+                         String error) {}
 
     record ConsoleTicket(String ticket, int port, String user, String authCookie) {}
 }

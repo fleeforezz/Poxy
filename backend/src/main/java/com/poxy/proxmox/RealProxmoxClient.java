@@ -158,6 +158,34 @@ public class RealProxmoxClient implements ProxmoxClient {
     }
 
     @Override
+    public NodeTelemetry nodeTelemetry(Node node) {
+        try {
+            JsonNode d = get(node, "/nodes/{node}/status", node.getName()).path("data");
+            double cpu = Math.round(d.path("cpu").asDouble(0) * 1000.0) / 10.0;
+            double wait = Math.round(d.path("wait").asDouble(0) * 1000.0) / 10.0;
+            int cpus = d.path("cpuinfo").path("cpus").asInt(node.getMaxVcpu());
+            long memUsed = d.path("memory").path("used").asLong(0);
+            long memTotal = d.path("memory").path("total").asLong((long) node.getMaxRamMb() * 1024L * 1024L);
+            long rootUsed = d.path("rootfs").path("used").asLong(0);
+            long rootTotal = d.path("rootfs").path("total").asLong(0);
+            long uptime = d.path("uptime").asLong(0);
+            JsonNode loadArr = d.path("loadavg");
+            double l1 = loadArr.isArray() && loadArr.size() > 0 ? loadArr.get(0).asDouble(0) : 0;
+            double l5 = loadArr.isArray() && loadArr.size() > 1 ? loadArr.get(1).asDouble(0) : 0;
+            double l15 = loadArr.isArray() && loadArr.size() > 2 ? loadArr.get(2).asDouble(0) : 0;
+            String pveVer = d.path("pveversion").asText(null);
+            if (pveVer == null || pveVer.isBlank()) {
+                pveVer = version(node);
+            }
+            return new NodeTelemetry(true, pveVer, cpu, wait, cpus, memUsed, memTotal,
+                    rootUsed, rootTotal, uptime, l1, l5, l15, null);
+        } catch (Exception ex) {
+            return new NodeTelemetry(false, null, 0, 0, node.getMaxVcpu(), 0,
+                    (long) node.getMaxRamMb() * 1024L * 1024L, 0, 0, 0, 0, 0, 0, ex.getMessage());
+        }
+    }
+
+    @Override
     public ConsoleTicket consoleTicket(Node node, int vmid) {
         if (node.getConsolePasswordEnc() == null || node.getConsolePasswordEnc().isBlank()) {
             throw ApiException.conflict(

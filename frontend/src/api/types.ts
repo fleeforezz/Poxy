@@ -29,6 +29,7 @@ export interface UserInfo {
   fullName: string;
   role: UserRole;
   studentVerified: boolean;
+  avatarUrl?: string | null;
 }
 
 export interface AuthResponse {

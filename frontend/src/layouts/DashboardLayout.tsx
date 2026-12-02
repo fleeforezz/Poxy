@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth.store';
 import { useUiStore } from '@/stores/ui.store';
+import { UserAvatar } from '@/components/shared/UserAvatar';
 import { cn } from '@/lib/format';
 
 export function DashboardLayout({ admin = false }: { admin?: boolean }) {
@@ -141,10 +142,22 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
           </div>
         )}
 
-        <div className="rounded-2xl border border-white/60 bg-white/50 px-3.5 py-2 text-xs backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04]">
-          <p className="truncate font-semibold text-slate-800 dark:text-slate-200">{user?.fullName}</p>
-          <p className="truncate text-slate-500">{user?.email}</p>
-        </div>
+        <Link
+          to="/app/profile"
+          onClick={() => setMobileOpen(false)}
+          className="glass-hover flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/50 px-3 py-2 text-xs backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.04]"
+        >
+          <UserAvatar
+            size="sm"
+            name={user?.fullName}
+            email={user?.email}
+            avatarUrl={user?.avatarUrl}
+          />
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-semibold text-slate-800 dark:text-slate-200">{user?.fullName}</p>
+            <p className="truncate text-slate-500">{user?.email}</p>
+          </div>
+        </Link>
 
         <button
           type="button"
@@ -213,6 +226,14 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
+            <Link
+              to="/app/profile"
+              aria-label="Hồ sơ cá nhân"
+              className="glass-hover flex h-[38px] items-center gap-2 rounded-full bg-white/55 pl-1 pr-3 text-xs font-semibold text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:bg-white/[0.07] dark:text-slate-200"
+            >
+              <UserAvatar size="sm" name={user?.fullName} email={user?.email} avatarUrl={user?.avatarUrl} />
+              <span className="hidden max-w-[120px] truncate sm:inline">{user?.fullName}</span>
+            </Link>
           </div>
         </header>
 

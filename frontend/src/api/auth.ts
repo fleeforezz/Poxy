@@ -9,4 +9,7 @@ export const authApi = {
     apiClient.post<AuthResponse>('/auth/login', payload).then((r) => r.data),
 
   me: () => apiClient.get<UserInfo>('/auth/me').then((r) => r.data),
+
+  updateMe: (payload: { fullName?: string; avatarUrl?: string | null }) =>
+    apiClient.patch<UserInfo>('/auth/me', payload).then((r) => r.data),
 };

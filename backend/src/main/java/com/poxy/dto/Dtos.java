@@ -19,7 +19,12 @@ public final class Dtos {
 
     public record LoginRequest(@NotBlank String email, @NotBlank String password) {}
 
-    public record UserInfo(UUID id, String email, String fullName, UserRole role, boolean studentVerified) {}
+    public record UserInfo(UUID id, String email, String fullName, UserRole role, boolean studentVerified,
+                           String avatarUrl) {}
+
+    public record UpdateProfileRequest(
+            @Size(max = 120) String fullName,
+            @Size(max = 300000) String avatarUrl) {}
 
     public record AuthResponse(String accessToken, String tokenType, long expiresInSeconds, UserInfo user) {}
 

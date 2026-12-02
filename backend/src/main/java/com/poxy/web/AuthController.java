@@ -38,4 +38,10 @@ public class AuthController {
     public UserInfo me(@AuthenticationPrincipal AuthUser user) {
         return auth.me(user.id());
     }
+
+    @Operation(summary = "Cập nhật hồ sơ & ảnh đại diện")
+    @PatchMapping("/me")
+    public UserInfo updateMe(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody UpdateProfileRequest req) {
+        return auth.updateProfile(user.id(), req);
+    }
 }
