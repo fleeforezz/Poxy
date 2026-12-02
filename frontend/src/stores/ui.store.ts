@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 export type ToastType = 'success' | 'error' | 'info';
+export type ThemeMode = 'light' | 'dark' | 'system';
 
 export interface ToastItem {
   id: string;
@@ -9,32 +10,50 @@ export interface ToastItem {
 }
 
 interface UiState {
+  theme: ThemeMode;
   dark: boolean;
   toasts: ToastItem[];
+  setTheme: (theme: ThemeMode) => void;
   toggleDark: () => void;
   pushToast: (type: ToastType, message: string) => void;
   dismissToast: (id: string) => void;
 }
 
-const initialDark = (() => {
-  const saved = localStorage.getItem('poxy_theme');
-  if (saved) return saved === 'dark';
+function resolveDark(theme: ThemeMode): boolean {
+  if (theme === 'dark') return true;
+  if (theme === 'light') return false;
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
-})();
-
-if (initialDark) {
-  document.documentElement.classList.add('dark');
 }
 
+function applyTheme(theme: ThemeMode): boolean {
+  const isDark = resolveDark(theme);
+  document.documentElement.classList.toggle('dark', isDark);
+  return isDark;
+}
+
+const initialTheme: ThemeMode = (() => {
+  const saved = localStorage.getItem('poxy_theme');
+  if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+  return 'system';
+})();
+
+const initialDark = applyTheme(initialTheme);
+
 export const useUiStore = create<UiState>((set) => ({
+  theme: initialTheme,
   dark: initialDark,
   toasts: [],
+  setTheme: (theme) => {
+    localStorage.setItem('poxy_theme', theme);
+    const dark = applyTheme(theme);
+    set({ theme, dark });
+  },
   toggleDark: () =>
     set((s) => {
-      const next = !s.dark;
-      localStorage.setItem('poxy_theme', next ? 'dark' : 'light');
-      document.documentElement.classList.toggle('dark', next);
-      return { dark: next };
+      const next: ThemeMode = s.dark ? 'light' : 'dark';
+      localStorage.setItem('poxy_theme', next);
+      const dark = applyTheme(next);
+      return { theme: next, dark };
     }),
   pushToast: (type, message) => {
     const id = Math.random().toString(36).slice(2);

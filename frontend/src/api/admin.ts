@@ -34,6 +34,8 @@ export const adminApi = {
   listPlans: () => apiClient.get<PlanEntity[]>('/admin/plans').then((r) => r.data),
   createPlan: (payload: Omit<PlanEntity, 'id'>) =>
     apiClient.post<PlanEntity>('/admin/plans', payload).then((r) => r.data),
+  updatePlan: (id: string, payload: Omit<PlanEntity, 'id'>) =>
+    apiClient.put<PlanEntity>(`/admin/plans/${id}`, payload).then((r) => r.data),
 
   listTemplates: () => apiClient.get<OsTemplate[]>('/admin/os-templates').then((r) => r.data),
   createTemplate: (payload: {

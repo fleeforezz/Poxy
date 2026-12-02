@@ -14,16 +14,14 @@ import { VpsDetailPage } from '@/pages/portal/VpsDetailPage';
 import { OrdersPage } from '@/pages/portal/OrdersPage';
 import { ProfilePage } from '@/pages/portal/ProfilePage';
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
-import {
-  AdminIpsPage,
-  AdminJobsPage,
-  AdminNodesPage,
-  AdminOrdersPage,
-  AdminPaymentsPage,
-  AdminPlansPage,
-  AdminTemplatesPage,
-  AdminVpsPage,
-} from '@/pages/admin/AdminPages';
+import { AdminIpsPage } from '@/pages/admin/AdminIpsPage';
+import { AdminJobsPage } from '@/pages/admin/AdminJobsPage';
+import { AdminNodesPage } from '@/pages/admin/AdminNodesPage';
+import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage';
+import { AdminPaymentsPage } from '@/pages/admin/AdminPaymentsPage';
+import { AdminPlansPage } from '@/pages/admin/AdminPlansPage';
+import { AdminTemplatesPage } from '@/pages/admin/AdminTemplatesPage';
+import { AdminVpsPage } from '@/pages/admin/AdminVpsPage';
 
 function ProtectedRoute() {
   const token = useAuthStore((s) => s.accessToken);

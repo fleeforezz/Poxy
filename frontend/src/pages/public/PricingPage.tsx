@@ -1,51 +1,327 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, RefreshCw } from 'lucide-react';
-import type { VmType } from '@/api/types';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Cpu,
+  GraduationCap,
+  HardDrive,
+  HelpCircle,
+  Info,
+  Network,
+  RefreshCw,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Wifi,
+} from 'lucide-react';
+import type { PlanView, VmType } from '@/api/types';
 import { usePlans } from '@/hooks/useQueries';
 import { cn, formatVnd } from '@/lib/format';
+
+const PRICING_FAQS = [
+  {
+    q: 'Tôi không có thẻ Visa, thanh toán VietQR như thế nào?',
+    a: 'Khi tạo đơn hàng, hệ thống tự động sinh mã VietQR với đúng số tiền và mã đơn. Bạn mở app ngân hàng hoặc ví MoMo/ZaloPay quét mã là hệ thống tự xác nhận trong vài giây.',
+  },
+  {
+    q: 'VPS NAT khác VPS KVM IPv4 Dedicated thế nào?',
+    a: 'VPS NAT dùng chung 1 IPv4 public và cấp dải port riêng để tiết kiệm chi phí, phù hợp chạy bot hoặc test web. VPS KVM Dedicated có 1 IPv4 riêng hoàn toàn, mở mọi port 1–65535 và cài Docker mượt mà.',
+  },
+  {
+    q: 'Nếu lỡ làm hỏng hệ điều hành (OS), tôi có tự cài lại được không?',
+    a: 'Được. Trong trang quản lý VPS có sẵn mục Cài lại OS (1-Click) và Serial Terminal (xterm.js) giúp bạn tự cứu hộ hoặc cài mới lại hệ điều hành bất cứ lúc nào.',
+  },
+  {
+    q: 'Chính sách hoàn tiền nếu server không phù hợp?',
+    a: 'Nếu VPS gặp lỗi phần cứng/hạ tầng từ phía Poxy và không thể khắc phục, bạn sẽ được hoàn tiền hoặc đổi sang node khác tương đương.',
+  },
+];
+
+function PlanGridCard({
+  plan,
+  featured,
+  months,
+}: {
+  plan: PlanView;
+  featured: boolean;
+  months: 1 | 3;
+}) {
+  const soldOut = plan.availableStock <= 0;
+  const lowStock = plan.availableStock > 0 && plan.availableStock <= 3;
+  const hasDiscount = plan.studentDiscountPct > 0;
+  const unitPrice = hasDiscount
+    ? Math.floor((plan.priceMonthly * (100 - plan.studentDiscountPct)) / 100)
+    : plan.priceMonthly;
+  const displayPrice = unitPrice * months;
+  const originalPrice = plan.priceMonthly * months;
+
+  return (
+    <div
+      className={cn(
+        'relative flex flex-col rounded-xl border bg-surface p-6 shadow-sm transition',
+        featured ? 'border-primary-500 ring-1 ring-primary-500' : 'border-border',
+        soldOut && 'opacity-80',
+      )}
+    >
+      {featured && (
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-500 px-3 py-0.5 text-[11px] font-semibold text-white">
+          ★ PHỔ BIẾN NHẤT
+        </span>
+      )}
+
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[11px] uppercase text-slate-400">MÃ: {plan.code}</span>
+        <span
+          className={cn(
+            'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium',
+            soldOut && 'bg-slate-500/10 text-slate-500',
+            lowStock && 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+            !soldOut && !lowStock && 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+          )}
+        >
+          <span
+            className={cn(
+              'h-1.5 w-1.5 rounded-full',
+              soldOut ? 'bg-slate-400' : lowStock ? 'bg-amber-500' : 'bg-emerald-500',
+            )}
+          />
+          {soldOut ? 'Hết hàng' : `Còn ${plan.availableStock} máy`}
+        </span>
+      </div>
+
+      <h3 className="mt-2 text-lg font-bold">{plan.name}</h3>
+
+      <div className="mt-3 flex items-baseline gap-1.5">
+        <span className="text-3xl font-bold tracking-tight text-primary-500">{formatVnd(displayPrice)}</span>
+        <span className="text-xs text-slate-500">/ {months === 1 ? 'tháng' : '3 tháng'}</span>
+      </div>
+
+      <div className="mt-1 flex min-h-[20px] items-center gap-2 text-xs">
+        {hasDiscount ? (
+          <>
+            <span className="text-slate-400 line-through">{formatVnd(originalPrice)}</span>
+            <span className="rounded bg-red-500/10 px-1.5 py-0.5 font-semibold text-red-500">
+              −{plan.studentDiscountPct}% SV
+            </span>
+          </>
+        ) : (
+          <span className="text-slate-500">Giá tiêu chuẩn không phụ phí</span>
+        )}
+      </div>
+
+      <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+        {plan.vmType === 'NAT'
+          ? 'Gói tiết kiệm tối đa cho học tập, chạy bot nhẹ và thực hành lệnh Linux.'
+          : 'Môi trường ảo hóa KVM độc lập, hỗ trợ chạy Docker, web app và đồ án.'}
+      </p>
+
+      <ul className="mt-4 flex-1 space-y-2.5 border-t border-border pt-4 text-xs text-slate-600 dark:text-slate-300">
+        <li className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-slate-500">
+            <Cpu className="h-3.5 w-3.5" /> vCPU
+          </span>
+          <span className="font-semibold text-slate-900 dark:text-slate-100">{plan.vcpu} vCPU</span>
+        </li>
+        <li className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-slate-500">
+            <Server className="h-3.5 w-3.5" /> Dung lượng RAM
+          </span>
+          <span className="font-semibold text-slate-900 dark:text-slate-100">
+            {plan.ramMb >= 1024 ? `${(plan.ramMb / 1024).toFixed(0)} GB` : `${plan.ramMb} MB`} DDR4
+          </span>
+        </li>
+        <li className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-slate-500">
+            <HardDrive className="h-3.5 w-3.5" /> Ổ cứng NVMe
+          </span>
+          <span className="font-semibold text-slate-900 dark:text-slate-100">{plan.diskGb} GB SSD</span>
+        </li>
+        <li className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-slate-500">
+            <Wifi className="h-3.5 w-3.5" /> Băng thông
+          </span>
+          <span className="font-semibold text-slate-900 dark:text-slate-100">{plan.bandwidthMbps} Mbps</span>
+        </li>
+        <li className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-slate-500">
+            <Network className="h-3.5 w-3.5" /> Loại mạng
+          </span>
+          <span className="font-semibold text-primary-600 dark:text-primary-400">
+            {plan.vmType === 'NAT' ? 'Shared IPv4 + NAT' : '1 IPv4 Dedicated'}
+          </span>
+        </li>
+      </ul>
+
+      <Link
+        to={soldOut ? '#' : `/app/vps/new?planId=${plan.id}`}
+        aria-disabled={soldOut}
+        className={cn(
+          'mt-5 flex h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold transition',
+          soldOut && 'pointer-events-none bg-slate-200 text-slate-400 dark:bg-slate-800',
+          !soldOut && featured && 'bg-primary-500 text-white hover:bg-primary-600',
+          !soldOut &&
+            !featured &&
+            'border border-border bg-app text-slate-800 hover:border-primary-500 hover:text-primary-600 dark:text-slate-100',
+        )}
+      >
+        {soldOut ? 'Tạm hết hàng' : featured ? 'Thuê gói này ngay →' : 'Thuê ngay →'}
+      </Link>
+    </div>
+  );
+}
 
 export function PricingPage() {
   const { data: plans, isLoading, isError, refetch } = usePlans();
   const [filter, setFilter] = useState<'ALL' | VmType>('ALL');
+  const [months, setMonths] = useState<1 | 3>(1);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const filtered = plans?.filter((p) => filter === 'ALL' || p.vmType === filter) ?? [];
+  const comparePlans = (plans ?? []).slice(0, 4);
+  const featuredId = filtered.find((p) => p.vmType === 'KVM' && p.availableStock > 0)?.id ?? filtered[0]?.id;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold">Bảng giá VPS</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          Dùng email <code className="font-mono text-primary-500">.edu.vn</code> để tự động giảm giá sinh viên khi tạo đơn.
-        </p>
+    <div className="mx-auto max-w-6xl space-y-10 px-4 py-12">
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Bảng giá VPS Sinh Viên — <span className="text-primary-500">Minh bạch &amp; Tiết kiệm</span>
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+            Không phí ẩn, không bắt buộc thẻ tín dụng quốc tế. Thanh toán quét mã VietQR tự động kích hoạt máy chỉ sau
+            60 giây.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" /> Hạ tầng Proxmox VE · Hỗ trợ IPv4
+        </span>
       </div>
 
-      <div className="mt-8 flex justify-center gap-2">
-        {(['ALL', 'KVM', 'NAT'] as const).map((t) => (
+      {/* Student Discount Banner */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary-500/25 bg-primary-50/70 p-4 dark:bg-primary-500/10">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-500 text-white">
+            <GraduationCap className="h-5 w-5" />
+          </span>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-sm font-semibold">Tự động giảm thêm 20% sinh viên</p>
+              <span className="rounded bg-primary-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-primary-600 dark:text-primary-400">
+                EDU AUTO-PASS
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              Dùng email trường đại học (<code className="font-mono text-primary-600 dark:text-primary-400">*.edu.vn</code>)
+              khi đăng ký/thanh toán. Hệ thống tự động trừ tiền ngay, không cần chờ duyệt thủ công.
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-lg border border-primary-500/20 bg-surface px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+          <ShieldCheck className="h-4 w-4 text-emerald-500" /> Áp dụng mọi kỳ gia hạn
+        </span>
+      </div>
+
+      {/* Filter Tabs + Cycle Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              ['ALL', 'Tất cả gói'],
+              ['KVM', 'KVM Dedicated IPv4'],
+              ['NAT', 'VPS NAT Siêu Rẻ'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFilter(key)}
+              className={cn(
+                'inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition',
+                filter === key
+                  ? 'bg-primary-500 text-white'
+                  : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+              )}
+            >
+              {label}
+              {key === 'NAT' && (
+                <span
+                  className={cn(
+                    'rounded px-1.5 py-0.5 text-[10px]',
+                    filter === 'NAT' ? 'bg-white/20 text-white' : 'bg-amber-500/15 text-amber-600',
+                  )}
+                >
+                  TIẾT KIỆM
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 rounded-lg border border-border bg-surface p-1 text-xs">
           <button
-            key={t}
             type="button"
-            onClick={() => setFilter(t)}
+            onClick={() => setMonths(1)}
             className={cn(
-              'rounded-lg px-4 py-2 text-sm font-medium',
-              filter === t
-                ? 'bg-primary-500 text-white'
-                : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+              'rounded-md px-3 py-1.5 font-medium',
+              months === 1 ? 'bg-primary-500 text-white' : 'text-slate-600 dark:text-slate-300',
             )}
           >
-            {t === 'ALL' ? 'Tất cả' : t === 'KVM' ? 'KVM (IP riêng)' : 'NAT (Siêu rẻ)'}
+            Theo tháng
           </button>
-        ))}
+          <button
+            type="button"
+            onClick={() => setMonths(3)}
+            className={cn(
+              'rounded-md px-3 py-1.5 font-medium',
+              months === 3 ? 'bg-primary-500 text-white' : 'text-slate-600 dark:text-slate-300',
+            )}
+          >
+            Theo kỳ học (3 tháng)
+          </button>
+        </div>
       </div>
 
-      {isLoading && (
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {[1, 2, 3].map((i) => <div key={i} className="h-72 animate-pulse rounded-xl bg-surface" />)}
+      {/* NAT vs KVM Info Boxes */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-surface p-4">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600">
+            <Info className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wide">VPS NAT IPv4 (Chia sẻ IPv4 + Port riêng)</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Dùng chung IPv4 với các máy khác và được cấp sẵn dải port NAT để tiết kiệm chi phí tối đa. Rất phù hợp
+              chạy bot Discord/Telegram hoặc học Linux cơ bản.
+            </p>
+          </div>
         </div>
-      )}
 
-      {isError && (
-        <div className="mt-10 rounded-xl border border-border bg-surface p-8 text-center">
+        <div className="flex items-start gap-3 rounded-xl border border-primary-500/25 bg-surface p-4">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
+            <ShieldCheck className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wide">VPS KVM Dedicated IPv4 (1 IPv4 tĩnh độc quyền)</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Mỗi máy có 1 IPv4 riêng hoàn toàn (mở full port 1–65535), chạy nhân Linux độc lập, cài Docker mượt mà và
+              phù hợp cho đồ án web/production demo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Plans Grid */}
+      {isLoading ? (
+        <div className="grid gap-6 md:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-80 animate-pulse rounded-xl bg-surface" />
+          ))}
+        </div>
+      ) : isError ? (
+        <div className="rounded-xl border border-border bg-surface p-8 text-center">
           <p className="text-sm text-red-500">Không tải được bảng giá từ máy chủ.</p>
           <button
             type="button"
@@ -55,53 +331,242 @@ export function PricingPage() {
             <RefreshCw className="h-4 w-4" /> Thử lại
           </button>
         </div>
+      ) : filtered.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center text-sm text-slate-500">
+          Chưa có gói nào thuộc phân khúc này.
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-3">
+          {filtered.map((plan) => (
+            <PlanGridCard key={plan.id} plan={plan} featured={plan.id === featuredId} months={months} />
+          ))}
+        </div>
       )}
 
-      {!isLoading && !isError && (
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {filtered.map((p) => {
-            const outOfStock = p.availableStock <= 0;
-            return (
-              <div key={p.id} className="flex flex-col rounded-xl border border-border bg-surface p-6">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">{p.name}</h3>
-                  <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-medium text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
-                    {p.vmType}
+      {/* Detailed Comparison Table */}
+      {comparePlans.length > 0 && (
+        <section className="space-y-4 pt-4">
+          <div>
+            <h2 className="text-2xl font-bold">So sánh chi tiết thông số kỹ thuật</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Đối chiếu trực quan giúp bạn chọn đúng tài nguyên thực sự cần, không lãng phí chi phí.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+            <table className="w-full min-w-[640px] text-left text-xs">
+              <thead className="border-b border-border bg-app/60">
+                <tr>
+                  <th className="px-4 py-3.5 text-sm font-semibold">Tính năng kỹ thuật</th>
+                  {comparePlans.map((p) => (
+                    <th key={p.id} className="px-4 py-3.5 text-center">
+                      <p className="text-sm font-bold text-primary-600 dark:text-primary-400">{p.name}</p>
+                      <p className="font-normal text-slate-500">{formatVnd(p.priceMonthly)}/tháng</p>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                <tr className="bg-app/40 font-semibold text-slate-500">
+                  <td colSpan={comparePlans.length + 1} className="px-4 py-2">
+                    1. CẤU HÌNH PHẦN CỨNG MÁY CHỦ
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">Số nhân xử lý (vCPU)</td>
+                  {comparePlans.map((p) => (
+                    <td key={p.id} className="px-4 py-3 text-center font-semibold">
+                      {p.vcpu} vCPU
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">Dung lượng RAM</td>
+                  {comparePlans.map((p) => (
+                    <td key={p.id} className="px-4 py-3 text-center font-semibold">
+                      {p.ramMb >= 1024 ? `${p.ramMb / 1024} GB` : `${p.ramMb} MB`}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">Ổ cứng lưu trữ SSD</td>
+                  {comparePlans.map((p) => (
+                    <td key={p.id} className="px-4 py-3 text-center font-semibold">
+                      {p.diskGb} GB NVMe
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">Công nghệ ảo hóa</td>
+                  {comparePlans.map((p) => (
+                    <td key={p.id} className="px-4 py-3 text-center">
+                      {p.vmType === 'NAT' ? 'NAT / Proxmox' : 'KVM (QEMU) Proxmox'}
+                    </td>
+                  ))}
+                </tr>
+
+                <tr className="bg-app/40 font-semibold text-slate-500">
+                  <td colSpan={comparePlans.length + 1} className="px-4 py-2">
+                    2. MẠNG, ĐỊA CHỈ IP &amp; BĂNG THÔNG
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">Loại địa chỉ IPv4</td>
+                  {comparePlans.map((p) => (
+                    <td key={p.id} className="px-4 py-3 text-center">
+                      <span
+                        className={cn(
+                          'inline-block rounded px-2 py-0.5 font-medium',
+                          p.vmType === 'NAT'
+                            ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                            : 'bg-primary-50 text-primary-600 dark:bg-primary-500/15 dark:text-primary-400',
+                        )}
+                      >
+                        {p.vmType === 'NAT' ? 'Shared NAT IPv4' : '1 IPv4 Dedicated'}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">Cổng mạng (Bandwidth)</td>
+                  {comparePlans.map((p) => (
+                    <td key={p.id} className="px-4 py-3 text-center font-semibold">
+                      {p.bandwidthMbps} Mbps
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">Mở port / Firewall</td>
+                  {comparePlans.map((p) => (
+                    <td key={p.id} className="px-4 py-3 text-center">
+                      {p.vmType === 'NAT' ? 'Port được cấp sẵn' : 'Toàn quyền (1–65535)'}
+                    </td>
+                  ))}
+                </tr>
+
+                <tr className="bg-app/40 font-semibold text-slate-500">
+                  <td colSpan={comparePlans.length + 1} className="px-4 py-2">
+                    3. TÍNH NĂNG QUẢN TRỊ SINH VIÊN
+                  </td>
+                </tr>
+                {['Web Console (xterm.js) trực tiếp', 'Cài lại OS 1-Click (Ubuntu, Debian...)', 'Hỗ trợ kỹ thuật sinh viên'].map(
+                  (feat) => (
+                    <tr key={feat}>
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{feat}</td>
+                      {comparePlans.map((p) => (
+                        <td key={p.id} className="px-4 py-3 text-center">
+                          <Check className="mx-auto h-4 w-4 text-emerald-500" />
+                        </td>
+                      ))}
+                    </tr>
+                  ),
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* Course Recommendations + FAQ */}
+      <section className="grid gap-6 pt-2 lg:grid-cols-12">
+        <div className="rounded-xl border border-border bg-surface p-6 lg:col-span-5">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary-500 text-white">
+            <HelpCircle className="h-5 w-5" />
+          </span>
+          <h2 className="mt-4 text-lg font-bold">Bạn chưa biết chọn gói nào phù hợp với môn học?</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Đừng mua dư phí phạm ngân sách. Dưới đây là gợi ý cấu hình từ giảng viên &amp; sinh viên đi trước:
+          </p>
+
+          <div className="mt-5 space-y-3">
+            {[
+              {
+                title: 'Lập trình Web 1 / Nhập môn mạng',
+                desc: 'Chạy Apache/Nginx, PHP, Python cơ bản hoặc học SSH & lệnh Linux.',
+                badge: 'Gợi ý: NAT / 1GB',
+              },
+              {
+                title: 'Đồ án chuyên ngành / Docker / ReactJS',
+                desc: 'Cần IP riêng để gắn domain và chạy container Docker không lỗi.',
+                badge: 'Gợi ý: KVM 2GB+',
+              },
+              {
+                title: 'Khóa luận tốt nghiệp / Microservices',
+                desc: 'Chạy nhiều service cùng lúc (Spring Boot, Postgres, Redis, Nginx).',
+                badge: 'Gợi ý: KVM 4GB+',
+              },
+            ].map((rec) => (
+              <Link
+                key={rec.title}
+                to="/app/vps/new"
+                className="block rounded-xl border border-border bg-app p-3.5 transition hover:border-primary-500"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold">{rec.title}</p>
+                  <span className="shrink-0 rounded bg-primary-50 px-2 py-0.5 text-[10px] font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
+                    {rec.badge}
                   </span>
                 </div>
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="text-3xl font-bold">{formatVnd(p.priceMonthly)}</span>
-                  <span className="text-sm text-slate-500">/tháng</span>
-                </div>
-                {p.studentDiscountPct > 0 && (
-                  <p className="mt-1 text-xs font-medium text-cyan-600 dark:text-cyan-400">
-                    Giảm {p.studentDiscountPct}% cho tài khoản sinh viên
+                <p className="mt-1 text-[11px] text-slate-500">{rec.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-3 lg:col-span-7">
+          <h2 className="text-lg font-bold">Câu hỏi thường gặp về thanh toán &amp; máy chủ</h2>
+          {PRICING_FAQS.map((f, i) => {
+            const open = openFaq === i;
+            return (
+              <div key={f.q} className="rounded-xl border border-border bg-surface">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => setOpenFaq(open ? null : i)}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold"
+                >
+                  {f.q}
+                  <ChevronDown
+                    className={cn('h-4 w-4 shrink-0 text-slate-400 transition-transform', open && 'rotate-180')}
+                  />
+                </button>
+                {open && (
+                  <p className="border-t border-border px-5 py-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {f.a}
                   </p>
                 )}
-                <ul className="mt-5 flex-1 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" /> {p.vcpu} vCPU</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" /> {p.ramMb} MB RAM</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" /> {p.diskGb} GB SSD</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" /> {p.bandwidthMbps} Mbps</li>
-                </ul>
-                <div className="mt-4 text-xs text-slate-500">
-                  {outOfStock ? 'Hết IP khả dụng' : `Còn ${p.availableStock} máy trống`}
-                </div>
-                <Link
-                  to={outOfStock ? '#' : `/app/vps/new?planId=${p.id}`}
-                  aria-disabled={outOfStock}
-                  className={cn(
-                    'mt-3 flex h-10 items-center justify-center rounded-lg text-sm font-medium text-white',
-                    outOfStock ? 'pointer-events-none bg-slate-400' : 'bg-primary-500 hover:bg-primary-600',
-                  )}
-                >
-                  {outOfStock ? 'Hết hàng' : 'Thuê ngay'}
-                </Link>
               </div>
             );
           })}
         </div>
-      )}
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="rounded-2xl bg-gradient-to-r from-primary-600 to-primary-500 p-8 text-white shadow-lg md:flex md:items-center md:justify-between md:p-10">
+        <div className="max-w-xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold">
+            <Sparkles className="h-3.5 w-3.5" /> Dành riêng cho sinh viên Việt Nam
+          </span>
+          <h2 className="mt-3 text-2xl font-bold md:text-3xl">Sẵn sàng khởi tạo Cloud VPS đầu tiên của bạn?</h2>
+          <p className="mt-2 text-sm text-white/85">
+            Khởi động server ngay bây giờ chỉ từ 30.000 ₫. Thanh toán VietQR tiện lợi, quản lý toàn bộ qua Web Portal.
+          </p>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3 md:mt-0">
+          <Link
+            to="/app/vps/new"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-primary-600 hover:bg-primary-50"
+          >
+            Bắt đầu ngay bây giờ <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            to="/app"
+            className="inline-flex h-11 items-center rounded-lg border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20"
+          >
+            Vào Portal
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
