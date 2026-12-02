@@ -90,7 +90,8 @@ Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng 
 - **Component chuẩn:** `@/components/ui/Button` (`ButtonVariant`: `primary | secondary | glass | ghost | danger`, `ButtonSize`: `sm | md | lg | icon`, `loading?: boolean`).
 - **Hình dáng & chuyển động:** tất cả nút hành động, nút icon, filter pill, pagination và CTA `<Link>` dùng `rounded-full`, hiệu ứng nhấn `active:scale-95` (`active:scale-90` cho icon-button), `transition-[background-color,box-shadow,transform] duration-200`.
 - **Biến thể:**
-  - **Primary:** Light mode dùng nền `primary-500` (`hover:bg-primary-600`, `active:bg-primary-700`), chữ trắng; **Dark mode chuyển thành nền trắng (`dark:bg-white dark:hover:bg-slate-200`) và chữ tối (`dark:text-[#0B0E0F]`)** để nổi bật trên nền `#0B0E0F`.
+  - **Primary (CTA / Hành động):** Light mode dùng nền `primary-500` (`hover:bg-primary-600`, `active:bg-primary-700`), chữ trắng; **Dark mode chuyển thành nền trắng (`dark:bg-white dark:hover:bg-slate-200`) và chữ tối (`dark:text-[#0B0E0F]`)** để nổi bật trên nền `#0B0E0F`.
+  - **Selected / Active Pill (Filter, Tab, Toggle đang chọn):** giữ màu vàng đậm `bg-primary-500 text-white` ở cả Light và Dark mode để phân biệt rõ trạng thái đang chọn.
   - **Secondary:** nền kính bán trong suốt (`bg-white/60 dark:bg-white/[0.06]`), viền kính (`border-slate-200/70 dark:border-white/10`), `backdrop-blur-sm` + `.glass-hover`.
   - **Glass:** nền kính không viền (`bg-white/55 dark:bg-white/[0.07]`), `backdrop-blur-md` + `.glass-hover` (dùng cho nút trên header/toolbar).
   - **Ghost:** nền trong suốt, hover dùng `.glass-hover`.

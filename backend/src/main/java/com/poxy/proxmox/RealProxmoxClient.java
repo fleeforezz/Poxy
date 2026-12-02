@@ -7,11 +7,13 @@ import com.poxy.config.PoxyProperties;
 import com.poxy.domain.Enums.VmType;
 import com.poxy.domain.Node;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
 import javax.net.ssl.*;
@@ -145,8 +147,17 @@ public class RealProxmoxClient implements ProxmoxClient {
 
     @Override
     public void setPassword(Node node, int vmid, String username, String password) {
-        post(node, form("username", username, "password", password),
-                "/nodes/{node}/qemu/{vmid}/agent/set-user-password", node.getName(), vmid);
+        try {
+            post(node, form("username", username, "password", password),
+                    "/nodes/{node}/qemu/{vmid}/agent/set-user-password", node.getName(), vmid);
+        } catch (HttpClientErrorException.Forbidden ex) {
+            throw new ApiException(HttpStatus.BAD_GATEWAY,
+                    "Proxmox API Token thiếu quyền VM.GuestAgent.Unrestricted trên /vms/" + vmid
+                            + ". Hãy cấp quyền này trong Datacenter → Permissions.");
+        } catch (HttpClientErrorException ex) {
+            throw new ApiException(HttpStatus.BAD_GATEWAY,
+                    "Không thể đổi mật khẩu qua QEMU Guest Agent (VM chưa cài hoặc chưa bật qemu-guest-agent).");
+        }
     }
 
     @Override

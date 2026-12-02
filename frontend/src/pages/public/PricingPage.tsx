@@ -263,7 +263,7 @@ export function PricingPage() {
             onClick={() => setMonths(1)}
             className={cn(
               'rounded-full px-3.5 py-1.5 font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
-              months === 1 ? 'bg-primary-500 text-white shadow-sm shadow-primary-500/25 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200' : 'glass-hover text-slate-600 dark:text-slate-300',
+              months === 1 ? 'bg-primary-500 text-white shadow-sm shadow-primary-500/25' : 'glass-hover text-slate-600 dark:text-slate-300',
             )}
           >
             Theo tháng
@@ -273,7 +273,7 @@ export function PricingPage() {
             onClick={() => setMonths(3)}
             className={cn(
               'rounded-full px-3.5 py-1.5 font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
-              months === 3 ? 'bg-primary-500 text-white shadow-sm shadow-primary-500/25 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200' : 'glass-hover text-slate-600 dark:text-slate-300',
+              months === 3 ? 'bg-primary-500 text-white shadow-sm shadow-primary-500/25' : 'glass-hover text-slate-600 dark:text-slate-300',
             )}
           >
             Theo kỳ học (3 tháng)

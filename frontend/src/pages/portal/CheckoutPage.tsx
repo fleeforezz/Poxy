@@ -169,7 +169,7 @@ export function CheckoutPage() {
                       className={cn(
                         'h-8 rounded-full px-3 text-xs font-semibold active:scale-95',
                         planFilter === t
-                          ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
+                          ? 'bg-primary-500 text-white'
                           : 'glass-hover border border-border bg-app text-slate-600 dark:text-slate-300',
                       )}
                     >

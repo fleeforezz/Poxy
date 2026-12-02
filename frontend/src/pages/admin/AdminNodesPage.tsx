@@ -394,7 +394,7 @@ export function AdminNodesPage() {
               className={cn(
                 'h-9 rounded-full px-3.5 text-xs font-semibold active:scale-95',
                 filter === key
-                  ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
+                  ? 'bg-primary-500 text-white'
                   : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
@@ -568,7 +568,7 @@ export function AdminNodesPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-app/40 px-4 py-2.5 text-[11px] text-slate-500">
           <span>
-            Mẹo: Proxmox API Token cần quyền <code className="font-mono">VM.Allocate, VM.Clone, VM.Config.*, VM.PowerMgmt, VM.Console</code>.
+            Mẹo: Proxmox API Token cần quyền <code className="font-mono">VM.Allocate, VM.Clone, VM.Config.*, VM.PowerMgmt, VM.Console, VM.GuestAgent.Unrestricted</code>.
           </span>
           <span>
             Hiển thị: {filtered.length}/{totalNodes} Nodes

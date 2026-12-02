@@ -51,8 +51,11 @@ Hiện chỉ hỗ trợ clone KVM Cloud-Init.
 ## Biến môi trường quan trọng (production)
 `JWT_SECRET`, `ENCRYPTION_KEY`, `PAYMENT_WEBHOOK_SECRET`, `ADMIN_PASSWORD`, `DB_*`, `REDIS_*`, `SIMULATE_PAYMENT=false`, `SEED_DEMO_DATA=false`.
 
-## Chưa làm (giai đoạn sau)
-- WebSocket relay `/ws/console` (hiện chỉ cấp vé noVNC)
+## WebSocket Endpoints
+- `/ws/console?ticket=<consoleTicket>`: Serial Terminal WebSocket relay tới Proxmox `termproxy` cho người dùng (`xterm.js`).
+- `/ws/admin/nodes?nodeId=<uuid>&token=<jwt>`: Stream telemetry Node Proxmox thời gian thực (mỗi 2s) cho trang chi tiết Node Admin.
+
+## Chưa làm / mở rộng giai đoạn sau
 - Tích hợp cổng thanh toán thật (PayOS/SePay/Casso) — hiện có webhook chuẩn chung + giả lập
 - Email nhắc gia hạn, xác thực email OTP, refresh token, audit log
 - Proxmox thật cho LXC / NAT port-forwarding

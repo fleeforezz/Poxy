@@ -84,7 +84,7 @@ frontend/
 - Theo đúng [design.md](./design.md): token, component, badge trạng thái, microcopy.
 - **Đồng bộ Glassmorphism & Pill Button:**
   - `<aside>` dùng floating capsule `rounded-3xl` với lớp nền `.fuo-glass` (`src/styles/globals.css`), ambient backdrop blobs và thanh active trượt `.liquid-pill`.
-  - Toàn bộ nút hành động, filter pill, nút phân trang, nút icon và CTA `<Link>` dùng `rounded-full`, `.glass-hover` (với biến thể phụ/kính/icon), `active:scale-95` (`active:scale-90` cho icon-button) và `transition-[background-color,box-shadow,transform] duration-200`; nút Primary (`bg-primary-500 text-white`) chuyển thành nền trắng chữ tối ở Dark mode (`dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200`).
+  - Toàn bộ nút hành động, filter pill, nút phân trang, nút icon và CTA `<Link>` dùng `rounded-full`, `.glass-hover` (với biến thể phụ/kính/icon), `active:scale-95` (`active:scale-90` cho icon-button) và `transition-[background-color,box-shadow,transform] duration-200`; nút Primary hành động (`Thuê VPS ngay`, `Đăng nhập`, `Lưu`...) chuyển thành nền trắng chữ tối ở Dark mode (`dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200`), còn nút đang được user chọn (filter/tab/toggle active) giữ màu vàng đậm `bg-primary-500 text-white`.
   - Ưu tiên dùng `@/components/ui/Button` cho mọi nút mới hoặc khi refactor; phân biệt rõ với card selector lớn (OS, chu kỳ, gói) vẫn giữ `rounded-xl` / `rounded-2xl`.
 - Mọi danh sách có đủ 4 trạng thái: **loading (skeleton)**, **empty**, **error (có nút Thử lại)**, **data**.
 - Mọi nút gọi API: có loading + chống bấm đúp (disabled khi pending).

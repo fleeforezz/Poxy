@@ -188,7 +188,7 @@ public class ConsoleWebSocketHandler extends TextWebSocketHandler {
             synchronized (textBuf) {
                 textBuf.append(data);
                 if (last) {
-                    forwardOutput(textBuf.toString());
+                    forwardOutput(webSocket, textBuf.toString());
                     textBuf.setLength(0);
                 }
             }
@@ -203,7 +203,7 @@ public class ConsoleWebSocketHandler extends TextWebSocketHandler {
             synchronized (binBuf) {
                 binBuf.write(chunk, 0, chunk.length);
                 if (last) {
-                    forwardOutput(binBuf.toString(StandardCharsets.UTF_8));
+                    forwardOutput(webSocket, binBuf.toString(StandardCharsets.UTF_8));
                     binBuf.reset();
                 }
             }
@@ -211,11 +211,19 @@ public class ConsoleWebSocketHandler extends TextWebSocketHandler {
             return null;
         }
 
-        private void forwardOutput(String text) {
+        private void forwardOutput(WebSocket webSocket, String text) {
             if (!authed.get()) {
                 if (text.startsWith("OK")) {
                     authed.set(true);
                     text = text.substring(2);
+                    // Gửi resize mặc định và ký tự Enter để đánh thức getty login prompt trên serial0
+                    try {
+                        synchronized (webSocket) {
+                            webSocket.sendText("1:80:24:", true);
+                            webSocket.sendText("0:1:\r", true);
+                        }
+                    } catch (Exception ignored) {
+                    }
                 } else {
                     authed.set(true);
                 }

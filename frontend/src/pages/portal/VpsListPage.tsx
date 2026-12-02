@@ -159,7 +159,7 @@ export function VpsListPage() {
                 className={cn(
                   'h-9 rounded-full px-3 text-xs font-semibold transition active:scale-95',
                   tab === key
-                    ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
+                    ? 'bg-primary-500 text-white'
                     : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
                 )}
               >

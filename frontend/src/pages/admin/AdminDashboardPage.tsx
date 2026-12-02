@@ -65,8 +65,8 @@ function RevenueChart({ points }: { points: DayPoint[] }) {
       <svg viewBox={`0 0 ${w} ${h}`} className="h-52 w-full overflow-visible">
         <defs>
           <linearGradient id="poxyRevFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2A6570" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#2A6570" stopOpacity="0" />
+            <stop offset="0%" stopColor="#A16207" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#A16207" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[0.25, 0.5, 0.75, 1].map((ratio) => {
@@ -75,9 +75,9 @@ function RevenueChart({ points }: { points: DayPoint[] }) {
         })}
         {areaPath && <path d={areaPath} fill="url(#poxyRevFill)" />}
         {cntPath && (
-          <path d={cntPath} fill="none" stroke="#C8A25A" strokeWidth="1.75" strokeDasharray="4 4" />
+          <path d={cntPath} fill="none" stroke="#D4A017" strokeWidth="1.75" strokeDasharray="4 4" />
         )}
-        {linePath && <path d={linePath} fill="none" stroke="#2A6570" strokeWidth="2.5" />}
+        {linePath && <path d={linePath} fill="none" stroke="#A16207" strokeWidth="2.5" />}
         {coords.map((c, i) => (
           <g key={c.key} onMouseEnter={() => setHoverIdx(i)} onMouseLeave={() => setHoverIdx(null)}>
             <circle cx={c.x} cy={c.y} r={hoverIdx === i ? 5 : 3} className="fill-primary-500 stroke-white dark:stroke-slate-900" strokeWidth="1.5" />
@@ -364,7 +364,7 @@ export function AdminDashboardPage() {
                   onClick={() => setDaysRange(d)}
                   className={cn(
                     'rounded-full px-2.5 py-1 font-medium active:scale-95',
-                    daysRange === d ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200' : 'text-slate-500 hover:text-slate-800',
+                    daysRange === d ? 'bg-primary-500 text-white' : 'text-slate-500 hover:text-slate-800',
                   )}
                 >
                   {d} ngày

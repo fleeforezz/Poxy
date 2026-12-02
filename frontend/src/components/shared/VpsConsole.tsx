@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Terminal as XTerm } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
-import { Maximize2, RefreshCw, Terminal, Trash2 } from 'lucide-react';
+import { Maximize2, Radio, RefreshCw, Terminal, Trash2 } from 'lucide-react';
 import { vpsApi } from '@/api/vps';
 import { extractErrorMessage } from '@/api/client';
+import { cn } from '@/lib/format';
 
 interface VpsConsoleProps {
   vpsId: string;
@@ -21,6 +22,8 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
   const fitRef = useRef<FitAddon | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const pingRef = useRef<number | null>(null);
+  const reconnectRef = useRef<number | null>(null);
+  const disposedRef = useRef(false);
   const historyRef = useRef<string>('');
   const [state, setState] = useState<ConnState>('idle');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -28,11 +31,16 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
   const storageKey = `poxy_console_buf_${vpsId}`;
 
   const cleanup = useCallback(() => {
+    if (reconnectRef.current !== null) {
+      window.clearTimeout(reconnectRef.current);
+      reconnectRef.current = null;
+    }
     if (pingRef.current !== null) {
       window.clearInterval(pingRef.current);
       pingRef.current = null;
     }
     if (wsRef.current) {
+      wsRef.current.onclose = null;
       wsRef.current.close();
       wsRef.current = null;
     }
@@ -114,9 +122,18 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
           window.clearInterval(pingRef.current);
           pingRef.current = null;
         }
+        if (disposedRef.current) return;
         setState(ev.wasClean ? 'disconnected' : 'error');
         if (!ev.wasClean && ev.reason) {
           setErrorMsg(ev.reason);
+        }
+        if (running && reconnectRef.current === null) {
+          reconnectRef.current = window.setTimeout(() => {
+            reconnectRef.current = null;
+            if (!disposedRef.current && running) {
+              void connect();
+            }
+          }, 3000);
         }
       };
 
@@ -132,19 +149,32 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
         }
       });
     } catch (err) {
+      if (disposedRef.current) return;
       setState('error');
       setErrorMsg(extractErrorMessage(err, 'Không lấy được vé Console'));
+      if (running && reconnectRef.current === null) {
+        reconnectRef.current = window.setTimeout(() => {
+          reconnectRef.current = null;
+          if (!disposedRef.current && running) {
+            void connect();
+          }
+        }, 3000);
+      }
     }
   }, [cleanup, running, storageKey, vpsId]);
 
   useEffect(() => {
+    disposedRef.current = false;
     if (running) {
       void connect();
     } else {
       cleanup();
       setState('idle');
     }
-    return () => cleanup();
+    return () => {
+      disposedRef.current = true;
+      cleanup();
+    };
   }, [cleanup, connect, running]);
 
   useEffect(() => {
@@ -167,14 +197,27 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
   return (
     <div className="space-y-3 rounded-xl border border-border bg-surface p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <Terminal className="h-4 w-4 text-primary-500" />
           <span className="font-medium">
             {state === 'connecting' && 'Đang kết nối Terminal...'}
             {state === 'connected' && 'Đã kết nối Serial Terminal (xterm.js)'}
-            {state === 'disconnected' && 'Đã ngắt kết nối'}
-            {state === 'error' && (errorMsg || 'Lỗi kết nối')}
+            {state === 'disconnected' && 'Đang tự động kết nối lại...'}
+            {state === 'error' && `${errorMsg || 'Lỗi kết nối'} (tự thử lại sau 3s)`}
             {state === 'idle' && 'Sẵn sàng'}
+          </span>
+          <span
+            className={cn(
+              'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold',
+              state === 'connected'
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                : state === 'connecting'
+                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                  : 'bg-red-500/15 text-red-500',
+            )}
+          >
+            <Radio className={cn('h-3 w-3', state === 'connected' && 'animate-pulse')} />
+            {state === 'connected' ? 'Live WS' : state === 'connecting' ? 'Connecting' : 'Reconnecting'}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -210,6 +253,11 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
         ref={containerRef}
         className="h-[520px] w-full overflow-hidden rounded-lg border border-border bg-[#0B0E0F] p-2"
       />
+      <p className="text-[11px] text-slate-500">
+        Mẹo: Nếu chỉ thấy <code className="font-mono">starting serial terminal on interface serial0</code> mà chưa hiện{' '}
+        <code className="font-mono">login:</code>, hãy nhấn <strong>Enter</strong>; nếu vẫn không hiện, hãy bật{' '}
+        <code className="font-mono">serial-getty@ttyS0</code> (hoặc tham số kernel <code className="font-mono">console=ttyS0</code>) trong VM/template Proxmox.
+      </p>
     </div>
   );
 }
