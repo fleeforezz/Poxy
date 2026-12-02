@@ -185,21 +185,21 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
               sessionStorage.removeItem(storageKey);
               termRef.current?.clear();
             }}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-8 items-center gap-1 rounded-full border border-slate-200/70 bg-white/60 px-3 text-xs font-semibold backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06]"
           >
             <Trash2 className="h-3.5 w-3.5" /> Xóa lịch sử
           </button>
           <button
             type="button"
             onClick={() => void containerRef.current?.requestFullscreen()}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-8 items-center gap-1 rounded-full border border-slate-200/70 bg-white/60 px-3 text-xs font-semibold backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06]"
           >
             <Maximize2 className="h-3.5 w-3.5" /> Toàn màn hình
           </button>
           <button
             type="button"
             onClick={() => void connect()}
-            className="inline-flex h-8 items-center gap-1 rounded-lg bg-primary-500 px-3 text-xs font-medium text-white hover:bg-primary-600"
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Kết nối lại
           </button>

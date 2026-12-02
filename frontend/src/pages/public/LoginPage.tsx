@@ -78,9 +78,9 @@ export function LoginPage() {
                 type="button"
                 onClick={() => setShowPw((v) => !v)}
                 aria-label="Hiện/ẩn mật khẩu"
-                className="absolute right-2.5 top-2.5 text-slate-400"
+                className="glass-hover absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full text-slate-400 transition-[background-color,box-shadow,transform] duration-200 active:scale-90"
               >
-                {showPw ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
             {errors.password && <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>}
@@ -89,7 +89,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="h-10 w-full rounded-lg bg-primary-500 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+            className="h-10 w-full rounded-full bg-primary-500 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50"
           >
             {isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>

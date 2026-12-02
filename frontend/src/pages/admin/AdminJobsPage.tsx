@@ -142,10 +142,10 @@ export function AdminJobsPage() {
             type="button"
             onClick={() => setAutoRefresh((v) => !v)}
             className={cn(
-              'inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium',
+              'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium active:scale-95',
               autoRefresh
                 ? 'border-primary-500/40 bg-primary-50 text-primary-600 dark:bg-primary-500/15 dark:text-primary-400'
-                : 'border-border bg-surface text-slate-500',
+                : 'glass-hover border-border bg-surface text-slate-500',
             )}
           >
             <span className={cn('h-2 w-2 rounded-full', autoRefresh ? 'bg-primary-500 animate-pulse' : 'bg-slate-400')} />
@@ -154,7 +154,7 @@ export function AdminJobsPage() {
           <button
             type="button"
             onClick={() => void qc.invalidateQueries({ queryKey: ['admin', 'jobs'] })}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} /> Làm mới ngay
           </button>
@@ -163,7 +163,7 @@ export function AdminJobsPage() {
               type="button"
               disabled={retryAllFailed.isPending}
               onClick={() => retryAllFailed.mutate(failedList.map((f) => f.id))}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-red-500 px-3.5 text-xs font-semibold text-white hover:bg-red-600 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-red-500 px-3.5 text-xs font-semibold text-white hover:bg-red-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Chạy lại tất cả job lỗi ({failedList.length})
             </button>
@@ -266,10 +266,10 @@ export function AdminJobsPage() {
               type="button"
               onClick={() => setTab(key)}
               className={cn(
-                'h-8 rounded-full px-3.5 text-xs font-semibold transition',
+                'h-8 rounded-full px-3.5 text-xs font-semibold transition active:scale-95',
                 tab === key
                   ? 'bg-primary-500 text-white'
-                  : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                  : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
               {label}
@@ -382,7 +382,7 @@ export function AdminJobsPage() {
                   type="button"
                   onClick={() => setDrawerClosed(true)}
                   aria-label="Đóng chi tiết"
-                  className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover rounded-full rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -425,7 +425,7 @@ export function AdminJobsPage() {
                     <button
                       type="button"
                       onClick={() => void handleCopyLog(activeJob.errorMessage!)}
-                      className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] hover:bg-slate-100 dark:hover:bg-slate-800"
+                      className="glass-hover rounded-full inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                     >
                       {copiedLog ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                       Sao chép Log
@@ -448,7 +448,7 @@ export function AdminJobsPage() {
                 <button
                   type="button"
                   onClick={() => setShowPayload((v) => !v)}
-                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-xs font-semibold"
+                  className="rounded-full flex w-full items-center justify-between px-3.5 py-2.5 text-xs font-semibold active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <Code2 className="h-3.5 w-3.5 text-primary-500" /> Raw Job Payload (JSON)
@@ -469,7 +469,7 @@ export function AdminJobsPage() {
                   type="button"
                   disabled={retry.isPending}
                   onClick={() => retry.mutate(activeJob.id)}
-                  className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary-500 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+                  className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   {retry.isPending ? 'Đang đưa vào hàng đợi...' : 'Chạy lại Job ngay (Retry)'}

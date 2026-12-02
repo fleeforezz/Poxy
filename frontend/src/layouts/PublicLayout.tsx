@@ -48,25 +48,28 @@ export function PublicLayout() {
               type="button"
               onClick={toggleDark}
               aria-label="Đổi giao diện sáng/tối"
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="glass-hover grid size-[38px] place-items-center rounded-full bg-white/55 text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:bg-white/[0.07] dark:text-slate-200"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             {user ? (
               <Link
                 to="/app"
-                className="rounded-lg bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
+                className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
               >
                 Vào Portal
               </Link>
             ) : (
               <>
-                <Link to="/login" className="px-3 py-2 text-slate-700 hover:text-primary-500 dark:text-slate-200">
+                <Link
+                  to="/login"
+                  className="glass-hover inline-flex h-[38px] items-center rounded-full bg-white/55 px-4 text-sm font-semibold text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:bg-white/[0.07] dark:text-slate-200"
+                >
                   Đăng nhập
                 </Link>
                 <Link
                   to="/register"
-                  className="rounded-lg bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
+                  className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
                 >
                   Đăng ký ngay
                 </Link>

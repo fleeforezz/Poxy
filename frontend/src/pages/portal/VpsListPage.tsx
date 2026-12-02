@@ -21,6 +21,8 @@ import type { PlanView, VpsResponse } from '@/api/types';
 import { usePlans, useVpsList } from '@/hooks/useQueries';
 import { useUiStore } from '@/stores/ui.store';
 import { StatusBadge } from '@/components/shared/StatusBadge';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { TableSkeleton } from '@/components/shared/Skeleton';
 import { cn, formatDateTime } from '@/lib/format';
 
 type FilterTab = 'ALL' | 'RUNNING' | 'PROVISIONING' | 'STOPPED' | 'EXPIRING';
@@ -121,7 +123,7 @@ export function VpsListPage() {
 
         <Link
           to="/app/vps/new"
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-600"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
         >
           <Plus className="h-4 w-4" /> Thuê VPS mới
         </Link>
@@ -155,10 +157,10 @@ export function VpsListPage() {
                 type="button"
                 onClick={() => setTab(key)}
                 className={cn(
-                  'h-9 rounded-lg px-3 text-xs font-semibold transition',
+                  'h-9 rounded-full px-3 text-xs font-semibold transition active:scale-95',
                   tab === key
                     ? 'bg-primary-500 text-white'
-                    : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                    : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
                 )}
               >
                 {label}
@@ -170,7 +172,7 @@ export function VpsListPage() {
         <button
           type="button"
           onClick={() => void refetch()}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="glass-hover inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
         >
           <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} /> Làm mới
         </button>
@@ -178,32 +180,35 @@ export function VpsListPage() {
 
       {/* Table */}
       {isLoading ? (
-        <div className="space-y-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-20 animate-pulse rounded-xl bg-surface" />
-          ))}
-        </div>
+        <TableSkeleton rows={4} />
       ) : isError ? (
         <div className="rounded-xl border border-border bg-surface p-8 text-center">
           <p className="text-sm text-red-500">Không tải được danh sách VPS.</p>
           <button
             type="button"
             onClick={() => void refetch()}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-primary-500 px-4 py-2 text-xs text-white"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary-500 px-4 py-2 text-xs text-white active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Thử lại
           </button>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center">
-          <p className="text-sm text-slate-500">Chưa có VPS nào phù hợp.</p>
-          <Link
-            to="/app/vps/new"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary-500 px-4 text-xs font-semibold text-white"
-          >
-            Thuê VPS đầu tiên
-          </Link>
-        </div>
+        <EmptyState
+          icon={<Server className="h-6 w-6" />}
+          title={all.length === 0 ? 'Bạn chưa có máy chủ VPS nào' : 'Không tìm thấy VPS phù hợp'}
+          description={
+            all.length === 0
+              ? 'Thuê máy chủ đầu tiên chỉ từ 30.000 ₫/tháng. Cấp máy tự động trong 60 giây qua VietQR.'
+              : 'Không có máy chủ nào khớp với từ khóa hoặc bộ lọc hiện tại.'
+          }
+          actionLabel="+ Thuê VPS mới"
+          actionTo="/app/vps/new"
+          secondaryLabel={all.length > 0 ? 'Xóa bộ lọc' : undefined}
+          onSecondary={() => {
+            setTab('ALL');
+            setSearch('');
+          }}
+        />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border bg-surface">
           <table className="w-full min-w-[820px] text-left text-sm">
@@ -255,7 +260,7 @@ export function VpsListPage() {
                               type="button"
                               onClick={() => void handleCopy(v)}
                               aria-label="Sao chép IP"
-                              className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              className="glass-hover rounded-full rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
                             >
                               {copiedId === v.id ? (
                                 <Check className="h-3.5 w-3.5 text-emerald-500" />
@@ -323,7 +328,7 @@ export function VpsListPage() {
                         <Link
                           to={`/app/vps/${v.id}`}
                           aria-label="Mở chi tiết & Console"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                          className="glass-hover inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                         >
                           <Terminal className="h-3.5 w-3.5" />
                         </Link>
@@ -337,7 +342,7 @@ export function VpsListPage() {
                             type="button"
                             disabled={powerMut.isPending}
                             onClick={() => powerMut.mutate({ id: v.id, action: 'start' })}
-                            className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 text-xs font-semibold text-emerald-600 hover:bg-emerald-600 hover:text-white dark:text-emerald-400"
+                            className="inline-flex h-8 items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 text-xs font-semibold text-emerald-600 hover:bg-emerald-600 hover:text-white dark:text-emerald-400 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                           >
                             <Play className="h-3 w-3" /> Bật máy
                           </button>
@@ -345,10 +350,10 @@ export function VpsListPage() {
                           <Link
                             to={expiringSoon ? `/app/vps/${v.id}/renew` : `/app/vps/${v.id}`}
                             className={cn(
-                              'inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-semibold',
+                              'inline-flex h-8 items-center rounded-full px-2.5 text-xs font-semibold active:scale-95',
                               expiringSoon
                                 ? 'bg-red-500/10 text-red-600 hover:bg-red-500 hover:text-white'
-                                : 'border border-border hover:bg-slate-100 dark:hover:bg-slate-800',
+                                : 'glass-hover border border-border hover:bg-slate-100 dark:hover:bg-slate-800',
                             )}
                           >
                             {expiringSoon ? 'Gia hạn' : 'Quản lý'}
@@ -361,7 +366,7 @@ export function VpsListPage() {
                               type="button"
                               onClick={() => setOpenMenuId(openMenuId === v.id ? null : v.id)}
                               aria-label="Menu thao tác"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              className="glass-hover inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                             >
                               <MoreVertical className="h-4 w-4" />
                             </button>
@@ -369,7 +374,7 @@ export function VpsListPage() {
                               <div className="absolute right-0 z-20 mt-1 w-40 rounded-xl border border-border bg-elevated p-1 text-left text-xs shadow-lg">
                                 <Link
                                   to={`/app/vps/${v.id}`}
-                                  className="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                  className="glass-hover block rounded-full px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                                 >
                                   Mở chi tiết
                                 </Link>
@@ -377,7 +382,7 @@ export function VpsListPage() {
                                   <button
                                     type="button"
                                     onClick={() => powerMut.mutate({ id: v.id, action: 'start' })}
-                                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                    className="glass-hover flex w-full items-center gap-2 rounded-full px-3 py-2 text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                                   >
                                     <Play className="h-3.5 w-3.5" /> Bật máy
                                   </button>
@@ -386,14 +391,14 @@ export function VpsListPage() {
                                     <button
                                       type="button"
                                       onClick={() => powerMut.mutate({ id: v.id, action: 'reboot' })}
-                                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                      className="glass-hover flex w-full items-center gap-2 rounded-full px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                                     >
                                       <RotateCcw className="h-3.5 w-3.5" /> Khởi động lại
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => powerMut.mutate({ id: v.id, action: 'stop' })}
-                                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-red-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                      className="glass-hover flex w-full items-center gap-2 rounded-full px-3 py-2 text-red-500 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                                     >
                                       <Power className="h-3.5 w-3.5" /> Tắt máy
                                     </button>

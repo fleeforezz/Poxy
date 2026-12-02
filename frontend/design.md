@@ -66,18 +66,39 @@ Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng 
 | Caption | 12 / 16 | 500 | Nhãn, helper text, badge |
 | Mono | 13 / 20 | 500 | Dữ liệu kỹ thuật |
 
-## 5. Khoảng cách, bo góc, đổ bóng
+## 5. Khoảng cách, bo góc, đổ bóng & Glassmorphism
 - **Lưới spacing 4px:** 4, 8, 12, 16, 24, 32, 48, 64.
-- **Bo góc:** input/nút `8px`, card `12px`, modal `16px`, badge `999px`.
-- **Đổ bóng (light):** card `0 1px 2px rgba(15,23,42,.06)`; modal `0 20px 50px rgba(15,23,42,.18)`. Dark mode ưu tiên viền thay vì bóng.
-- **Container tối đa:** 1200px (landing), dashboard full-width với sidebar 248px.
+- **Bo góc:**
+  - Nút hành động, filter pill, pagination, CTA `<Link>`: `9999px` (`rounded-full`)
+  - Input / select: `8px`–`12px` (`rounded-lg` / `rounded-xl`)
+  - Card & **Card selector lớn** (chọn OS, chu kỳ thanh toán, gói VPS nhiều dòng): `12px`–`16px` (`rounded-xl` / `rounded-2xl`, **không** dùng `rounded-full` để tránh méo hình)
+  - Modal: `16px` (`rounded-2xl`), Floating glass `<aside>`: `24px` (`rounded-3xl`), Badge: `999px` (`rounded-full`)
+- **Đổ bóng (light):** card `0 1px 2px rgba(15,23,42,.06)`; modal `0 20px 50px rgba(15,23,42,.18)`; glass surface dùng `--shadow-glass`. Dark mode ưu tiên viền kính & ánh sáng viền thay vì bóng đậm.
+- **Hệ thống Glassmorphism (`src/styles/globals.css`):**
+  - CSS variables (Light & Dark): `--glass-fill`, `--glass-edge`, `--shadow-glass`, `--liquid-pill-bg`, `--liquid-pill-shadow`, `--glass-hover-bg`.
+  - `.fuo-glass`: lớp nền kính tuyệt đối (`position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(ellipse at center, var(--glass-fill) 30%, var(--glass-edge) 100%); backdrop-filter: blur(14px) saturate(190%) brightness(1.04); box-shadow: var(--shadow-glass)`). Nội dung bên trên đặt `relative z-10`.
+  - `.liquid-pill`: nền pill trượt cho mục đang active (`background: var(--liquid-pill-bg); box-shadow: var(--liquid-pill-shadow); backdrop-filter: blur(10px) saturate(160%)`) kèm vạch chỉ báo `bg-primary-500`.
+  - `.glass-hover`: hiệu ứng hover kính mờ (`var(--glass-hover-bg)` + highlight viền trên) cho nút phụ, ghost, icon-button và nav-item.
+- **Container tối đa:** 1200px (landing), dashboard full-width với floating sidebar `w-64` (`256px`).
 - **Breakpoints:** `sm 640`, `md 768`, `lg 1024`, `xl 1280`.
 
 ## 6. Thành phần (Components)
 
-### Nút
-- **Primary** (nền `primary-500`, chữ trắng), **Secondary** (viền + nền trong suốt), **Ghost** (chỉ chữ), **Danger** (nền `danger-500`).
-- Cao 40px (mặc định), 32px (nhỏ), 48px (lớn, CTA). Có trạng thái loading (spinner, vô hiệu hóa) và disabled.
+### Nút (đồng bộ phong cách Glassmorphism & Pill của `<aside>`)
+- **Component chuẩn:** `@/components/ui/Button` (`ButtonVariant`: `primary | secondary | glass | ghost | danger`, `ButtonSize`: `sm | md | lg | icon`, `loading?: boolean`).
+- **Hình dáng & chuyển động:** tất cả nút hành động, nút icon, filter pill, pagination và CTA `<Link>` dùng `rounded-full`, hiệu ứng nhấn `active:scale-95` (`active:scale-90` cho icon-button), `transition-[background-color,box-shadow,transform] duration-200`.
+- **Biến thể:**
+  - **Primary:** nền `primary-500` (`hover:bg-primary-600`, `active:bg-primary-700`), chữ trắng, `shadow-sm shadow-primary-500/25`.
+  - **Secondary:** nền kính bán trong suốt (`bg-white/60 dark:bg-white/[0.06]`), viền kính (`border-slate-200/70 dark:border-white/10`), `backdrop-blur-sm` + `.glass-hover`.
+  - **Glass:** nền kính không viền (`bg-white/55 dark:bg-white/[0.07]`), `backdrop-blur-md` + `.glass-hover` (dùng cho nút trên header/toolbar).
+  - **Ghost:** nền trong suốt, hover dùng `.glass-hover`.
+  - **Danger:** nền `danger-500` (`hover:bg-red-600`, chữ trắng) hoặc biến thể nhẹ `text-red-500 hover:bg-red-500/10` cho thao tác phụ.
+- **Kích thước:**
+  - `sm`: cao `32px` (`h-8 px-3 text-xs`)
+  - `md` (mặc định): cao `38px`–`40px` (`h-[38px] px-4 text-sm font-semibold`)
+  - `lg` (CTA): cao `44px`–`48px` (`h-11 px-6 text-sm font-semibold`)
+  - `icon`: vuông tròn `size-[38px]` (`rounded-full glass-hover`, `aria-label` bắt buộc)
+- Có trạng thái `loading` (spinner + vô hiệu hóa chống bấm đúp) và `disabled`.
 
 ### Form
 - Label phía trên, helper text 12px dưới input, lỗi hiển thị màu `danger-500` + icon, thông điệp bằng tiếng Việt.

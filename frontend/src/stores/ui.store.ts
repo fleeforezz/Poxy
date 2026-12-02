@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type ToastType = 'success' | 'error' | 'info';
+export type ToastType = 'success' | 'error' | 'info' | 'warning';
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 export interface ToastItem {

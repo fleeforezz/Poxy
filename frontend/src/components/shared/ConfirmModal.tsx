@@ -61,7 +61,7 @@ export function ConfirmModal({
               setTyped('');
               onClose();
             }}
-            className="h-10 rounded-lg border border-border px-4 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover h-10 rounded-full border border-slate-200/70 bg-white/60 px-4 text-sm font-semibold backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06]"
           >
             Hủy
           </button>
@@ -72,7 +72,7 @@ export function ConfirmModal({
               setTyped('');
               onConfirm();
             }}
-            className="h-10 rounded-lg bg-red-500 px-4 text-sm font-medium text-white hover:bg-red-600 disabled:opacity-50"
+            className="h-10 rounded-full bg-red-500 px-4 text-sm font-semibold text-white shadow-sm shadow-red-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-red-600 active:scale-95 disabled:opacity-50"
           >
             {loading ? 'Đang xử lý...' : confirmText}
           </button>

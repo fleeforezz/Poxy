@@ -33,7 +33,7 @@ export function CopyField({ label, value, secret = false }: CopyFieldProps) {
               type="button"
               onClick={() => setRevealed((v) => !v)}
               aria-label={revealed ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              className="rounded p-1 text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-800"
+              className="glass-hover grid size-7 place-items-center rounded-full text-slate-500 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:text-slate-400"
             >
               {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -42,7 +42,7 @@ export function CopyField({ label, value, secret = false }: CopyFieldProps) {
             type="button"
             onClick={() => void handleCopy()}
             aria-label="Sao chép"
-            className="rounded p-1 text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-800"
+            className="glass-hover grid size-7 place-items-center rounded-full text-slate-500 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:text-slate-400"
           >
             {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
           </button>

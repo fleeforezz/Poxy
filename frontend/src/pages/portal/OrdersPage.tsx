@@ -18,6 +18,8 @@ import { useUiStore } from '@/stores/ui.store';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Countdown } from '@/components/shared/Countdown';
 import { ConfirmModal } from '@/components/shared/ConfirmModal';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { TableSkeleton } from '@/components/shared/Skeleton';
 import { cn, formatDateTime, formatVnd } from '@/lib/format';
 
 type StatusTab = 'ALL' | 'PENDING' | 'WORKING' | 'COMPLETED' | 'DEAD';
@@ -119,13 +121,13 @@ export function OrdersPage() {
           <button
             type="button"
             onClick={exportCsv}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-app px-3.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-app px-3.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <Download className="h-3.5 w-3.5" /> Xuất file CSV
           </button>
           <Link
             to="/app/vps/new"
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <Plus className="h-4 w-4" /> Thuê VPS mới
           </Link>
@@ -160,13 +162,13 @@ export function OrdersPage() {
             <button
               type="button"
               onClick={() => setCancelTargetId(firstPending.id)}
-              className="h-9 rounded-lg border border-border bg-surface px-3 text-xs font-semibold text-red-500 hover:bg-red-500/10"
+              className="h-9 rounded-full border border-border bg-surface px-3 text-xs font-semibold text-red-500 hover:bg-red-500/10 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
             >
               Hủy đơn
             </button>
             <Link
               to={`/app/orders/${firstPending.id}/pay`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-amber-500 px-4 text-xs font-semibold text-white hover:bg-amber-600"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-amber-500 px-4 text-xs font-semibold text-white hover:bg-amber-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
             >
               <QrCode className="h-3.5 w-3.5" /> Quét VietQR ngay
             </Link>
@@ -192,10 +194,10 @@ export function OrdersPage() {
                 type="button"
                 onClick={() => setTab(key)}
                 className={cn(
-                  'h-8 rounded-full px-3.5 text-xs font-semibold transition',
+                  'h-8 rounded-full px-3.5 text-xs font-semibold transition active:scale-95',
                   tab === key
                     ? 'bg-primary-500 text-white'
-                    : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                    : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
                 )}
               >
                 {label}
@@ -206,7 +208,7 @@ export function OrdersPage() {
           <button
             type="button"
             onClick={() => void refetch()}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} /> Làm mới
           </button>
@@ -237,28 +239,32 @@ export function OrdersPage() {
 
       {/* Table */}
       {isLoading ? (
-        <div className="h-56 animate-pulse rounded-xl bg-surface" />
+        <TableSkeleton rows={5} />
       ) : isError ? (
         <div className="rounded-xl border border-border bg-surface p-8 text-center">
           <p className="text-sm text-red-500">Không tải được danh sách đơn hàng.</p>
           <button
             type="button"
             onClick={() => void refetch()}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-primary-500 px-4 py-2 text-xs text-white"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary-500 px-4 py-2 text-xs text-white active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Thử lại
           </button>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center">
-          <p className="text-sm text-slate-500">Không có đơn hàng nào phù hợp.</p>
-          <Link
-            to="/app/vps/new"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary-500 px-4 text-xs font-semibold text-white"
-          >
-            + Thuê VPS mới
-          </Link>
-        </div>
+        <EmptyState
+          icon={<QrCode className="h-6 w-6" />}
+          title={all.length === 0 ? 'Bạn chưa có đơn hàng nào' : 'Không tìm thấy đơn hàng phù hợp'}
+          description="Chọn cấu hình gói VPS và thanh toán bằng VietQR để khởi tạo máy chủ trong 60 giây."
+          actionLabel="+ Thuê VPS mới"
+          actionTo="/app/vps/new"
+          secondaryLabel={all.length > 0 ? 'Xóa bộ lọc' : undefined}
+          onSecondary={() => {
+            setTab('ALL');
+            setTypeFilter('ALL');
+            setSearch('');
+          }}
+        />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border bg-surface">
           <table className="w-full min-w-[820px] text-left text-sm">
@@ -303,7 +309,7 @@ export function OrdersPage() {
                           type="button"
                           onClick={() => void handleCopyCode(o.id, o.orderCode)}
                           aria-label="Sao chép mã đơn"
-                          className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="glass-hover rounded-full rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
                         >
                           {copiedId === o.id ? (
                             <Check className="h-3 w-3 text-emerald-500" />
@@ -371,13 +377,13 @@ export function OrdersPage() {
                             <button
                               type="button"
                               onClick={() => setCancelTargetId(o.id)}
-                              className="rounded-lg border border-border px-2.5 py-1 text-[11px] font-medium text-red-500 hover:bg-red-500/10"
+                              className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-red-500 hover:bg-red-500/10 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                             >
                               Hủy
                             </button>
                             <Link
                               to={`/app/orders/${o.id}/pay`}
-                              className="rounded-lg bg-primary-500 px-3 py-1 text-[11px] font-semibold text-white hover:bg-primary-600"
+                              className="rounded-full bg-primary-500 px-3 py-1 text-[11px] font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                             >
                               Thanh toán
                             </Link>
@@ -385,7 +391,7 @@ export function OrdersPage() {
                         ) : o.targetVpsId ? (
                           <Link
                             to={`/app/vps/${o.targetVpsId}`}
-                            className="rounded-lg border border-border px-2.5 py-1 text-[11px] font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                            className="glass-hover rounded-full border border-border px-2.5 py-1 text-[11px] font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                           >
                             Xem VPS
                           </Link>

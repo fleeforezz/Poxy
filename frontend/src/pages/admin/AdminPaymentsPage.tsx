@@ -145,14 +145,14 @@ export function AdminPaymentsPage() {
           <button
             type="button"
             onClick={() => void qc.invalidateQueries({ queryKey: ['admin', 'payments'] })}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} /> Làm mới
           </button>
           <button
             type="button"
             onClick={exportCsv}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <Download className="h-3.5 w-3.5" /> Xuất đối soát CSV
           </button>
@@ -253,10 +253,10 @@ export function AdminPaymentsPage() {
               type="button"
               onClick={() => setTab(key)}
               className={cn(
-                'h-8 rounded-full px-3.5 text-xs font-semibold transition',
+                'h-8 rounded-full px-3.5 text-xs font-semibold transition active:scale-95',
                 tab === key
                   ? 'bg-primary-500 text-white'
-                  : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                  : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
               {label}
@@ -360,7 +360,7 @@ export function AdminPaymentsPage() {
                     type="button"
                     onClick={() => setDrawerClosed(true)}
                     aria-label="Đóng chi tiết"
-                    className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="glass-hover rounded-full rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -414,7 +414,7 @@ export function AdminPaymentsPage() {
                   <button
                     type="button"
                     onClick={() => void handleCopyJson(activeTx.rawPayload)}
-                    className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="glass-hover rounded-full inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                   >
                     {copiedJson ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                     Sao chép JSON
@@ -429,7 +429,7 @@ export function AdminPaymentsPage() {
             <div className="mt-4 flex justify-end border-t border-border pt-3">
               <Link
                 to="/admin/orders"
-                className="inline-flex h-9 items-center rounded-lg bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600"
+                className="inline-flex h-9 items-center rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
               >
                 Mở Đơn hàng đối soát →
               </Link>

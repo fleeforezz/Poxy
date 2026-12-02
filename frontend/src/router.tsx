@@ -5,7 +5,9 @@ import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { LandingPage } from '@/pages/public/LandingPage';
 import { PricingPage } from '@/pages/public/PricingPage';
 import { LoginPage } from '@/pages/public/LoginPage';
+import { NotFoundPage } from '@/pages/public/NotFoundPage';
 import { RegisterPage } from '@/pages/public/RegisterPage';
+import { RouteErrorPage } from '@/pages/public/RouteErrorPage';
 import { DashboardPage } from '@/pages/portal/DashboardPage';
 import { VpsListPage } from '@/pages/portal/VpsListPage';
 import { CheckoutPage } from '@/pages/portal/CheckoutPage';
@@ -40,15 +42,18 @@ function AdminRoute() {
 export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
+    errorElement: <RouteErrorPage />,
     children: [
       { path: '/', element: <LandingPage /> },
       { path: '/pricing', element: <PricingPage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
   {
     element: <ProtectedRoute />,
+    errorElement: <RouteErrorPage />,
     children: [
       {
         path: '/app',
@@ -68,6 +73,7 @@ export const router = createBrowserRouter([
   },
   {
     element: <AdminRoute />,
+    errorElement: <RouteErrorPage />,
     children: [
       {
         path: '/admin',
@@ -86,5 +92,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  { path: '*', element: <Navigate to="/" replace /> },
 ]);

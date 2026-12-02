@@ -82,6 +82,10 @@ frontend/
 
 ## 7. Giao diện & UX
 - Theo đúng [design.md](./design.md): token, component, badge trạng thái, microcopy.
+- **Đồng bộ Glassmorphism & Pill Button:**
+  - `<aside>` dùng floating capsule `rounded-3xl` với lớp nền `.fuo-glass` (`src/styles/globals.css`), ambient backdrop blobs và thanh active trượt `.liquid-pill`.
+  - Toàn bộ nút hành động, filter pill, nút phân trang, nút icon và CTA `<Link>` dùng `rounded-full`, `.glass-hover` (với biến thể phụ/kính/icon), `active:scale-95` (`active:scale-90` cho icon-button) và `transition-[background-color,box-shadow,transform] duration-200`.
+  - Ưu tiên dùng `@/components/ui/Button` cho mọi nút mới hoặc khi refactor; phân biệt rõ với card selector lớn (OS, chu kỳ, gói) vẫn giữ `rounded-xl` / `rounded-2xl`.
 - Mọi danh sách có đủ 4 trạng thái: **loading (skeleton)**, **empty**, **error (có nút Thử lại)**, **data**.
 - Mọi nút gọi API: có loading + chống bấm đúp (disabled khi pending).
 - Thao tác nguy hiểm (tắt máy, cài lại OS, hủy đơn): **modal xác nhận**; Cài lại OS yêu cầu gõ tên hostname để xác nhận.
@@ -110,6 +114,6 @@ frontend/
 
 ## 12. Khi dùng AI / Stitch sinh code
 1. Luôn đọc `design.md` + `screens.md` trước khi tạo UI.
-2. Mã sinh ra phải tuân thủ rule này (TypeScript strict, token màu, cấu trúc thư mục); không tạo thư viện/pattern mới ngoài bảng ở mục 1.
+2. Mã sinh ra phải tuân thủ rule này (TypeScript strict, token màu, cấu trúc thư mục); tái sử dụng `@/components/ui/Button` và các class `.fuo-glass`, `.liquid-pill`, `.glass-hover` trong `src/styles/globals.css`, không tự tạo nút `rounded-lg` hay thư viện mới ngoài bảng ở mục 1.
 3. UI sinh từ Stitch chỉ là **khung giao diện**: phải thay dữ liệu mẫu bằng dữ liệu thật qua hook API, bổ sung đủ 4 trạng thái (loading/empty/error/data) và xử lý lỗi.
 4. Dữ liệu mẫu chỉ dùng cho prototype, không giữ lại trong code chính thức.

@@ -167,10 +167,10 @@ export function CheckoutPage() {
                       type="button"
                       onClick={() => setPlanFilter(t)}
                       className={cn(
-                        'h-8 rounded-lg px-3 text-xs font-semibold',
+                        'h-8 rounded-full px-3 text-xs font-semibold active:scale-95',
                         planFilter === t
                           ? 'bg-primary-500 text-white'
-                          : 'border border-border bg-app text-slate-600 dark:text-slate-300',
+                          : 'glass-hover border border-border bg-app text-slate-600 dark:text-slate-300',
                       )}
                     >
                       {t === 'ALL' ? 'Tất cả' : t}
@@ -236,7 +236,7 @@ export function CheckoutPage() {
                   type="button"
                   disabled={!selectedPlan || selectedPlan.availableStock <= 0}
                   onClick={() => setStep(2)}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   Tiếp tục cấu hình <ArrowRight className="h-4 w-4" />
                 </button>
@@ -369,7 +369,7 @@ export function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <ArrowLeft className="h-4 w-4" /> Quay lại chọn gói
                 </button>
@@ -377,7 +377,7 @@ export function CheckoutPage() {
                   type="button"
                   disabled={!selectedPlan || !selectedOs || !hostnameValid}
                   onClick={() => setStep(3)}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   Kiểm tra &amp; Xác nhận thanh toán <ArrowRight className="h-4 w-4" />
                 </button>
@@ -436,7 +436,7 @@ export function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <ArrowLeft className="h-4 w-4" /> Quay lại cấu hình
                 </button>
@@ -444,7 +444,7 @@ export function CheckoutPage() {
                   type="button"
                   disabled={!canSubmit || createOrder.isPending}
                   onClick={() => void handleCreateOrder()}
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <Zap className="h-4 w-4" />
                   {createOrder.isPending ? 'Đang tạo đơn...' : 'Tạo đơn & Thanh toán VietQR'}
@@ -520,7 +520,7 @@ export function CheckoutPage() {
                 if (step < 3) setStep((step + 1) as 2 | 3);
                 else void handleCreateOrder();
               }}
-              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary-500 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
             >
               <Zap className="h-4 w-4" />
               {step < 3

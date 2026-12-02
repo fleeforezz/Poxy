@@ -179,7 +179,7 @@ export function OrderPayPage() {
                 <button
                   type="button"
                   onClick={() => void handleCopy('bank', order.payment.bankId, 'tên ngân hàng')}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover inline-flex h-8 items-center gap-1 rounded-full border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   {copiedKey === 'bank' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                   Sao chép
@@ -195,7 +195,7 @@ export function OrderPayPage() {
                 <button
                   type="button"
                   onClick={() => void handleCopy('accNo', order.payment.accountNo, 'số tài khoản')}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover inline-flex h-8 items-center gap-1 rounded-full border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   {copiedKey === 'accNo' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                   Sao chép
@@ -211,7 +211,7 @@ export function OrderPayPage() {
                 <button
                   type="button"
                   onClick={() => void handleCopy('accName', order.payment.accountName, 'chủ tài khoản')}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover inline-flex h-8 items-center gap-1 rounded-full border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   {copiedKey === 'accName' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                   Sao chép
@@ -227,7 +227,7 @@ export function OrderPayPage() {
                 <button
                   type="button"
                   onClick={() => void handleCopy('amount', String(order.payment.amount), 'số tiền')}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover inline-flex h-8 items-center gap-1 rounded-full border border-border bg-surface px-2.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   {copiedKey === 'amount' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                   Sao chép số tiền
@@ -247,7 +247,7 @@ export function OrderPayPage() {
                 <button
                   type="button"
                   onClick={() => void handleCopy('content', order.payment.transferContent, 'nội dung chuyển khoản')}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   {copiedKey === 'content' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   Sao chép nội dung
@@ -276,7 +276,7 @@ export function OrderPayPage() {
                   void refetch();
                   pushToast('info', 'Đang kiểm tra trạng thái thanh toán mới nhất...');
                 }}
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-app px-4 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="glass-hover inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-app px-4 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
               >
                 <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} /> Tôi đã chuyển khoản
               </button>
@@ -285,7 +285,7 @@ export function OrderPayPage() {
                 type="button"
                 disabled={simulatePayment.isPending}
                 onClick={() => simulatePayment.mutate(order.id)}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-emerald-600 px-4 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                className="glass-hover inline-flex h-10 flex-1 items-center justify-center rounded-full bg-emerald-600 px-4 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
               >
                 {simulatePayment.isPending ? 'Đang xử lý...' : '[DEV] Giả lập đã thanh toán'}
               </button>
@@ -293,7 +293,7 @@ export function OrderPayPage() {
               <button
                 type="button"
                 onClick={() => setConfirmCancel(true)}
-                className="inline-flex h-10 items-center rounded-lg px-3.5 text-xs font-semibold text-red-500 hover:bg-red-500/10"
+                className="inline-flex h-10 items-center rounded-full px-3.5 text-xs font-semibold text-red-500 hover:bg-red-500/10 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
               >
                 Hủy đơn
               </button>
@@ -322,7 +322,7 @@ export function OrderPayPage() {
           {order.targetVpsId && (
             <Link
               to={`/app/vps/${order.targetVpsId}`}
-              className="mt-6 inline-flex h-10 items-center rounded-lg bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600"
+              className="mt-6 inline-flex h-10 items-center rounded-full bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
             >
               Mở trang quản lý VPS
             </Link>
@@ -338,7 +338,7 @@ export function OrderPayPage() {
           <p className="mt-1 text-sm text-slate-500">IP giữ chỗ đã được giải phóng về hệ thống.</p>
           <Link
             to="/app/vps/new"
-            className="mt-5 inline-flex h-10 items-center rounded-lg bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600"
+            className="mt-5 inline-flex h-10 items-center rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             Tạo đơn mới
           </Link>

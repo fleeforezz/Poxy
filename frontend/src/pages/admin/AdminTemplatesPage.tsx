@@ -143,7 +143,7 @@ export function AdminTemplatesPage() {
           <button
             type="button"
             onClick={() => void qc.invalidateQueries({ queryKey: ['admin', 'templates'] })}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} /> Làm mới
           </button>
@@ -153,7 +153,7 @@ export function AdminTemplatesPage() {
               setSlugTouched(false);
               setModalOpen(true);
             }}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
           >
             <Plus className="h-4 w-4" /> Thêm hệ điều hành
           </button>
@@ -251,10 +251,10 @@ export function AdminTemplatesPage() {
               type="button"
               onClick={() => setTab(key)}
               className={cn(
-                'h-8 rounded-full px-3.5 text-xs font-semibold transition',
+                'h-8 rounded-full px-3.5 text-xs font-semibold transition active:scale-95',
                 tab === key
                   ? 'bg-primary-500 text-white'
-                  : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                  : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
               {label}
@@ -382,7 +382,7 @@ export function AdminTemplatesPage() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Đóng"
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="glass-hover rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -433,10 +433,10 @@ export function AdminTemplatesPage() {
                       type="button"
                       onClick={() => setVmType(t)}
                       className={cn(
-                        'flex h-10 items-center justify-center gap-2 rounded-xl border text-xs font-semibold transition',
+                        'flex h-10 items-center justify-center gap-2 rounded-full border text-xs font-semibold transition active:scale-95',
                         vmType === t
                           ? 'border-primary-500 bg-primary-50 text-primary-600 dark:bg-primary-500/15 dark:text-primary-400'
-                          : 'border-border bg-app text-slate-500',
+                          : 'glass-hover border-border bg-app text-slate-500',
                       )}
                     >
                       <Cpu className="h-4 w-4" /> {label}
@@ -508,14 +508,14 @@ export function AdminTemplatesPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="h-9 rounded-lg border border-border px-4 text-xs font-medium"
+                  className="glass-hover h-9 rounded-full border border-border px-4 text-xs font-medium active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   Hủy bỏ
                 </button>
                 <button
                   type="submit"
                   disabled={!effectiveNodeId || createTpl.isPending}
-                  className="h-9 rounded-lg bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+                  className="h-9 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   {createTpl.isPending ? 'Đang lưu...' : 'Lưu OS Template'}
                 </button>

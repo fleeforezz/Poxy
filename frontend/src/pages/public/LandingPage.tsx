@@ -186,10 +186,12 @@ function PlanCard({ plan, featured, soldOut }: { plan: PlanView; featured: boole
         to={soldOut ? '#' : `/app/vps/new?planId=${plan.id}`}
         aria-disabled={soldOut}
         className={cn(
-          'mt-3 flex h-10 items-center justify-center rounded-lg text-sm font-semibold transition',
+          'mt-3 flex h-10 items-center justify-center rounded-full text-sm font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
           soldOut && 'pointer-events-none bg-slate-200 text-slate-400 dark:bg-slate-800',
-          !soldOut && featured && 'bg-primary-500 text-white hover:bg-primary-600',
-          !soldOut && !featured && 'bg-primary-50 text-primary-600 hover:bg-primary-500 hover:text-white dark:bg-primary-500/15 dark:text-primary-400 dark:hover:bg-primary-500 dark:hover:text-white',
+          !soldOut && featured && 'bg-primary-500 text-white shadow-sm shadow-primary-500/25 hover:bg-primary-600',
+          !soldOut &&
+            !featured &&
+            'glass-hover bg-primary-50/80 text-primary-600 hover:bg-primary-500 hover:text-white dark:bg-primary-500/15 dark:text-primary-400 dark:hover:bg-primary-500 dark:hover:text-white',
         )}
       >
         {soldOut ? 'Hết hàng' : 'Thuê gói này'}
@@ -230,13 +232,13 @@ export function LandingPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/app/vps/new"
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-primary-500 px-6 text-sm font-semibold text-white shadow-sm hover:bg-primary-600"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-6 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
               >
                 Thuê ngay <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/pricing"
-                className="inline-flex h-12 items-center rounded-lg border border-border bg-surface px-6 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="glass-hover inline-flex h-11 items-center rounded-full border border-slate-200/70 bg-white/60 px-6 text-sm font-semibold backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06]"
               >
                 Xem bảng giá
               </Link>
@@ -328,7 +330,7 @@ export function LandingPage() {
         <div className="mt-8 text-center">
           <Link
             to="/pricing"
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-5 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="glass-hover inline-flex h-10 items-center gap-2 rounded-full border border-slate-200/70 bg-white/60 px-5 text-sm font-semibold backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06]"
           >
             Xem tất cả các gói cước khác <ArrowRight className="h-4 w-4" />
           </Link>
@@ -455,7 +457,7 @@ export function LandingPage() {
           </p>
           <Link
             to="/register"
-            className="mt-6 inline-flex h-11 items-center rounded-lg bg-white px-6 text-sm font-semibold text-primary-600 hover:bg-primary-50"
+            className="mt-6 inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-primary-600 shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-50 active:scale-95"
           >
             Đăng ký miễn phí ngay
           </Link>

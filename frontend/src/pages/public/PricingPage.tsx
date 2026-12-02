@@ -158,12 +158,12 @@ function PlanGridCard({
         to={soldOut ? '#' : `/app/vps/new?planId=${plan.id}`}
         aria-disabled={soldOut}
         className={cn(
-          'mt-5 flex h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold transition',
+          'mt-5 flex h-10 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
           soldOut && 'pointer-events-none bg-slate-200 text-slate-400 dark:bg-slate-800',
-          !soldOut && featured && 'bg-primary-500 text-white hover:bg-primary-600',
+          !soldOut && featured && 'bg-primary-500 text-white shadow-sm shadow-primary-500/25 hover:bg-primary-600',
           !soldOut &&
             !featured &&
-            'border border-border bg-app text-slate-800 hover:border-primary-500 hover:text-primary-600 dark:text-slate-100',
+            'glass-hover border border-slate-200/70 bg-white/60 text-slate-800 backdrop-blur-sm hover:border-primary-500 hover:text-primary-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100',
         )}
       >
         {soldOut ? 'Tạm hết hàng' : featured ? 'Thuê gói này ngay →' : 'Thuê ngay →'}
@@ -239,17 +239,17 @@ export function PricingPage() {
               type="button"
               onClick={() => setFilter(key)}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition',
+                'inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
                 filter === key
-                  ? 'bg-primary-500 text-white'
-                  : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                  ? 'bg-primary-500 text-white shadow-sm shadow-primary-500/25'
+                  : 'glass-hover border border-slate-200/70 bg-white/60 text-slate-600 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300',
               )}
             >
               {label}
               {key === 'NAT' && (
                 <span
                   className={cn(
-                    'rounded px-1.5 py-0.5 text-[10px]',
+                    'rounded-full px-1.5 py-0.5 text-[10px]',
                     filter === 'NAT' ? 'bg-white/20 text-white' : 'bg-amber-500/15 text-amber-600',
                   )}
                 >
@@ -260,13 +260,13 @@ export function PricingPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 rounded-lg border border-border bg-surface p-1 text-xs">
+        <div className="flex items-center gap-1 rounded-full border border-slate-200/70 bg-white/60 p-1 text-xs backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.06]">
           <button
             type="button"
             onClick={() => setMonths(1)}
             className={cn(
-              'rounded-md px-3 py-1.5 font-medium',
-              months === 1 ? 'bg-primary-500 text-white' : 'text-slate-600 dark:text-slate-300',
+              'rounded-full px-3.5 py-1.5 font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
+              months === 1 ? 'bg-primary-500 text-white shadow-sm shadow-primary-500/25' : 'glass-hover text-slate-600 dark:text-slate-300',
             )}
           >
             Theo tháng
@@ -275,8 +275,8 @@ export function PricingPage() {
             type="button"
             onClick={() => setMonths(3)}
             className={cn(
-              'rounded-md px-3 py-1.5 font-medium',
-              months === 3 ? 'bg-primary-500 text-white' : 'text-slate-600 dark:text-slate-300',
+              'rounded-full px-3.5 py-1.5 font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
+              months === 3 ? 'bg-primary-500 text-white shadow-sm shadow-primary-500/25' : 'glass-hover text-slate-600 dark:text-slate-300',
             )}
           >
             Theo kỳ học (3 tháng)
@@ -326,7 +326,7 @@ export function PricingPage() {
           <button
             type="button"
             onClick={() => void refetch()}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary-500 px-4 py-2 text-sm text-white"
+            className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
           >
             <RefreshCw className="h-4 w-4" /> Thử lại
           </button>
@@ -555,13 +555,13 @@ export function PricingPage() {
         <div className="mt-6 flex flex-wrap gap-3 md:mt-0">
           <Link
             to="/app/vps/new"
-            className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-primary-600 hover:bg-primary-50"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-primary-600 shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-50 active:scale-95"
           >
             Bắt đầu ngay bây giờ <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/app"
-            className="inline-flex h-11 items-center rounded-lg border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20"
+            className="glass-hover inline-flex h-11 items-center rounded-full border border-white/30 bg-white/15 px-5 text-sm font-semibold text-white backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95"
           >
             Vào Portal
           </Link>

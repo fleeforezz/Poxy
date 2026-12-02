@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, matchPath, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   Cpu,
@@ -28,6 +28,7 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
   const { dark, toggleDark } = useUiStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const userNav = [
     { to: '/app', label: 'Tổng quan', icon: LayoutDashboard, end: true },
@@ -50,12 +51,15 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
   ];
 
   const items = admin ? adminNav : userNav;
+  const activeIndex = items.findIndex((item) =>
+    Boolean(matchPath({ path: item.to, end: item.end }, location.pathname)),
+  );
 
   const sidebarContent = (
-    <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center justify-between border-b border-border px-4">
-        <Link to="/" className="flex items-center gap-2 font-bold text-lg">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-500 text-white">
+    <div className="relative z-10 flex h-full flex-col">
+      <div className="flex h-16 items-center justify-between border-b border-slate-200/50 px-4 dark:border-white/10">
+        <Link to="/" className="flex items-center gap-2.5 text-lg font-bold">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-500 text-white shadow-sm shadow-primary-500/30">
             <Server className="h-4 w-4" />
           </span>
           <span>Poxy</span>
@@ -65,37 +69,62 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
             </span>
           )}
         </Link>
-        <button type="button" onClick={() => setMobileOpen(false)} className="lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileOpen(false)}
+          className="glass-hover grid h-9 w-9 place-items-center rounded-full lg:hidden"
+        >
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 p-3">
-        {items.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.end}
-            onClick={() => setMobileOpen(false)}
-            className={({ isActive }) =>
-              cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                isActive
-                  ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/15 dark:text-primary-500'
-                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/60',
-              )
-            }
-          >
-            <item.icon className="h-4 w-4" />
-            {item.label}
-          </NavLink>
-        ))}
+      <nav className="flex-1 overflow-y-auto p-3">
+        <div className="relative flex flex-col gap-1">
+          {activeIndex >= 0 && (
+            <span
+              aria-hidden="true"
+              className="liquid-pill absolute inset-x-0 top-0 h-11 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{ transform: `translateY(${activeIndex * 48}px)` }}
+            >
+              <span className="absolute left-2 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-primary-500" />
+            </span>
+          )}
+
+          {items.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                cn(
+                  'relative z-10 flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors duration-200',
+                  isActive
+                    ? 'text-primary-600 dark:text-primary-400'
+                    : 'glass-hover text-slate-600 dark:text-slate-300',
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <item.icon
+                    className={cn(
+                      'h-[18px] w-[18px] shrink-0 transition-transform duration-200',
+                      isActive && 'scale-105 text-primary-500 dark:text-primary-400',
+                    )}
+                  />
+                  <span className="truncate">{item.label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+        </div>
 
         {user?.role === 'ADMIN' && (
           <div className="pt-4">
             <Link
               to={admin ? '/app' : '/admin'}
-              className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="glass-hover flex h-10 items-center gap-2 rounded-full border border-slate-200/70 bg-white/40 px-4 text-xs font-medium text-slate-600 backdrop-blur-sm transition-all dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
             >
               <Shield className="h-3.5 w-3.5 text-primary-500" />
               {admin ? 'Về Portal Sinh viên' : 'Chuyển sang Admin'}
@@ -104,18 +133,26 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
         )}
       </nav>
 
-      <div className="border-t border-border p-3">
-        <div className="mb-2 px-2 text-xs text-slate-500">
-          <p className="truncate font-medium text-slate-800 dark:text-slate-200">{user?.fullName}</p>
-          <p className="truncate">{user?.email}</p>
+      <div className="space-y-2 border-t border-slate-200/50 p-3 dark:border-white/10">
+        {user?.studentVerified && !admin && (
+          <div className="rounded-2xl border border-primary-500/20 bg-primary-50/60 px-3.5 py-2 text-xs backdrop-blur-sm dark:bg-primary-500/15">
+            <p className="font-semibold text-primary-600 dark:text-primary-400">Sinh viên (.edu.vn)</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">Tự động giảm 20%</p>
+          </div>
+        )}
+
+        <div className="rounded-2xl border border-white/60 bg-white/50 px-3.5 py-2 text-xs backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04]">
+          <p className="truncate font-semibold text-slate-800 dark:text-slate-200">{user?.fullName}</p>
+          <p className="truncate text-slate-500">{user?.email}</p>
         </div>
+
         <button
           type="button"
           onClick={() => {
             logout();
             navigate('/login');
           }}
-          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-500 hover:bg-red-500/10"
+          className="flex h-10 w-full items-center gap-2 rounded-full px-3.5 text-sm font-medium text-red-500 transition-all active:scale-95 hover:bg-red-500/10"
         >
           <LogOut className="h-4 w-4" />
           Đăng xuất
@@ -125,25 +162,37 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-app">
-      {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-border bg-surface lg:block">{sidebarContent}</aside>
+    <div className="relative flex min-h-screen bg-app">
+      {/* Ambient backdrop blobs for glassmorphism */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-primary-500/15 blur-3xl dark:bg-primary-500/15" />
+        <div className="absolute bottom-10 left-10 h-72 w-72 rounded-full bg-accent-400/15 blur-3xl dark:bg-accent-400/12" />
+      </div>
 
-      {/* Mobile drawer */}
+      {/* Desktop floating fuo-glass sidebar */}
+      <aside className="sticky top-3 my-3 ml-3 hidden h-[calc(100vh-1.5rem)] w-64 shrink-0 overflow-hidden rounded-3xl lg:block">
+        <span aria-hidden="true" className="fuo-glass" />
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile fuo-glass drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
-          <aside className="relative z-50 w-64 bg-surface">{sidebarContent}</aside>
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <aside className="relative z-50 m-3 h-[calc(100%-1.5rem)] w-64 overflow-hidden rounded-3xl">
+            <span aria-hidden="true" className="fuo-glass" />
+            {sidebarContent}
+          </aside>
         </div>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-surface px-4 lg:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-surface/75 px-4 backdrop-blur-md lg:px-6">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Mở menu"
-            className="rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden"
+            className="glass-hover grid size-[38px] shrink-0 place-items-center rounded-full bg-white/55 text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:bg-white/[0.07] dark:text-slate-200 lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -160,7 +209,7 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
               type="button"
               onClick={toggleDark}
               aria-label="Đổi giao diện sáng/tối"
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="glass-hover grid size-[38px] place-items-center rounded-full bg-white/55 text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:bg-white/[0.07] dark:text-slate-200"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>

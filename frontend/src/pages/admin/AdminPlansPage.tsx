@@ -135,7 +135,7 @@ export function AdminPlansPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
         >
           <Plus className="h-4 w-4" /> Thêm gói VPS
         </button>
@@ -150,10 +150,10 @@ export function AdminPlansPage() {
               type="button"
               onClick={() => setFilter(t)}
               className={cn(
-                'h-9 rounded-lg px-3.5 text-xs font-semibold',
+                'h-9 rounded-full px-3.5 text-xs font-semibold active:scale-95',
                 filter === t
                   ? 'bg-primary-500 text-white'
-                  : 'border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                  : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
               {t === 'ALL' ? `Tất cả (${plans?.length ?? 0})` : t}
@@ -242,7 +242,7 @@ export function AdminPlansPage() {
                       <button
                         type="button"
                         onClick={() => toggleActive.mutate(p)}
-                        className="inline-flex items-center gap-2 text-xs font-medium"
+                        className="inline-flex items-center gap-2 text-xs font-medium active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                       >
                         <span
                           className={cn(
@@ -266,7 +266,7 @@ export function AdminPlansPage() {
                       <button
                         type="button"
                         onClick={() => openEdit(p)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="glass-hover inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                       >
                         <Edit2 className="h-3.5 w-3.5" /> Sửa
                       </button>
@@ -302,7 +302,7 @@ export function AdminPlansPage() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Đóng"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="glass-hover rounded-full p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-[background-color,box-shadow,transform] duration-200"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -540,14 +540,14 @@ export function AdminPlansPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="h-9 rounded-lg border border-border px-4 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="glass-hover h-9 rounded-full border border-border px-4 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   Hủy bỏ
                 </button>
                 <button
                   type="submit"
                   disabled={savePlan.isPending}
-                  className="h-9 rounded-lg bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50"
+                  className="h-9 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
                 >
                   {savePlan.isPending ? 'Đang lưu...' : 'Lưu thay đổi'}
                 </button>
