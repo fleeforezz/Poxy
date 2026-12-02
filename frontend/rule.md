@@ -52,7 +52,7 @@ frontend/
 1. **TypeScript:** cấm `any` (dùng `unknown` + thu hẹp kiểu). Mọi response API phải có kiểu trong `api/types.ts`.
 2. **Đặt tên:** Component `PascalCase.tsx`; hook `useXxx.ts`; hàm/biến `camelCase`; hằng `UPPER_SNAKE_CASE`; file không phải component `kebab-case` hoặc `camelCase` nhất quán.
 3. **Component:** function component + hooks, props có interface, một component một file, tối đa ~200 dòng (vượt thì tách).
-4. **Không hard-code màu/spacing:** dùng token Tailwind đã khai báo từ `design.md`. Cấm hex rải rác trong JSX.
+4. **Không hard-code màu/spacing:** dùng token Tailwind đã khai báo từ `design.md` (`primary-500: #A16207`, `accent-400: #D4A017`, `bg-app`, `bg-surface`, `bg-elevated`, `border-border`). Cấm hex rải rác hoặc dùng lại bảng màu cũ (`#6366F1`, `#0B1020`, `#131A2E`) trong JSX.
 5. **Text hiển thị:** tiếng Việt, đặt hằng/chuỗi tập trung nếu lặp lại; không nhúng chuỗi lỗi từ server mà không qua xử lý.
 6. **Không `console.log`** trong code commit.
 7. **Import:** dùng alias `@/` trỏ `src/`; không import chéo từ `pages` sang `pages`.
@@ -84,7 +84,7 @@ frontend/
 - Theo đúng [design.md](./design.md): token, component, badge trạng thái, microcopy.
 - **Đồng bộ Glassmorphism & Pill Button:**
   - `<aside>` dùng floating capsule `rounded-3xl` với lớp nền `.fuo-glass` (`src/styles/globals.css`), ambient backdrop blobs và thanh active trượt `.liquid-pill`.
-  - Toàn bộ nút hành động, filter pill, nút phân trang, nút icon và CTA `<Link>` dùng `rounded-full`, `.glass-hover` (với biến thể phụ/kính/icon), `active:scale-95` (`active:scale-90` cho icon-button) và `transition-[background-color,box-shadow,transform] duration-200`.
+  - Toàn bộ nút hành động, filter pill, nút phân trang, nút icon và CTA `<Link>` dùng `rounded-full`, `.glass-hover` (với biến thể phụ/kính/icon), `active:scale-95` (`active:scale-90` cho icon-button) và `transition-[background-color,box-shadow,transform] duration-200`; nút Primary (`bg-primary-500 text-white`) chuyển thành nền trắng chữ tối ở Dark mode (`dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200`).
   - Ưu tiên dùng `@/components/ui/Button` cho mọi nút mới hoặc khi refactor; phân biệt rõ với card selector lớn (OS, chu kỳ, gói) vẫn giữ `rounded-xl` / `rounded-2xl`.
 - Mọi danh sách có đủ 4 trạng thái: **loading (skeleton)**, **empty**, **error (có nút Thử lại)**, **data**.
 - Mọi nút gọi API: có loading + chống bấm đúp (disabled khi pending).

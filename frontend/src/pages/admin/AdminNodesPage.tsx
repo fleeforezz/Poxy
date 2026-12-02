@@ -291,7 +291,7 @@ export function AdminNodesPage() {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             <Plus className="h-4 w-4" /> Thêm node mới
           </button>
@@ -394,7 +394,7 @@ export function AdminNodesPage() {
               className={cn(
                 'h-9 rounded-full px-3.5 text-xs font-semibold active:scale-95',
                 filter === key
-                  ? 'bg-primary-500 text-white'
+                  ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
                   : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
@@ -706,7 +706,7 @@ export function AdminNodesPage() {
                 <button
                   type="submit"
                   disabled={createNode.isPending}
-                  className="h-9 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="h-9 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   {createNode.isPending ? 'Đang lưu...' : 'Lưu Node'}
                 </button>
@@ -727,7 +727,7 @@ export function AdminNodesPage() {
             role="dialog"
             aria-modal="true"
             aria-label={`Thao tác cho ${actionMenuNode.name}`}
-            className="relative z-10 w-full max-w-sm overflow-hidden rounded-3xl border border-white/60 bg-white/90 p-5 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#131A2E]/95"
+            className="relative z-10 w-full max-w-sm overflow-hidden rounded-3xl border border-white/60 bg-white/90 p-5 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#121618]/95"
           >
             <div className="flex items-start justify-between gap-3 border-b border-slate-200/60 pb-3.5 dark:border-white/10">
               <div className="min-w-0">
@@ -753,7 +753,7 @@ export function AdminNodesPage() {
               <Link
                 to={`/admin/nodes/${actionMenuNode.id}`}
                 onClick={() => setActionMenuNode(null)}
-                className="flex h-10 w-full items-center gap-2.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95"
+                className="flex h-10 w-full items-center gap-2.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
               >
                 <Eye className="h-4 w-4" /> Xem chi tiết Node Proxmox
               </Link>
@@ -839,7 +839,7 @@ export function AdminNodesPage() {
                 <button
                   type="submit"
                   disabled={setConsolePw.isPending}
-                  className="h-9 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="h-9 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   {setConsolePw.isPending ? 'Đang lưu...' : 'Lưu mật khẩu'}
                 </button>

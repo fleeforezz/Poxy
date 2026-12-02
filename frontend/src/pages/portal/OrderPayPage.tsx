@@ -247,7 +247,7 @@ export function OrderPayPage() {
                 <button
                   type="button"
                   onClick={() => void handleCopy('content', order.payment.transferContent, 'nội dung chuyển khoản')}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   {copiedKey === 'content' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   Sao chép nội dung
@@ -322,7 +322,7 @@ export function OrderPayPage() {
           {order.targetVpsId && (
             <Link
               to={`/app/vps/${order.targetVpsId}`}
-              className="mt-6 inline-flex h-10 items-center rounded-full bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+              className="mt-6 inline-flex h-10 items-center rounded-full bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               Mở trang quản lý VPS
             </Link>
@@ -338,7 +338,7 @@ export function OrderPayPage() {
           <p className="mt-1 text-sm text-slate-500">IP giữ chỗ đã được giải phóng về hệ thống.</p>
           <Link
             to="/app/vps/new"
-            className="mt-5 inline-flex h-10 items-center rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+            className="mt-5 inline-flex h-10 items-center rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             Tạo đơn mới
           </Link>

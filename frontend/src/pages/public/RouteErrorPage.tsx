@@ -33,7 +33,7 @@ export function RouteErrorPage() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Thử tải lại
           </button>

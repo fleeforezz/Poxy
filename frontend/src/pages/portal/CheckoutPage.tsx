@@ -169,7 +169,7 @@ export function CheckoutPage() {
                       className={cn(
                         'h-8 rounded-full px-3 text-xs font-semibold active:scale-95',
                         planFilter === t
-                          ? 'bg-primary-500 text-white'
+                          ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
                           : 'glass-hover border border-border bg-app text-slate-600 dark:text-slate-300',
                       )}
                     >
@@ -236,7 +236,7 @@ export function CheckoutPage() {
                   type="button"
                   disabled={!selectedPlan || selectedPlan.availableStock <= 0}
                   onClick={() => setStep(2)}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   Tiếp tục cấu hình <ArrowRight className="h-4 w-4" />
                 </button>
@@ -377,7 +377,7 @@ export function CheckoutPage() {
                   type="button"
                   disabled={!selectedPlan || !selectedOs || !hostnameValid}
                   onClick={() => setStep(3)}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   Kiểm tra &amp; Xác nhận thanh toán <ArrowRight className="h-4 w-4" />
                 </button>
@@ -444,7 +444,7 @@ export function CheckoutPage() {
                   type="button"
                   disabled={!canSubmit || createOrder.isPending}
                   onClick={() => void handleCreateOrder()}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-6 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   <Zap className="h-4 w-4" />
                   {createOrder.isPending ? 'Đang tạo đơn...' : 'Tạo đơn & Thanh toán VietQR'}
@@ -520,7 +520,7 @@ export function CheckoutPage() {
                 if (step < 3) setStep((step + 1) as 2 | 3);
                 else void handleCreateOrder();
               }}
-              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               <Zap className="h-4 w-4" />
               {step < 3

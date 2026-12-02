@@ -69,7 +69,7 @@ export function FeaturesPage() {
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <Link
             to="/app/vps/new"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-6 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-6 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             Thuê VPS ngay <ArrowRight className="h-4 w-4" />
           </Link>

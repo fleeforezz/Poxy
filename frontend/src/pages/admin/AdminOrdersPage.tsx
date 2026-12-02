@@ -171,7 +171,7 @@ export function AdminOrdersPage() {
           <button
             type="button"
             onClick={() => void qc.invalidateQueries({ queryKey: ['admin'] })}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} /> Làm mới
           </button>
@@ -284,7 +284,7 @@ export function AdminOrdersPage() {
               className={cn(
                 'h-8 rounded-full px-3.5 text-xs font-semibold transition active:scale-95',
                 tab === key
-                  ? 'bg-primary-500 text-white'
+                  ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
                   : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
@@ -482,7 +482,7 @@ export function AdminOrdersPage() {
                                     type="button"
                                     disabled={retryJob.isPending}
                                     onClick={() => retryJob.mutate(linkedJob.id)}
-                                    className="inline-flex h-8 items-center gap-1 rounded-full bg-primary-500 px-3 font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                                    className="inline-flex h-8 items-center gap-1 rounded-full bg-primary-500 px-3 font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                                   >
                                     <RotateCcw className="h-3.5 w-3.5" /> Chạy lại Job
                                   </button>

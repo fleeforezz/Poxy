@@ -327,7 +327,7 @@ export function VpsRenewPage() {
               type="button"
               disabled={!canRenew || createOrder.isPending}
               onClick={() => void handleCreateRenewOrder()}
-              className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+              className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               {createOrder.isPending ? 'Đang tạo đơn...' : 'Tạo đơn gia hạn & Thanh toán VietQR'}
               <ArrowRight className="h-4 w-4" />

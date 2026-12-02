@@ -56,7 +56,7 @@ function RevenueChart({ points }: { points: DayPoint[] }) {
   return (
     <div className="relative mt-4">
       {hovered && (
-        <div className="mb-2 inline-flex items-center gap-3 rounded-lg bg-[#0B1020] px-3 py-1.5 text-xs text-white">
+        <div className="mb-2 inline-flex items-center gap-3 rounded-lg bg-[#0B0E0F] px-3 py-1.5 text-xs text-white">
           <span className="font-mono text-slate-300">{hovered.label}</span>
           <span className="font-semibold text-accent-400">{formatVnd(hovered.revenue)}</span>
           <span className="text-slate-300">· {hovered.count} đơn</span>
@@ -65,8 +65,8 @@ function RevenueChart({ points }: { points: DayPoint[] }) {
       <svg viewBox={`0 0 ${w} ${h}`} className="h-52 w-full overflow-visible">
         <defs>
           <linearGradient id="poxyRevFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6366F1" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
+            <stop offset="0%" stopColor="#2A6570" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#2A6570" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[0.25, 0.5, 0.75, 1].map((ratio) => {
@@ -75,9 +75,9 @@ function RevenueChart({ points }: { points: DayPoint[] }) {
         })}
         {areaPath && <path d={areaPath} fill="url(#poxyRevFill)" />}
         {cntPath && (
-          <path d={cntPath} fill="none" stroke="#22D3EE" strokeWidth="1.75" strokeDasharray="4 4" />
+          <path d={cntPath} fill="none" stroke="#C8A25A" strokeWidth="1.75" strokeDasharray="4 4" />
         )}
-        {linePath && <path d={linePath} fill="none" stroke="#6366F1" strokeWidth="2.5" />}
+        {linePath && <path d={linePath} fill="none" stroke="#2A6570" strokeWidth="2.5" />}
         {coords.map((c, i) => (
           <g key={c.key} onMouseEnter={() => setHoverIdx(i)} onMouseLeave={() => setHoverIdx(null)}>
             <circle cx={c.x} cy={c.y} r={hoverIdx === i ? 5 : 3} className="fill-primary-500 stroke-white dark:stroke-slate-900" strokeWidth="1.5" />
@@ -237,7 +237,7 @@ export function AdminDashboardPage() {
           </button>
           <Link
             to="/admin/nodes"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             Quản lý Nodes
           </Link>
@@ -327,7 +327,7 @@ export function AdminDashboardPage() {
             </div>
             <Link
               to="/admin/ip-pools"
-              className="rounded-full bg-primary-500 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+              className="rounded-full bg-primary-500 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               + IP
             </Link>
@@ -364,7 +364,7 @@ export function AdminDashboardPage() {
                   onClick={() => setDaysRange(d)}
                   className={cn(
                     'rounded-full px-2.5 py-1 font-medium active:scale-95',
-                    daysRange === d ? 'bg-primary-500 text-white' : 'text-slate-500 hover:text-slate-800',
+                    daysRange === d ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200' : 'text-slate-500 hover:text-slate-800',
                   )}
                 >
                   {d} ngày
@@ -437,7 +437,7 @@ export function AdminDashboardPage() {
                       <span className="font-semibold text-red-500">{formatVnd(p.amount)}</span>
                     </div>
                     {expandedPayment === p.id && (
-                      <pre className="mt-2 overflow-x-auto rounded-lg bg-[#0B1020] p-2.5 font-mono text-[11px] text-slate-200">
+                      <pre className="mt-2 overflow-x-auto rounded-lg bg-[#0B0E0F] p-2.5 font-mono text-[11px] text-slate-200">
                         {p.rawPayload}
                       </pre>
                     )}
@@ -498,7 +498,7 @@ export function AdminDashboardPage() {
                       VPS: {j.vpsId} · Đã thử: {j.attempts} lần
                     </p>
                     {j.errorMessage && (
-                      <pre className="mt-2 max-h-24 overflow-auto whitespace-pre-wrap rounded-lg bg-[#0B1020] p-2.5 font-mono text-[11px] text-red-300">
+                      <pre className="mt-2 max-h-24 overflow-auto whitespace-pre-wrap rounded-lg bg-[#0B0E0F] p-2.5 font-mono text-[11px] text-red-300">
                         {j.errorMessage}
                       </pre>
                     )}
@@ -507,7 +507,7 @@ export function AdminDashboardPage() {
                         type="button"
                         disabled={retry.isPending}
                         onClick={() => retry.mutate(j.id)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                       >
                         <RotateCcw className="h-3.5 w-3.5" /> Chạy lại Job
                       </button>

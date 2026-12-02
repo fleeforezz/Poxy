@@ -268,7 +268,7 @@ export function AdminJobsPage() {
               className={cn(
                 'h-8 rounded-full px-3.5 text-xs font-semibold transition active:scale-95',
                 tab === key
-                  ? 'bg-primary-500 text-white'
+                  ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
                   : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
@@ -433,7 +433,7 @@ export function AdminJobsPage() {
                   )}
                 </div>
                 {activeJob.errorMessage ? (
-                  <pre className="mt-2 max-h-56 overflow-auto whitespace-pre-wrap rounded-xl bg-[#0B1020] p-4 font-mono text-xs leading-relaxed text-red-300">
+                  <pre className="mt-2 max-h-56 overflow-auto whitespace-pre-wrap rounded-xl bg-[#0B0E0F] p-4 font-mono text-xs leading-relaxed text-red-300">
                     {activeJob.errorMessage}
                   </pre>
                 ) : (
@@ -469,7 +469,7 @@ export function AdminJobsPage() {
                   type="button"
                   disabled={retry.isPending}
                   onClick={() => retry.mutate(activeJob.id)}
-                  className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   {retry.isPending ? 'Đang đưa vào hàng đợi...' : 'Chạy lại Job ngay (Retry)'}

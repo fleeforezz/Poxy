@@ -231,7 +231,7 @@ export function AdminIpsPage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             <Plus className="h-4 w-4" /> Thêm IP hàng loạt
           </button>
@@ -405,7 +405,7 @@ export function AdminIpsPage() {
               className={cn(
                 'h-9 rounded-full px-3 text-xs font-semibold active:scale-95',
                 typeFilter === key
-                  ? 'bg-primary-500 text-white'
+                  ? 'bg-primary-500 text-white dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200'
                   : 'glass-hover border border-border bg-surface text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
@@ -666,7 +666,7 @@ export function AdminIpsPage() {
                 <button
                   type="submit"
                   disabled={!effectiveNodeId || parsed.valid.length === 0 || addIps.isPending}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 disabled:opacity-50 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   {addIps.isPending ? 'Đang nạp...' : `Xác nhận nạp ${newCount} IP vào Pool`}

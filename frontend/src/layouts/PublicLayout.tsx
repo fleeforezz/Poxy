@@ -174,7 +174,7 @@ export function PublicLayout() {
                 className="liquid-pill absolute inset-y-0 left-0 my-auto h-11 w-[72px] origin-left rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:w-24 [transform:translateX(calc(var(--i)*76px))] xl:[transform:translateX(calc(var(--i)*100px))]"
                 style={{ '--i': activeIndex } as React.CSSProperties}
               >
-                <span className="absolute bottom-1 left-1/2 h-[3px] w-4 -translate-x-1/2 rounded-full bg-primary-500" />
+                <span className="absolute bottom-1 left-1/2 h-[3px] w-4 -translate-x-1/2 rounded-full bg-primary-500 dark:bg-white" />
               </span>
             )}
             {NAV_LINKS.map((l, idx) => {
@@ -183,8 +183,8 @@ export function PublicLayout() {
               const itemCls = cn(
                 'relative z-10 grid h-11 w-[72px] place-items-center rounded-full transition-colors duration-200 xl:w-24',
                 isActive
-                  ? 'text-primary-600 dark:text-primary-400'
-                  : 'glass-hover text-slate-500 dark:text-slate-300',
+                  ? 'text-primary-600 dark:text-white'
+                  : 'glass-hover text-slate-500 dark:text-slate-400',
               );
               const content = (
                 <Icon
@@ -219,7 +219,7 @@ export function PublicLayout() {
             {user ? (
               <Link
                 to="/app"
-                className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-full bg-primary-500 pl-1.5 pr-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+                className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-full bg-primary-500 pl-1.5 pr-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
               >
                 <UserAvatar
                   size="xs"
@@ -243,7 +243,7 @@ export function PublicLayout() {
                 </Link>
                 <Link
                   to="/login"
-                  className="flex h-[38px] shrink-0 items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+                  className="flex h-[38px] shrink-0 items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   Đăng nhập
                 </Link>
@@ -286,8 +286,8 @@ export function PublicLayout() {
                   const cls = cn(
                     'flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors',
                     isActive
-                      ? 'liquid-pill text-primary-600 dark:text-primary-400'
-                      : 'glass-hover text-slate-600 dark:text-slate-300',
+                      ? 'liquid-pill text-primary-600 dark:text-white'
+                      : 'glass-hover text-slate-500 dark:text-slate-400',
                   );
                   return l.isRoute ? (
                     <Link key={l.label} to={l.href} onClick={() => setMobileOpen(false)} className={cls}>
@@ -313,7 +313,7 @@ export function PublicLayout() {
             role="dialog"
             aria-modal="true"
             aria-label="Tìm kiếm trên Poxy"
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white/85 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#131A2E]/90"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white/85 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#121618]/90"
           >
             <div className="flex items-center gap-2.5 border-b border-slate-200/60 px-4 py-3 dark:border-white/10">
               <Search className="h-4 w-4 shrink-0 text-primary-500" />

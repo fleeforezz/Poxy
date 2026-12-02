@@ -181,7 +181,7 @@ export function ProfilePage() {
     {
       id: 'dark',
       label: 'Chế độ Tối',
-      desc: 'Tông màu #0B1020 chuẩn developer, dịu mắt khi làm đồ án và code xuyên đêm.',
+      desc: 'Tông màu #0B0E0F chuẩn developer, dịu mắt khi làm đồ án và code xuyên đêm.',
       icon: Moon,
     },
     {
@@ -265,7 +265,7 @@ export function ProfilePage() {
                   type="button"
                   disabled={avatarLoading}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   {avatarLoading ? 'Đang lưu...' : 'Tải ảnh lên'}
@@ -315,7 +315,7 @@ export function ProfilePage() {
               <button
                 type="submit"
                 disabled={avatarLoading}
-                className="h-9 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50"
+                className="h-9 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
               >
                 Lưu URL
               </button>
@@ -464,7 +464,7 @@ export function ProfilePage() {
                     </div>
                   )}
                   {card.id === 'dark' && (
-                    <div className="h-full bg-[#0B1020] p-2.5">
+                    <div className="h-full bg-[#0B0E0F] p-2.5">
                       <div className="flex gap-1">
                         <span className="h-2 w-2 rounded-full bg-red-500" />
                         <span className="h-2 w-2 rounded-full bg-amber-500" />
@@ -480,7 +480,7 @@ export function ProfilePage() {
                         <div className="h-2.5 w-3/4 rounded bg-slate-200" />
                         <div className="mt-1.5 h-2.5 w-1/2 rounded bg-primary-500/30" />
                       </div>
-                      <div className="bg-[#0B1020] p-2.5">
+                      <div className="bg-[#0B0E0F] p-2.5">
                         <div className="h-2.5 w-3/4 rounded bg-slate-700" />
                         <div className="mt-1.5 h-2.5 w-1/2 rounded bg-primary-500/50" />
                       </div>
@@ -539,7 +539,7 @@ export function ProfilePage() {
             <div className="rounded-xl border border-border bg-surface p-5">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-500/10 text-primary-600 dark:text-primary-400">
                     <MessageSquare className="h-5 w-5" />
                   </span>
                   <div>
@@ -547,7 +547,7 @@ export function ProfilePage() {
                     <p className="text-xs text-slate-500">Hỗ trợ đối soát &amp; sự cố nhanh</p>
                   </div>
                 </div>
-                <span className="rounded bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+                <span className="rounded bg-primary-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary-600 dark:text-primary-400">
                   SLA Nhanh
                 </span>
               </div>
@@ -658,7 +658,7 @@ export function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setActiveDoc(null)}
-                className="h-9 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                className="h-9 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
               >
                 Đã hiểu
               </button>

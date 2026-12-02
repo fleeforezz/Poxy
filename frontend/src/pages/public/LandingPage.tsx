@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -112,145 +112,153 @@ const FAQS = [
 ];
 
 function PlanCard({ plan, featured, soldOut }: { plan: PlanView; featured: boolean; soldOut: boolean }) {
-  const hasDiscount = plan.studentDiscountPct > 0;
+  const [applyStudent, setApplyStudent] = useState(plan.studentDiscountPct > 0);
+  const hasDiscount = plan.studentDiscountPct > 0 && applyStudent;
   const discounted = Math.floor((plan.priceMonthly * (100 - plan.studentDiscountPct)) / 100);
 
   return (
     <div
       className={cn(
-        'relative flex flex-col rounded-xl border bg-surface p-6 shadow-sm transition',
-        featured ? 'border-primary-500 ring-1 ring-primary-500 md:-translate-y-2' : 'border-border',
+        'relative flex flex-col overflow-hidden rounded-2xl border bg-surface p-6 transition',
+        featured
+          ? 'border-slate-300/80 shadow-lg dark:border-white/20'
+          : 'border-border shadow-sm',
       )}
     >
       {featured && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-500 px-3 py-0.5 text-[11px] font-semibold text-white">
-          ★ Phổ biến nhất
-        </span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_55%_at_50%_100%,rgba(200,162,90,0.22),transparent)]"
+        />
       )}
 
-      <div className="flex items-start justify-between">
-        <div>
-          <h3 className="text-base font-bold uppercase tracking-tight">{plan.name}</h3>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            {plan.vmType === 'NAT' ? 'Chạy Bot & Test Web Linux' : 'Đồ án & Web App độc lập'}
-          </p>
+      <div className="relative z-10 flex flex-1 flex-col">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-semibold">{plan.name}</h3>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-3xl font-bold tracking-tight">
+                {formatVnd(hasDiscount ? discounted : plan.priceMonthly)}
+              </span>
+              <span className="text-xs text-slate-400">/ tháng</span>
+            </div>
+            {hasDiscount && (
+              <p className="mt-0.5 text-xs text-slate-400 line-through">{formatVnd(plan.priceMonthly)}</p>
+            )}
+          </div>
+          {featured && (
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-white">
+              <Sparkles className="h-4 w-4" />
+            </span>
+          )}
         </div>
-        {hasDiscount && (
-          <span className="rounded-md bg-red-500/10 px-1.5 py-0.5 text-[11px] font-bold text-red-500">
-            −{plan.studentDiscountPct}%
-          </span>
-        )}
+
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          {plan.vmType === 'NAT'
+            ? 'Tối ưu cho bot Discord, crawler & học Linux.'
+            : 'Hạ tầng KVM độc lập cho web app & đồ án.'}
+        </p>
+
+        {/* Student discount toggle row */}
+        <div className="mt-4 flex items-center justify-between border-b border-border pb-4">
+          <button
+            type="button"
+            onClick={() => plan.studentDiscountPct > 0 && setApplyStudent((v) => !v)}
+            disabled={plan.studentDiscountPct <= 0}
+            className="inline-flex items-center gap-2.5 text-xs text-slate-600 disabled:opacity-60 dark:text-slate-300"
+          >
+            <span
+              className={cn(
+                'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors',
+                hasDiscount ? 'bg-[#8FA663]' : 'bg-slate-300 dark:bg-white/15',
+              )}
+            >
+              <span
+                className={cn(
+                  'inline-block size-3.5 rounded-full bg-white shadow transition-transform',
+                  hasDiscount ? 'translate-x-[18px]' : 'translate-x-1',
+                )}
+              />
+            </span>
+            <span>
+              {plan.studentDiscountPct > 0 ? `Ưu đãi sinh viên −${plan.studentDiscountPct}%` : 'Giá tiêu chuẩn'}
+            </span>
+          </button>
+          <span className="font-mono text-[11px] text-slate-400">{plan.code}</span>
+        </div>
+
+        <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          Cấu hình &amp; Tính năng
+        </p>
+        <ul className="mt-3 flex-1 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+          <li className="flex items-center gap-2">
+            <Check className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <span>{plan.vcpu} vCPU hiệu năng cao</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <span>{plan.ramMb >= 1024 ? `${plan.ramMb / 1024} GB` : `${plan.ramMb} MB`} RAM DDR4</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <span>{plan.diskGb} GB SSD NVMe Gen4</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <span>Băng thông {plan.bandwidthMbps} Mbps</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <span>{plan.vmType === 'NAT' ? '1 IPv4 Shared (NAT + Port SSH)' : '1 IPv4 Dedicated riêng biệt'}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <span>{soldOut ? 'Tạm hết máy trống' : `Sẵn sàng (${plan.availableStock} máy trống)`}</span>
+          </li>
+        </ul>
+
+        <Link
+          to={soldOut ? '#' : `/app/vps/new?planId=${plan.id}`}
+          aria-disabled={soldOut}
+          className={cn(
+            'mt-6 flex h-10 items-center justify-center rounded-full text-xs font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
+            soldOut && 'pointer-events-none bg-slate-200 text-slate-400 dark:bg-white/5 dark:text-slate-500',
+            !soldOut &&
+              featured &&
+              'bg-primary-500 text-white shadow-sm hover:bg-primary-600 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200',
+            !soldOut &&
+              !featured &&
+              'glass-hover bg-slate-100 text-slate-800 dark:bg-white/[0.08] dark:text-slate-100',
+          )}
+        >
+          {soldOut ? 'Hết hàng' : 'Thuê gói này'}
+        </Link>
       </div>
-
-      <div className="mt-4 flex items-baseline gap-2">
-        <span className="text-3xl font-bold tracking-tight text-primary-500">
-          {formatVnd(hasDiscount ? discounted : plan.priceMonthly)}
-        </span>
-        {hasDiscount && (
-          <span className="text-xs text-slate-400 line-through">{formatVnd(plan.priceMonthly)}</span>
-        )}
-        <span className="text-xs text-slate-500">/ tháng</span>
-      </div>
-
-      <ul className="mt-5 flex-1 space-y-2.5 border-t border-border pt-4 text-sm text-slate-600 dark:text-slate-300">
-        <li className="flex items-center gap-2">
-          <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-          <span><strong>{plan.vcpu} vCPU</strong> hiệu năng cao</span>
-        </li>
-        <li className="flex items-center gap-2">
-          <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-          <span><strong>{plan.ramMb >= 1024 ? `${plan.ramMb / 1024} GB` : `${plan.ramMb} MB`} RAM</strong> DDR4</span>
-        </li>
-        <li className="flex items-center gap-2">
-          <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-          <span><strong>{plan.diskGb} GB SSD</strong> NVMe</span>
-        </li>
-        <li className="flex items-center gap-2">
-          <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-          <span><strong>{plan.bandwidthMbps} Mbps</strong> Băng thông</span>
-        </li>
-        <li className="flex items-center gap-2">
-          <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-          <span>{plan.vmType === 'NAT' ? '1 IPv4 Shared (NAT + Port SSH)' : '1 IPv4 Dedicated riêng biệt'}</span>
-        </li>
-      </ul>
-
-      <div className="mt-5 flex items-center justify-between text-xs">
-        <span className={cn('inline-flex items-center gap-1.5 font-medium', soldOut ? 'text-slate-500' : 'text-emerald-600 dark:text-emerald-400')}>
-          <span className={cn('h-1.5 w-1.5 rounded-full', soldOut ? 'bg-slate-400' : 'bg-emerald-500')} />
-          {soldOut ? 'Hết hàng' : `Còn ${plan.availableStock} máy`}
-        </span>
-        <span className="font-mono text-[11px] text-slate-400">{plan.code}</span>
-      </div>
-
-      <Link
-        to={soldOut ? '#' : `/app/vps/new?planId=${plan.id}`}
-        aria-disabled={soldOut}
-        className={cn(
-          'mt-3 flex h-10 items-center justify-center rounded-full text-sm font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
-          soldOut && 'pointer-events-none bg-slate-200 text-slate-400 dark:bg-slate-800',
-          !soldOut && featured && 'bg-primary-500 text-white shadow-sm shadow-primary-500/25 hover:bg-primary-600',
-          !soldOut &&
-            !featured &&
-            'glass-hover bg-primary-50/80 text-primary-600 hover:bg-primary-500 hover:text-white dark:bg-primary-500/15 dark:text-primary-400 dark:hover:bg-primary-500 dark:hover:text-white',
-        )}
-      >
-        {soldOut ? 'Hết hàng' : 'Thuê gói này'}
-      </Link>
     </div>
   );
 }
 
-const HERO_SLIDES = [
-  {
-    src: '/images/hero/slide-1.jpg',
-    alt: 'Góc làm việc lập trình viên và triển khai hệ thống',
-  },
-  {
-    src: '/images/hero/slide-2.jpg',
-    alt: 'Hệ thống cáp mạng và thiết bị switch máy chủ',
-  },
-  {
-    src: '/images/hero/slide-3.jpg',
-    alt: 'Màn hình code lập trình và phát triển ứng dụng',
-  },
-];
-
 export function LandingPage() {
   const { data: plans, isLoading } = usePlans();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [slideIdx, setSlideIdx] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const featuredPlans = (plans ?? []).slice(0, 3);
   const middleIdx = featuredPlans.length === 3 ? 1 : -1;
 
   return (
     <div>
-      {/* Hero with 100vh Atmospheric Background Slider */}
+      {/* Hero with 100vh Static Atmospheric Background */}
       <section className="relative isolate -mt-[66px] flex min-h-screen flex-col justify-between overflow-hidden pt-[66px]">
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          {HERO_SLIDES.map((slide, idx) => (
-            <img
-              key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              className={cn(
-                'absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-1000 ease-out motion-reduce:transition-none',
-                idx === slideIdx ? 'scale-100 opacity-60' : 'scale-105 opacity-0',
-              )}
-            />
-          ))}
+          <img
+            src="/images/hero/hero-bg.jpg"
+            alt="Cảnh quan nền Poxy Cloud"
+            loading="eager"
+            className="h-full w-full object-cover opacity-70"
+          />
         </div>
         {/* Atmospheric vignette fading seamlessly into the page background */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#0b1020]/60 via-[#0b1020]/45 to-app dark:to-[#0b1020]" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#13292E]/65 via-[#0b0e0f]/40 to-app dark:to-[#0b0e0f]" />
 
         {/* Centered Headline + Subtitle + Single Primary Pill CTA */}
         <div className="relative z-20 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-4 py-20 text-center">
@@ -265,15 +273,15 @@ export function LandingPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/app/vps/new"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-7 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-7 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               Thuê VPS ngay <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
 
-        {/* Bottom Infrastructure Trust Strip + Slider Dots */}
-        <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-8">
+        {/* Bottom Infrastructure Trust Strip */}
+        <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-10">
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-semibold tracking-wide text-slate-700/80 dark:text-white/75">
             <span className="inline-flex items-center gap-2">
               <Server className="h-4 w-4 text-primary-500" /> Proxmox VE
@@ -287,21 +295,6 @@ export function LandingPage() {
             <span className="inline-flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-emerald-500" /> 99.9% Uptime
             </span>
-          </div>
-
-          <div className="mt-6 flex justify-center gap-1.5">
-            {HERO_SLIDES.map((s, idx) => (
-              <button
-                key={s.src}
-                type="button"
-                onClick={() => setSlideIdx(idx)}
-                aria-label={`Chuyển ảnh nền ${idx + 1}: ${s.alt}`}
-                className={cn(
-                  'h-1.5 rounded-full transition-all duration-300 active:scale-90',
-                  idx === slideIdx ? 'w-6 bg-primary-500' : 'w-1.5 bg-slate-400/50 hover:bg-slate-400',
-                )}
-              />
-            ))}
           </div>
         </div>
       </section>

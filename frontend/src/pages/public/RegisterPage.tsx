@@ -313,7 +313,7 @@ export function RegisterPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-500 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               {isSubmitting ? 'Đang tạo tài khoản...' : 'Tạo tài khoản ngay'} <ArrowRight className="h-4 w-4" />
             </button>
@@ -333,7 +333,7 @@ export function RegisterPage() {
         </div>
 
         {/* Right: Dark Showcase Panel */}
-        <aside className="hidden flex-col justify-between rounded-2xl border border-slate-800 bg-[#0B1020] p-7 text-slate-100 shadow-xl lg:col-span-5 lg:flex">
+        <aside className="hidden flex-col justify-between rounded-2xl border border-slate-800 bg-[#0B0E0F] p-7 text-slate-100 shadow-xl lg:col-span-5 lg:flex">
           <div>
             {/* Mini Terminal */}
             <div className="overflow-hidden rounded-xl border border-white/10 bg-black/40">

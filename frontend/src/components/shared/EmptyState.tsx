@@ -36,7 +36,7 @@ export function EmptyState({
           {actionLabel && actionTo && (
             <Link
               to={actionTo}
-              className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+              className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               {actionLabel}
             </Link>
@@ -45,7 +45,7 @@ export function EmptyState({
             <button
               type="button"
               onClick={onAction}
-              className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+              className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               {actionLabel}
             </button>

@@ -7,13 +7,14 @@ export default {
     extend: {
       colors: {
         primary: {
-          50: '#EEF2FF',
-          500: '#6366F1',
-          600: '#4F46E5',
-          700: '#4338CA',
+          50: '#FDF8EC',
+          400: '#E0B452',
+          500: '#A16207',
+          600: '#854D0E',
+          700: '#713F12',
         },
         accent: {
-          400: '#22D3EE',
+          400: '#D4A017',
         },
         app: 'var(--bg-app)',
         surface: 'var(--bg-surface)',

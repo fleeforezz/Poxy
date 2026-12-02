@@ -548,7 +548,7 @@ export function AdminNodeDetailPage() {
               type="button"
               disabled={testConn.isPending}
               onClick={() => testConn.mutate()}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 disabled:opacity-50 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               <Activity className="h-3.5 w-3.5" />
               {testConn.isPending ? 'Đang kiểm tra...' : 'Test kết nối API'}
@@ -684,8 +684,8 @@ export function AdminNodeDetailPage() {
                 labels={telemetryHistory.map((s) => s.time)}
                 primary={telemetryHistory.map((s) => s.cpu)}
                 secondary={telemetryHistory.map((s) => s.ioWait)}
-                primaryColor="#6366F1"
-                secondaryColor="#22D3EE"
+                primaryColor="#A16207"
+                secondaryColor="#D4A017"
                 maxValue={100}
               />
             </div>
@@ -702,7 +702,7 @@ export function AdminNodeDetailPage() {
               <MiniAreaChart
                 labels={telemetryHistory.map((s) => s.time)}
                 primary={telemetryHistory.map((s) => s.ramGb)}
-                primaryColor="#22D3EE"
+                primaryColor="#D4A017"
                 maxValue={Math.max(1, effectiveMaxRamGb)}
               />
             </div>
@@ -980,7 +980,7 @@ export function AdminNodeDetailPage() {
                 <button
                   type="submit"
                   disabled={updateConsolePw.isPending}
-                  className="h-9 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 disabled:opacity-50"
+                  className="h-9 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 disabled:opacity-50 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   {updateConsolePw.isPending ? 'Đang lưu...' : 'Lưu mật khẩu'}
                 </button>

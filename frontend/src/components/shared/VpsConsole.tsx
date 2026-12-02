@@ -55,9 +55,9 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
       fontFamily: '"JetBrains Mono", monospace',
       fontSize: 13,
       theme: {
-        background: '#0b1020',
+        background: '#0B0E0F',
         foreground: '#e6eaf5',
-        cursor: '#22d3ee',
+        cursor: '#C8A25A',
       },
     });
     const fitAddon = new FitAddon();
@@ -199,7 +199,7 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
           <button
             type="button"
             onClick={() => void connect()}
-            className="inline-flex h-8 items-center gap-1 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-primary-500 px-3 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Kết nối lại
           </button>
@@ -208,7 +208,7 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
 
       <div
         ref={containerRef}
-        className="h-[520px] w-full overflow-hidden rounded-lg border border-border bg-[#0b1020] p-2"
+        className="h-[520px] w-full overflow-hidden rounded-lg border border-border bg-[#0B0E0F] p-2"
       />
     </div>
   );

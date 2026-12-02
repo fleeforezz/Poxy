@@ -178,7 +178,7 @@ export function VpsDetailPage() {
           <Link
             to={`/app/vps/${vps.id}/renew`}
             className={cn(
-              'inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95',
+              'inline-flex h-9 items-center gap-1.5 rounded-full bg-primary-500 px-3.5 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200',
               (vps.status === 'TERMINATED' || vps.status === 'PROVISIONING') && 'pointer-events-none opacity-40',
             )}
           >
@@ -265,7 +265,7 @@ export function VpsDetailPage() {
                 {sshCmd && (
                   <div>
                     <span className="text-xs font-medium text-slate-500">Lệnh SSH 1-click:</span>
-                    <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl bg-[#0B1020] px-3.5 py-2.5">
+                    <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl bg-[#0B0E0F] px-3.5 py-2.5">
                       <code className="truncate font-mono text-xs text-emerald-300">{sshCmd}</code>
                       <button
                         type="button"
@@ -389,7 +389,7 @@ export function VpsDetailPage() {
                 <Link
                   to={`/app/vps/${vps.id}/renew`}
                   className={cn(
-                    'flex h-10 w-full items-center justify-center rounded-full bg-primary-500 px-3 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95',
+                    'flex h-10 w-full items-center justify-center rounded-full bg-primary-500 px-3 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200',
                     (vps.status === 'TERMINATED' || vps.status === 'PROVISIONING') && 'pointer-events-none opacity-40',
                   )}
                 >

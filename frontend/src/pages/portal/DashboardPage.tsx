@@ -77,7 +77,7 @@ export function DashboardPage() {
 
         <Link
           to="/app/vps/new"
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
         >
           <Plus className="h-4 w-4" /> Thuê VPS mới
         </Link>
@@ -168,7 +168,7 @@ export function DashboardPage() {
               </div>
               <Link
                 to={`/app/orders/${pendingOrders[0].id}/pay`}
-                className="shrink-0 rounded-full bg-primary-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                className="shrink-0 rounded-full bg-primary-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
               >
                 Thanh toán tiếp
               </Link>
@@ -196,7 +196,7 @@ export function DashboardPage() {
                 <p className="text-sm text-slate-500">Chưa có VPS nào. Thuê máy đầu tiên chỉ từ 30.000 ₫/tháng.</p>
                 <Link
                   to="/app/vps/new"
-                  className="mt-4 inline-flex h-9 items-center rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                  className="mt-4 inline-flex h-9 items-center rounded-full bg-primary-500 px-4 text-xs font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                 >
                   + Thuê VPS ngay
                 </Link>
@@ -245,7 +245,7 @@ export function DashboardPage() {
                       </Link>
                       <Link
                         to={`/app/vps/${v.id}/renew`}
-                        className="inline-flex h-8 items-center rounded-full bg-primary-50 px-2.5 text-xs font-semibold text-primary-600 hover:bg-primary-500 hover:text-white dark:bg-primary-500/15 dark:text-primary-400 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                        className="inline-flex h-8 items-center rounded-full bg-primary-50 px-2.5 text-xs font-semibold text-primary-600 hover:bg-primary-500 hover:text-white dark:bg-primary-500/15 dark:text-primary-400 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                       >
                         Gia hạn
                       </Link>
@@ -294,7 +294,7 @@ export function DashboardPage() {
                         {o.status === 'PENDING_PAYMENT' && (
                           <Link
                             to={`/app/orders/${o.id}/pay`}
-                            className="rounded-full bg-primary-500 px-3 py-1 font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200"
+                            className="rounded-full bg-primary-500 px-3 py-1 font-semibold text-white hover:bg-primary-600 active:scale-95 transition-[background-color,box-shadow,transform] duration-200 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
                           >
                             Thanh toán
                           </Link>

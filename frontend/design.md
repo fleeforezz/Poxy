@@ -22,11 +22,12 @@ Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng 
 ### Brand
 | Token | Hex | Dùng cho |
 | --- | --- | --- |
-| `primary-500` | `#6366F1` | Nút chính, link, focus ring, mục sidebar đang chọn |
-| `primary-600` | `#4F46E5` | Hover nút chính |
-| `primary-700` | `#4338CA` | Active/pressed |
-| `primary-50` | `#EEF2FF` | Nền nhẹ của khối nổi bật (light mode) |
-| `accent-400` | `#22D3EE` | Điểm nhấn phụ, biểu đồ, highlight "Giá sinh viên" |
+| `primary-400` | `#E0B452` | Chữ/icon nổi bật trên nền tối |
+| `primary-500` | `#A16207` | Nút chính (light mode), link, focus ring, mục sidebar đang chọn (Deep Gold) |
+| `primary-600` | `#854D0E` | Hover nút chính |
+| `primary-700` | `#713F12` | Active/pressed |
+| `primary-50` | `#FDF8EC` | Nền nhẹ của khối nổi bật (light mode) |
+| `accent-400` | `#D4A017` | Điểm nhấn phụ, biểu đồ, highlight "Giá sinh viên" |
 
 ### Ngữ nghĩa
 | Token | Hex | Dùng cho |
@@ -40,15 +41,16 @@ Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng 
 ### Nền & chữ
 | Token | Light | Dark |
 | --- | --- | --- |
-| `bg-app` | `#F8FAFC` | `#0B1020` |
-| `bg-surface` (card) | `#FFFFFF` | `#131A2E` |
-| `bg-elevated` (modal/dropdown) | `#FFFFFF` | `#1A2340` |
-| `border` | `#E2E8F0` | `#26304F` |
-| `text-primary` | `#0F172A` | `#E6EAF5` |
-| `text-secondary` | `#475569` | `#9AA6C4` |
-| `text-muted` | `#94A3B8` | `#6B7799` |
+| `bg-app` | `#F5F7F7` | `#0B0E0F` |
+| `bg-surface` (card) | `#FFFFFF` | `#121618` |
+| `bg-elevated` (modal/dropdown) | `#FFFFFF` | `#1A2023` |
+| `border` | `#DCE3E4` | `#262E32` |
+| `text-primary` | `#0F172A` | `#EBF0F0` |
+| `text-secondary` | `#475569` | `#9CA8AB` |
+| `text-muted` | `#94A3B8` | `#6B787C` |
 
 - Hỗ trợ **Light & Dark mode**, mặc định theo hệ thống, có nút chuyển.
+- Toàn bộ màn hình dùng `bg-app` kết hợp gradient nhẹ ở góc phải trên (`--bg-app-gradient` hòa giữa `#2A6570` và `#C8A25A`).
 - Độ tương phản chữ/nền tối thiểu **WCAG AA (4.5:1)**.
 
 ## 4. Typography
@@ -88,7 +90,7 @@ Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng 
 - **Component chuẩn:** `@/components/ui/Button` (`ButtonVariant`: `primary | secondary | glass | ghost | danger`, `ButtonSize`: `sm | md | lg | icon`, `loading?: boolean`).
 - **Hình dáng & chuyển động:** tất cả nút hành động, nút icon, filter pill, pagination và CTA `<Link>` dùng `rounded-full`, hiệu ứng nhấn `active:scale-95` (`active:scale-90` cho icon-button), `transition-[background-color,box-shadow,transform] duration-200`.
 - **Biến thể:**
-  - **Primary:** nền `primary-500` (`hover:bg-primary-600`, `active:bg-primary-700`), chữ trắng, `shadow-sm shadow-primary-500/25`.
+  - **Primary:** Light mode dùng nền `primary-500` (`hover:bg-primary-600`, `active:bg-primary-700`), chữ trắng; **Dark mode chuyển thành nền trắng (`dark:bg-white dark:hover:bg-slate-200`) và chữ tối (`dark:text-[#0B0E0F]`)** để nổi bật trên nền `#0B0E0F`.
   - **Secondary:** nền kính bán trong suốt (`bg-white/60 dark:bg-white/[0.06]`), viền kính (`border-slate-200/70 dark:border-white/10`), `backdrop-blur-sm` + `.glass-hover`.
   - **Glass:** nền kính không viền (`bg-white/55 dark:bg-white/[0.07]`), `backdrop-blur-md` + `.glass-hover` (dùng cho nút trên header/toolbar).
   - **Ghost:** nền trong suốt, hover dùng `.glass-hover`.

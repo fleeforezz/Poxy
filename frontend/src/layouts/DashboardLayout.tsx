@@ -87,7 +87,7 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
               className="liquid-pill absolute inset-x-0 top-0 h-11 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
               style={{ transform: `translateY(${activeIndex * 48}px)` }}
             >
-              <span className="absolute left-2 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-primary-500" />
+              <span className="absolute left-2 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-primary-500 dark:bg-white" />
             </span>
           )}
 
@@ -101,8 +101,8 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
                 cn(
                   'relative z-10 flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors duration-200',
                   isActive
-                    ? 'text-primary-600 dark:text-primary-400'
-                    : 'glass-hover text-slate-600 dark:text-slate-300',
+                    ? 'text-primary-600 dark:text-white'
+                    : 'glass-hover text-slate-500 dark:text-slate-400',
                 )
               }
             >
@@ -111,7 +111,7 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
                   <item.icon
                     className={cn(
                       'h-[18px] w-[18px] shrink-0 transition-transform duration-200',
-                      isActive && 'scale-105 text-primary-500 dark:text-primary-400',
+                      isActive && 'scale-105 text-primary-500 dark:text-white',
                     )}
                   />
                   <span className="truncate">{item.label}</span>

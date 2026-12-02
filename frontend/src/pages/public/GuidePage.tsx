@@ -72,7 +72,7 @@ export function GuidePage() {
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
             Mở PowerShell (Windows) hoặc Terminal (macOS/Linux) và chạy lệnh được cấp trong trang Chi tiết VPS:
           </p>
-          <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-[#0b1020] p-4 font-mono text-xs text-slate-100">
+          <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-[#0B0E0F] p-4 font-mono text-xs text-slate-100">
 {`# Kết nối bằng mật khẩu mặc định (KVM cổng 22)
 ssh root@<IP_VPS>
 
@@ -113,7 +113,7 @@ ssh-keygen -t ed25519 -C "sv@poxy"`}
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/app/vps/new"
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary-500 px-5 text-xs font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
             >
               Thực hành tạo VPS ngay <ArrowRight className="h-3.5 w-3.5" />
             </Link>
