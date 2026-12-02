@@ -11,6 +11,7 @@ import { VpsListPage } from '@/pages/portal/VpsListPage';
 import { CheckoutPage } from '@/pages/portal/CheckoutPage';
 import { OrderPayPage } from '@/pages/portal/OrderPayPage';
 import { VpsDetailPage } from '@/pages/portal/VpsDetailPage';
+import { VpsRenewPage } from '@/pages/portal/VpsRenewPage';
 import { OrdersPage } from '@/pages/portal/OrdersPage';
 import { ProfilePage } from '@/pages/portal/ProfilePage';
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
@@ -57,6 +58,7 @@ export const router = createBrowserRouter([
           { path: 'vps', element: <VpsListPage /> },
           { path: 'vps/new', element: <CheckoutPage /> },
           { path: 'vps/:id', element: <VpsDetailPage /> },
+          { path: 'vps/:id/renew', element: <VpsRenewPage /> },
           { path: 'orders', element: <OrdersPage /> },
           { path: 'orders/:id/pay', element: <OrderPayPage /> },
           { path: 'profile', element: <ProfilePage /> },
