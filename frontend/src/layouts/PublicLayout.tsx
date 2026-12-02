@@ -1,22 +1,30 @@
-import { Link, Outlet } from 'react-router-dom';
-import { Moon, Server, Sun } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowRight, BookOpen, Home, Menu, Moon, Package, Search, Server, Sparkles, Sun, Terminal, X } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth.store';
 import { useUiStore } from '@/stores/ui.store';
+import { usePlans } from '@/hooks/useQueries';
+import { cn, formatVnd } from '@/lib/format';
 
 const NAV_LINKS = [
-  { href: '/pricing', label: 'Gói cước', isRoute: true },
-  { href: '/#tinh-nang', label: 'Tính năng', isRoute: false },
-  { href: '/#huong-dan', label: 'Hướng dẫn', isRoute: false },
-  { href: '/#dung-lam-gi', label: 'Dùng làm gì?', isRoute: false },
+  { href: '/', label: 'Trang chủ', icon: Home, isRoute: true },
+  { href: '/pricing', label: 'Gói cước', icon: Package, isRoute: true },
+  { href: '/#tinh-nang', label: 'Tính năng', icon: Sparkles, isRoute: false },
+  { href: '/#huong-dan', label: 'Hướng dẫn', icon: BookOpen, isRoute: false },
+  { href: '/#dung-lam-gi', label: 'Dùng làm gì?', icon: Terminal, isRoute: false },
 ];
 
-function Logo() {
+function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-500 text-white">
+    <Link
+      to="/"
+      aria-label="Poxy — Trang chủ"
+      className="flex items-center gap-2 rounded-full text-lg font-bold text-slate-900 dark:text-slate-100"
+    >
+      <span className="inline-grid size-[38px] shrink-0 place-items-center rounded-full bg-primary-500 text-white shadow-sm shadow-primary-500/30 transition-transform duration-300">
         <Server className="h-4 w-4" />
       </span>
-      <span>Poxy</span>
+      <span className={cn('transition-all duration-300', compact ? 'hidden' : 'hidden sm:inline')}>Poxy</span>
     </Link>
   );
 }
@@ -24,60 +32,346 @@ function Logo() {
 export function PublicLayout() {
   const user = useAuthStore((s) => s.user);
   const { dark, toggleDark } = useUiStore();
+  const { data: plans } = usePlans();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+        return;
+      }
+      if (e.key === '/' && !searchOpen) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && !(e.target as HTMLElement | null)?.isContentEditable) {
+          e.preventDefault();
+          setSearchOpen(true);
+        }
+      } else if (e.key === 'Escape' && searchOpen) {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (searchOpen) {
+      setTimeout(() => searchInputRef.current?.focus(), 10);
+    } else {
+      setSearchQuery('');
+    }
+  }, [searchOpen]);
+
+  const searchItems = useMemo(() => {
+    const quickItems = [
+      { title: 'Bảng giá VPS', subtitle: 'Xem tất cả gói KVM & NAT cho sinh viên', to: '/pricing', badge: 'Trang' },
+      { title: 'Thuê VPS mới', subtitle: 'Chọn gói, OS và thanh toán VietQR tự động', to: '/app/vps/new', badge: 'Hành động' },
+      { title: 'Tính năng nổi bật', subtitle: 'Cấp máy 60s, Web Console, ưu đãi -20%', to: '/#tinh-nang', badge: 'Mục' },
+      { title: 'Hướng dẫn 3 bước', subtitle: 'Cách khởi tạo VPS nhanh không cần thẻ Visa', to: '/#huong-dan', badge: 'Mục' },
+      { title: 'Câu hỏi thường gặp (FAQ)', subtitle: 'Giải đáp thanh toán, SSH và bảo mật', to: '/#faq', badge: 'Mục' },
+      user
+        ? { title: 'Vào Portal quản lý', subtitle: 'Xem danh sách VPS & đơn hàng của bạn', to: '/app', badge: 'Portal' }
+        : { title: 'Đăng nhập / Đăng ký', subtitle: 'Dùng email .edu.vn để giảm 20% tự động', to: '/login', badge: 'Tài khoản' },
+    ];
+
+    const planItems = (plans ?? []).map((p) => ({
+      title: p.name,
+      subtitle: `${p.vcpu} vCPU · ${Math.round(p.ramMb / 1024)} GB RAM · ${p.diskGb} GB SSD · ${formatVnd(p.priceMonthly)}/tháng`,
+      to: `/app/vps/new?planId=${p.id}`,
+      badge: p.vmType,
+    }));
+
+    const all = [...planItems, ...quickItems];
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return all.slice(0, 8);
+    return all.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.badge.toLowerCase().includes(q),
+    );
+  }, [plans, searchQuery, user]);
+
+  const activeIndex = (() => {
+    if (location.pathname === '/pricing') return 1;
+    if (location.pathname === '/' && location.hash === '#tinh-nang') return 2;
+    if (location.pathname === '/' && location.hash === '#huong-dan') return 3;
+    if (location.pathname === '/' && location.hash === '#dung-lam-gi') return 4;
+    if (location.pathname === '/') return 0;
+    return -1;
+  })();
 
   return (
     <div className="flex min-h-screen flex-col bg-app">
-      <header className="sticky top-0 z-30 border-b border-border bg-surface/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Logo />
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
-            {NAV_LINKS.map((l) =>
-              l.isRoute ? (
-                <Link key={l.label} to={l.href} className="hover:text-primary-500">
-                  {l.label}
+      <header
+        data-compact={compact ? 'true' : undefined}
+        className="sticky top-0 z-30 px-3 pt-2.5 sm:px-4"
+      >
+        <div
+          className={cn(
+            'relative mx-auto grid grid-cols-[1fr_auto] items-center rounded-full pl-2.5 pr-2 transition-[max-width,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:grid-cols-[1fr_auto_1fr]',
+            compact ? 'h-[50px] max-w-[420px] sm:max-w-[540px] lg:max-w-[780px]' : 'h-14 max-w-[1600px]',
+          )}
+        >
+          <span aria-hidden="true" className="fuo-glass" />
+
+          {/* Left: Logo + Search pill */}
+          <div className="relative z-10 flex min-w-0 items-center gap-2 justify-self-start transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
+            <Logo compact={compact} />
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={searchOpen}
+              aria-keyshortcuts="Control+K Meta+K /"
+              aria-label="Tìm kiếm trên Poxy"
+              className={cn(
+                'glass-hover flex h-[38px] items-center gap-2 rounded-full bg-white/55 text-slate-500 transition-[width,background-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none active:scale-95 dark:bg-white/[0.07] dark:text-slate-300',
+                compact ? 'w-[38px] justify-center px-0' : 'w-[38px] justify-center xl:w-[230px] xl:justify-start xl:px-3',
+              )}
+            >
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span
+                className={cn(
+                  'min-w-0 flex-1 truncate text-left text-sm',
+                  compact ? 'hidden' : 'hidden xl:inline',
+                )}
+              >
+                Tìm gói VPS...
+              </span>
+              <kbd
+                className={cn(
+                  'shrink-0 rounded-full bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-white/10 dark:text-slate-300',
+                  compact ? 'hidden' : 'hidden xl:inline',
+                )}
+              >
+                Ctrl K
+              </kbd>
+            </button>
+          </div>
+
+          {/* Center: Liquid-pill icon navigation */}
+          <nav aria-label="Khu chính" className="relative z-10 hidden items-center gap-1 lg:flex">
+            {activeIndex >= 0 && (
+              <span
+                aria-hidden="true"
+                className="liquid-pill absolute inset-y-0 left-0 my-auto h-11 w-[72px] origin-left rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:w-24 [transform:translateX(calc(var(--i)*76px))] xl:[transform:translateX(calc(var(--i)*100px))]"
+                style={{ '--i': activeIndex } as React.CSSProperties}
+              >
+                <span className="absolute bottom-1 left-1/2 h-[3px] w-4 -translate-x-1/2 rounded-full bg-primary-500" />
+              </span>
+            )}
+            {NAV_LINKS.map((l, idx) => {
+              const isActive = idx === activeIndex;
+              const Icon = l.icon;
+              const itemCls = cn(
+                'relative z-10 grid h-11 w-[72px] place-items-center rounded-full transition-colors duration-200 xl:w-24',
+                isActive
+                  ? 'text-primary-600 dark:text-primary-400'
+                  : 'glass-hover text-slate-500 dark:text-slate-300',
+              );
+              const content = (
+                <Icon
+                  className="h-5 w-5"
+                  fill={isActive ? 'currentColor' : 'none'}
+                  fillOpacity={isActive ? 0.18 : 0}
+                  aria-hidden="true"
+                />
+              );
+              return l.isRoute ? (
+                <Link key={l.label} to={l.href} title={l.label} aria-label={l.label} className={itemCls}>
+                  {content}
                 </Link>
               ) : (
-                <a key={l.label} href={l.href} className="hover:text-primary-500">
-                  {l.label}
+                <a key={l.label} href={l.href} title={l.label} aria-label={l.label} className={itemCls}>
+                  {content}
                 </a>
-              ),
-            )}
+              );
+            })}
           </nav>
-          <div className="flex items-center gap-2 text-sm font-medium">
+
+          {/* Right: Theme + Auth buttons + Mobile menu */}
+          <div className="relative z-10 flex items-center justify-end gap-1.5 justify-self-end transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
             <button
               type="button"
               onClick={toggleDark}
               aria-label="Đổi giao diện sáng/tối"
               className="glass-hover grid size-[38px] place-items-center rounded-full bg-white/55 text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:bg-white/[0.07] dark:text-slate-200"
             >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
             </button>
             {user ? (
               <Link
                 to="/app"
-                className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
+                className="inline-flex h-[38px] shrink-0 items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
               >
                 Vào Portal
               </Link>
             ) : (
               <>
                 <Link
+                  to="/register"
+                  className={cn(
+                    'glass-hover h-[38px] shrink-0 items-center rounded-full bg-white/55 px-4 text-sm font-semibold text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:bg-white/[0.07] dark:text-slate-200',
+                    compact ? 'hidden' : 'hidden sm:flex',
+                  )}
+                >
+                  Đăng ký
+                </Link>
+                <Link
                   to="/login"
-                  className="glass-hover inline-flex h-[38px] items-center rounded-full bg-white/55 px-4 text-sm font-semibold text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:bg-white/[0.07] dark:text-slate-200"
+                  className="flex h-[38px] shrink-0 items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
                 >
                   Đăng nhập
                 </Link>
-                <Link
-                  to="/register"
-                  className="inline-flex h-[38px] items-center rounded-full bg-primary-500 px-4 text-sm font-semibold text-white shadow-sm shadow-primary-500/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95"
-                >
-                  Đăng ký ngay
-                </Link>
               </>
             )}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Mở menu"
+              className="glass-hover grid size-[38px] shrink-0 place-items-center rounded-full bg-white/55 text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:bg-white/[0.07] dark:text-slate-200 lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
           </div>
         </div>
       </header>
+
+      {/* Mobile glassmorphism menu drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <aside className="relative z-50 m-3 h-[calc(100%-1.5rem)] w-64 overflow-hidden rounded-3xl">
+            <span aria-hidden="true" className="fuo-glass" />
+            <div className="relative z-10 flex h-full flex-col p-4">
+              <div className="flex items-center justify-between pb-3">
+                <Logo />
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Đóng menu"
+                  className="glass-hover grid size-9 place-items-center rounded-full active:scale-90"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <nav className="mt-2 flex flex-1 flex-col gap-1">
+                {NAV_LINKS.map((l, idx) => {
+                  const Icon = l.icon;
+                  const isActive = idx === activeIndex;
+                  const cls = cn(
+                    'flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors',
+                    isActive
+                      ? 'liquid-pill text-primary-600 dark:text-primary-400'
+                      : 'glass-hover text-slate-600 dark:text-slate-300',
+                  );
+                  return l.isRoute ? (
+                    <Link key={l.label} to={l.href} onClick={() => setMobileOpen(false)} className={cls}>
+                      <Icon className="h-4 w-4" /> {l.label}
+                    </Link>
+                  ) : (
+                    <a key={l.label} href={l.href} onClick={() => setMobileOpen(false)} className={cls}>
+                      <Icon className="h-4 w-4" /> {l.label}
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+          </aside>
+        </div>
+      )}
+
+      {/* Search Dialog (Ctrl+K / /) */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-20 sm:pt-24">
+          <div className="fixed inset-0 bg-black/45 backdrop-blur-sm" onClick={() => setSearchOpen(false)} />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Tìm kiếm trên Poxy"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white/85 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#131A2E]/90"
+          >
+            <div className="flex items-center gap-2.5 border-b border-slate-200/60 px-4 py-3 dark:border-white/10">
+              <Search className="h-4 w-4 shrink-0 text-primary-500" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Tìm gói VPS (KVM, NAT), bảng giá, hướng dẫn..."
+                className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100"
+              />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Đóng tìm kiếm"
+                className="glass-hover grid size-8 shrink-0 place-items-center rounded-full text-slate-500 active:scale-90 dark:text-slate-300"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="max-h-80 overflow-y-auto p-2">
+              {searchItems.length === 0 ? (
+                <p className="py-8 text-center text-sm text-slate-500">Không tìm thấy kết quả phù hợp.</p>
+              ) : (
+                <ul className="space-y-1">
+                  {searchItems.map((item) => (
+                    <li key={`${item.badge}-${item.title}`}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchOpen(false);
+                          if (item.to.startsWith('/#')) {
+                            const hash = item.to.slice(1);
+                            if (location.pathname !== '/') {
+                              navigate(item.to);
+                            } else {
+                              window.location.hash = hash;
+                            }
+                          } else {
+                            navigate(item.to);
+                          }
+                        }}
+                        className="glass-hover flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-[background-color,transform] duration-150 active:scale-[0.99]"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+                            {item.title}
+                          </p>
+                          <p className="truncate text-xs text-slate-500 dark:text-slate-400">{item.subtitle}</p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span className="rounded-full bg-primary-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-primary-600 dark:text-primary-400">
+                            {item.badge}
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+                        </div>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1">
         <Outlet />
