@@ -267,6 +267,17 @@ const FAQS = [
   },
 ];
 
+const HERO_SERVICES = [
+  { icon: Server, label: 'VPS KVM Dedicated IPv4', color: 'text-primary-500 dark:text-[#E0B452]' },
+  { icon: Zap, label: 'VPS NAT Siêu Rẻ từ 30k', color: 'text-amber-500' },
+  { icon: QrCode, label: 'Thanh toán VietQR 24/7', color: 'text-emerald-500' },
+  { icon: TerminalSquare, label: 'Web Console xterm.js', color: 'text-cyan-500' },
+  { icon: RefreshCw, label: 'Cài lại OS 1-Click 30s', color: 'text-primary-500 dark:text-[#E0B452]' },
+  { icon: GraduationCap, label: 'Ưu đãi .edu.vn −20%', color: 'text-amber-500' },
+  { icon: Cpu, label: 'Proxmox VE · NVMe Gen4', color: 'text-cyan-500' },
+  { icon: ShieldCheck, label: 'Cloud-Init & SSH Key', color: 'text-emerald-500' },
+];
+
 function PlanCard({ plan, featured, soldOut }: { plan: PlanView; featured: boolean; soldOut: boolean }) {
   const [applyStudent, setApplyStudent] = useState(plan.studentDiscountPct > 0);
   const hasDiscount = plan.studentDiscountPct > 0 && applyStudent;
@@ -626,26 +637,33 @@ export function LandingPage() {
           </motion.div>
         </div>
 
-        {/* Bottom Infrastructure Trust Strip */}
+        {/* Bottom Infinite Services Marquee */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-10"
+          className="relative z-20 mx-auto w-full max-w-5xl px-4 pb-10"
         >
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-semibold tracking-wide text-slate-700/80 dark:text-white/75">
-            <span className="inline-flex items-center gap-2">
-              <Server className="h-4 w-4 text-primary-500" /> Proxmox VE
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Zap className="h-4 w-4 text-amber-500" /> VietQR 24/7
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-cyan-500" /> NVMe Gen4
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-500" /> 99.9% Uptime
-            </span>
+          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+            <motion.div
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 30, ease: 'linear', repeat: Infinity }}
+              className="flex w-max items-center gap-3"
+            >
+              {[0, 1].map((dup) => (
+                <div key={dup} className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={dup === 1}>
+                  {HERO_SERVICES.map((svc) => (
+                    <span
+                      key={`${dup}-${svc.label}`}
+                      className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-900/10 bg-white/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-slate-700 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06] dark:text-white/85"
+                    >
+                      <svc.icon className={cn('h-3.5 w-3.5 shrink-0', svc.color)} />
+                      {svc.label}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </motion.div>
           </div>
         </motion.div>
       </section>
