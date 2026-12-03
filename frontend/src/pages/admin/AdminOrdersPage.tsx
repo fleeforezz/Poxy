@@ -143,7 +143,7 @@ export function AdminOrdersPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `poxy-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `kiro-orders-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -153,8 +153,10 @@ export function AdminOrdersPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500">Poxy Admin / Quản trị giao dịch / Đơn hàng toàn hệ thống</p>
-          <h1 className="mt-1 text-2xl font-bold">Quản lý Đơn hàng &amp; Đối soát VietQR</h1>
+          <p className="text-xs text-slate-500">Kiro Admin / Quản trị giao dịch / Đơn hàng toàn hệ thống</p>
+          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+            Quản lý Đơn hàng &amp; Đối soát VietQR
+          </h1>
           <p className="mt-1 text-sm text-slate-500">
             Theo dõi dòng tiền nạp tự động, tình trạng provision đơn hàng mua mới/gia hạn và đối soát webhook ngân hàng.
           </p>

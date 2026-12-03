@@ -90,7 +90,7 @@ export function OrdersPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `poxy-my-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `kiro-my-orders-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -101,10 +101,10 @@ export function OrdersPage() {
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-border bg-surface p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08]">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold">Đơn hàng của tôi</h1>
+            <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">Đơn hàng của tôi</h1>
             <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
               {all.length} đơn hàng
             </span>

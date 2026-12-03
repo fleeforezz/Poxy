@@ -9,6 +9,7 @@ import {
   Server,
   Terminal,
 } from 'lucide-react';
+import { EditorialPageHeader, FadeIn, StaggerGrid, StaggerItem } from '@/components/ui/Motion';
 
 const STEPS = [
   {
@@ -33,46 +34,52 @@ const STEPS = [
 
 export function GuidePage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-12 px-4 py-12">
-      {/* Header */}
-      <section className="space-y-4 text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/20 bg-primary-500/10 px-3.5 py-1 text-xs font-semibold text-primary-600 dark:text-primary-400">
-          <BookOpen className="h-3.5 w-3.5" /> Hướng dẫn sử dụng Poxy
-        </span>
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
-          Bắt đầu làm chủ Cloud VPS <span className="text-primary-500">trong vài phút</span>
-        </h1>
-        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          Hướng dẫn từng bước từ lúc thuê máy, kết nối SSH bằng Terminal đến cứu hộ máy chủ qua Web Console.
-        </p>
-      </section>
+    <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
+      <EditorialPageHeader
+        centered
+        eyebrow={
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/20 bg-primary-500/10 px-3.5 py-1 text-xs font-semibold text-primary-600 dark:border-white/15 dark:bg-white/10 dark:text-[#E0B452]">
+            <BookOpen className="h-3.5 w-3.5" /> Hướng dẫn sử dụng Kiro
+          </span>
+        }
+        title={
+          <>
+            Bắt đầu làm chủ Cloud VPS{' '}
+            <span className="text-primary-600 dark:text-[#E0B452]">trong vài phút</span>
+          </>
+        }
+        subtitle="Hướng dẫn từng bước từ lúc thuê máy, kết nối SSH bằng Terminal đến cứu hộ máy chủ qua Web Console."
+      />
 
       {/* 3 Steps */}
-      <section className="grid gap-5 md:grid-cols-3">
+      <StaggerGrid className="grid gap-5 md:grid-cols-3">
         {STEPS.map((s) => (
-          <div key={s.step} className="rounded-2xl border border-border bg-surface p-6">
+          <StaggerItem
+            key={s.step}
+            className="rounded-3xl border border-border bg-surface p-6 shadow-sm dark:border-white/[0.08]"
+          >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-500 text-white shadow-sm shadow-primary-500/25">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 text-white shadow-sm shadow-primary-500/25 dark:bg-white dark:text-[#0B0E0F]">
                 <s.icon className="h-5 w-5" />
               </span>
               <span className="font-mono text-xs font-bold text-slate-400">BƯỚC {s.step}</span>
             </div>
-            <h2 className="mt-4 text-base font-bold">{s.title}</h2>
+            <h2 className="mt-4 font-serif text-xl text-slate-900 dark:text-white">{s.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{s.desc}</p>
-          </div>
+          </StaggerItem>
         ))}
-      </section>
+      </StaggerGrid>
 
       {/* SSH & Console Guides */}
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-surface p-6">
-          <h2 className="flex items-center gap-2 text-lg font-bold">
-            <KeyRound className="h-5 w-5 text-primary-500" /> Kết nối SSH vào VPS
+      <FadeIn className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08]">
+          <h2 className="flex items-center gap-2 font-serif text-xl text-slate-900 dark:text-white">
+            <KeyRound className="h-5 w-5 text-primary-500 dark:text-[#E0B452]" /> Kết nối SSH vào VPS
           </h2>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
             Mở PowerShell (Windows) hoặc Terminal (macOS/Linux) và chạy lệnh được cấp trong trang Chi tiết VPS:
           </p>
-          <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-[#0B0E0F] p-4 font-mono text-xs text-slate-100">
+          <pre className="mt-4 overflow-x-auto rounded-2xl border border-border bg-[#0B0E0F] p-4 font-mono text-xs text-slate-100 dark:border-white/10">
 {`# Kết nối bằng mật khẩu mặc định (KVM cổng 22)
 ssh root@<IP_VPS>
 
@@ -80,12 +87,12 @@ ssh root@<IP_VPS>
 ssh -p 2222 root@<IP_VPS>
 
 # Tạo SSH Key Ed25519 để đăng nhập không cần mật khẩu
-ssh-keygen -t ed25519 -C "sv@poxy"`}
+ssh-keygen -t ed25519 -C "sv@kiro"`}
           </pre>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface p-6">
-          <h2 className="flex items-center gap-2 text-lg font-bold">
+        <div className="rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08]">
+          <h2 className="flex items-center gap-2 font-serif text-xl text-slate-900 dark:text-white">
             <LifeBuoy className="h-5 w-5 text-emerald-500" /> Cứu hộ khi lỗi mạng / quên mật khẩu
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
@@ -119,13 +126,13 @@ ssh-keygen -t ed25519 -C "sv@poxy"`}
             </Link>
             <Link
               to="/pricing"
-              className="glass-hover inline-flex h-10 items-center rounded-full border border-border px-4 text-xs font-semibold active:scale-95"
+              className="glass-hover inline-flex h-10 items-center rounded-full border border-border px-4 text-xs font-semibold active:scale-95 dark:border-white/10"
             >
               Xem bảng giá
             </Link>
           </div>
         </div>
-      </section>
+      </FadeIn>
     </div>
   );
 }

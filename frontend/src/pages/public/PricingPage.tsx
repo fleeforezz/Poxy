@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Check,
@@ -12,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { PlanView, VmType } from '@/api/types';
+import { EASE_OUT, FadeIn, StaggerGrid } from '@/components/ui/Motion';
 import { usePlans } from '@/hooks/useQueries';
 import { cn, formatVnd } from '@/lib/format';
 
@@ -30,7 +32,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Chính sách hoàn tiền nếu server không phù hợp?',
-    a: 'Nếu VPS gặp lỗi phần cứng/hạ tầng từ phía Poxy và không thể khắc phục, bạn sẽ được hoàn tiền hoặc đổi sang node khác tương đương.',
+    a: 'Nếu VPS gặp lỗi phần cứng/hạ tầng từ phía Kiro và không thể khắc phục, bạn sẽ được hoàn tiền hoặc đổi sang node khác tương đương.',
   },
 ];
 
@@ -53,12 +55,17 @@ function PlanGridCard({
   const originalPrice = plan.priceMonthly * months;
 
   return (
-    <div
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+      }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className={cn(
-        'relative flex flex-col overflow-hidden rounded-2xl border bg-surface p-6 transition',
+        'relative flex flex-col overflow-hidden rounded-3xl border bg-surface p-7 transition-shadow duration-300',
         featured
-          ? 'border-slate-300/80 shadow-lg dark:border-white/20'
-          : 'border-border shadow-sm',
+          ? 'border-primary-500/35 shadow-xl shadow-primary-500/10 dark:border-white/20 dark:shadow-black/50'
+          : 'border-border shadow-sm hover:shadow-md dark:border-white/[0.08]',
         soldOut && 'opacity-80',
       )}
     >
@@ -74,7 +81,9 @@ function PlanGridCard({
           <div>
             <h3 className="text-sm font-semibold">{plan.name}</h3>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-3xl font-bold tracking-tight">{formatVnd(displayPrice)}</span>
+              <span className="font-serif text-4xl tracking-tight text-slate-900 dark:text-white">
+                {formatVnd(displayPrice)}
+              </span>
               <span className="text-xs text-slate-400">/ {months === 1 ? 'tháng' : '3 tháng'}</span>
             </div>
             {hasDiscount && (
@@ -165,7 +174,7 @@ function PlanGridCard({
           {soldOut ? 'Tạm hết hàng' : featured ? 'Thuê gói này ngay →' : 'Thuê ngay →'}
         </Link>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -182,20 +191,20 @@ export function PricingPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-12">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <FadeIn className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Bảng giá VPS Sinh Viên — <span className="text-primary-500">Minh bạch &amp; Tiết kiệm</span>
+          <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white md:text-5xl">
+            Bảng giá VPS Sinh Viên — <span className="text-primary-600 dark:text-[#E0B452]">Minh bạch &amp; Tiết kiệm</span>
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-3 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
             Không phí ẩn, không bắt buộc thẻ tín dụng quốc tế. Thanh toán quét mã VietQR tự động kích hoạt máy chỉ sau
             60 giây.
           </p>
         </div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:text-slate-300">
           <span className="h-2 w-2 rounded-full bg-emerald-500" /> Hạ tầng Proxmox VE · Hỗ trợ IPv4
         </span>
-      </div>
+      </FadeIn>
 
       {/* Student Discount Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary-500/25 bg-primary-50/70 p-4 dark:bg-primary-500/10">
@@ -333,11 +342,11 @@ export function PricingPage() {
           Chưa có gói nào thuộc phân khúc này.
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-3">
+        <StaggerGrid className="grid gap-6 md:grid-cols-3">
           {filtered.map((plan) => (
             <PlanGridCard key={plan.id} plan={plan} featured={plan.id === featuredId} months={months} />
           ))}
-        </div>
+        </StaggerGrid>
       )}
 
       {/* Detailed Comparison Table */}
@@ -515,7 +524,7 @@ export function PricingPage() {
           {PRICING_FAQS.map((f, i) => {
             const open = openFaq === i;
             return (
-              <div key={f.q} className="rounded-xl border border-border bg-surface">
+              <div key={f.q} className="overflow-hidden rounded-2xl border border-border bg-surface dark:border-white/[0.08]">
                 <button
                   type="button"
                   aria-expanded={open}
@@ -524,14 +533,24 @@ export function PricingPage() {
                 >
                   {f.q}
                   <ChevronDown
-                    className={cn('h-4 w-4 shrink-0 text-slate-400 transition-transform', open && 'rotate-180')}
+                    className={cn('h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200', open && 'rotate-180')}
                   />
                 </button>
-                {open && (
-                  <p className="border-t border-border px-5 py-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {f.a}
-                  </p>
-                )}
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: EASE_OUT }}
+                      className="overflow-hidden"
+                    >
+                      <p className="border-t border-border px-5 py-3.5 text-sm leading-relaxed text-slate-600 dark:border-white/[0.08] dark:text-slate-400">
+                        {f.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
@@ -539,31 +558,37 @@ export function PricingPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="rounded-2xl bg-gradient-to-r from-primary-600 to-primary-500 p-8 text-white shadow-lg md:flex md:items-center md:justify-between md:p-10">
-        <div className="max-w-xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold">
+      <FadeIn className="relative overflow-hidden rounded-3xl border border-border bg-surface p-8 shadow-lg dark:border-white/10 dark:bg-[#121618] md:flex md:items-center md:justify-between md:p-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_65%_at_50%_100%,rgba(161,98,7,0.2),transparent)] dark:bg-[radial-gradient(75%_65%_at_50%_100%,rgba(224,180,82,0.16),transparent)]"
+        />
+        <div className="relative z-10 max-w-xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/20 bg-primary-500/10 px-3 py-1 text-[11px] font-semibold text-primary-600 dark:border-white/15 dark:bg-white/10 dark:text-[#E0B452]">
             <Sparkles className="h-3.5 w-3.5" /> Dành riêng cho sinh viên Việt Nam
           </span>
-          <h2 className="mt-3 text-2xl font-bold md:text-3xl">Sẵn sàng khởi tạo Cloud VPS đầu tiên của bạn?</h2>
-          <p className="mt-2 text-sm text-white/85">
+          <h2 className="mt-3 font-serif text-2xl text-slate-900 dark:text-white md:text-3xl">
+            Sẵn sàng khởi tạo Cloud VPS đầu tiên của bạn?
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Khởi động server ngay bây giờ chỉ từ 30.000 ₫. Thanh toán VietQR tiện lợi, quản lý toàn bộ qua Web Portal.
           </p>
         </div>
-        <div className="mt-6 flex flex-wrap gap-3 md:mt-0">
+        <div className="relative z-10 mt-6 flex flex-wrap gap-3 md:mt-0">
           <Link
             to="/app/vps/new"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-primary-600 shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-50 active:scale-95"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-500 px-5 text-sm font-semibold text-white shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:bg-primary-600 active:scale-95 dark:bg-white dark:text-[#0B0E0F] dark:hover:bg-slate-200"
           >
             Bắt đầu ngay bây giờ <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/app"
-            className="glass-hover inline-flex h-11 items-center rounded-full border border-white/30 bg-white/15 px-5 text-sm font-semibold text-white backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95"
+            className="glass-hover inline-flex h-11 items-center rounded-full border border-border bg-white/70 px-5 text-sm font-semibold text-slate-800 backdrop-blur-sm transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:border-white/10 dark:bg-white/[0.06] dark:text-white"
           >
             Vào Portal
           </Link>
         </div>
-      </section>
+      </FadeIn>
     </div>
   );
 }

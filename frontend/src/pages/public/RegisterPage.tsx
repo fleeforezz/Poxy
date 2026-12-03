@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -120,9 +121,14 @@ export function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="grid gap-8 lg:grid-cols-12">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="grid gap-8 lg:grid-cols-12"
+      >
         {/* Left: Form */}
-        <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8 lg:col-span-7">
+        <div className="rounded-3xl border border-border bg-surface p-6 shadow-sm dark:border-white/[0.08] sm:p-8 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary-600 dark:text-accent-400">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-400" /> Tạo tài khoản sinh viên
@@ -132,7 +138,7 @@ export function RegisterPage() {
             </span>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight">Bắt đầu với Poxy</h1>
+          <h1 className="mt-4 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">Bắt đầu với Kiro</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Khởi tạo máy chủ Cloud VPS chỉ trong 1 phút. Hoàn toàn tự động, thanh toán VietQR không cần thẻ tín dụng.
           </p>
@@ -295,7 +301,7 @@ export function RegisterPage() {
                 />
                 <span>
                   Tôi đồng ý với <span className="font-medium text-primary-500">Điều khoản sử dụng</span> và{' '}
-                  <span className="font-medium text-primary-500">Chính sách bảo mật (AUP)</span> của Poxy.
+                  <span className="font-medium text-primary-500">Chính sách bảo mật (AUP)</span> của Kiro.
                 </span>
               </label>
               {errors.acceptTerms && <p className="text-xs text-red-500">{errors.acceptTerms.message}</p>}
@@ -321,7 +327,7 @@ export function RegisterPage() {
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-xs text-slate-500">
             <span>
-              Đã có tài khoản Poxy?{' '}
+              Đã có tài khoản Kiro?{' '}
               <Link to="/login" className="font-semibold text-primary-500 hover:underline">
                 Đăng nhập ngay
               </Link>
@@ -343,18 +349,18 @@ export function RegisterPage() {
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 </div>
-                <span className="font-mono text-[11px] text-slate-400">bash · poxy-cli</span>
+                <span className="font-mono text-[11px] text-slate-400">bash · kiro-cli</span>
                 <span className="w-6" />
               </div>
               <div className="space-y-1.5 p-4 font-mono text-xs leading-relaxed">
                 <p className="text-slate-300">
-                  <span className="text-accent-400">$</span> poxy register --student
+                  <span className="text-accent-400">$</span> kiro register --student
                 </p>
                 <p className="text-emerald-400">✓ Auto-verifying student domain (.edu.vn)... OK!</p>
                 <p className="text-cyan-300">✓ 20% discount: EDU-AUTOPASS applied</p>
                 <p className="text-amber-300">✓ Ready to deploy KVM / NAT instance in 60s</p>
                 <p className="pt-1 text-slate-400">
-                  root@poxy:~# <span className="inline-block h-3.5 w-1.5 animate-pulse bg-accent-400 align-middle" />
+                  root@kiro:~# <span className="inline-block h-3.5 w-1.5 animate-pulse bg-accent-400 align-middle" />
                 </p>
               </div>
             </div>
@@ -362,7 +368,7 @@ export function RegisterPage() {
             {/* Perks */}
             <div className="mt-6">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Sparkles className="h-4 w-4 text-accent-400" /> Đặc quyền thành viên Poxy
+                <Sparkles className="h-4 w-4 text-accent-400" /> Đặc quyền thành viên Kiro
               </h2>
               <div className="mt-3 space-y-2.5">
                 {PERKS.map((p) => (
@@ -398,7 +404,7 @@ export function RegisterPage() {
                 </div>
               </div>
               <p className="mt-2.5 text-[11px] italic leading-relaxed text-slate-300">
-                &ldquo;Mình dùng Poxy để host project tốt nghiệp và làm bài tập lớn Hệ điều hành. Quét mã VietQR là có
+                &ldquo;Mình dùng Kiro để host project tốt nghiệp và làm bài tập lớn Hệ điều hành. Quét mã VietQR là có
                 VPS chạy liền, mạng trong nước ping mượt mà giá sinh viên.&rdquo;
               </p>
             </div>
@@ -410,7 +416,7 @@ export function RegisterPage() {
             </div>
           </div>
         </aside>
-      </div>
+      </motion.div>
     </div>
   );
 }

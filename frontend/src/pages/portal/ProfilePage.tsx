@@ -50,7 +50,7 @@ const QUICK_DOCS: QuickDoc[] = [
     title: 'Kết nối SSH & Cấu hình Key',
     summary: 'Hướng dẫn tạo cặp khóa ED25519 trên Terminal và đăng nhập VPS an toàn.',
     content: [
-      '1. Tạo SSH key trên máy cá nhân: ssh-keygen -t ed25519 -C "sv@poxy"',
+      '1. Tạo SSH key trên máy cá nhân: ssh-keygen -t ed25519 -C "sv@kiro"',
       '2. Xem public key: cat ~/.ssh/id_ed25519.pub và dán vào bước Tạo đơn VPS.',
       '3. Kết nối vào VPS: ssh ubuntu@<IP_VPS> (hoặc user mặc định của OS).',
     ],
@@ -197,8 +197,10 @@ export function ProfilePage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500">Poxy / Tài khoản &amp; Cài đặt / Hồ sơ cá nhân</p>
-          <h1 className="mt-1 text-2xl font-bold">Hồ sơ cá nhân &amp; Cài đặt</h1>
+          <p className="text-xs text-slate-500">Kiro / Tài khoản &amp; Cài đặt / Hồ sơ cá nhân</p>
+          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+            Hồ sơ cá nhân &amp; Cài đặt
+          </h1>
           <p className="mt-1 text-sm text-slate-500">
             Quản lý thông tin tài khoản, đặc quyền ưu đãi sinh viên, cấu hình giao diện và kênh hỗ trợ kỹ thuật nhanh.
           </p>
@@ -390,7 +392,7 @@ export function ProfilePage() {
             </div>
 
             <div className="mt-4 rounded-xl border border-primary-500/20 bg-primary-50/70 p-4 dark:bg-primary-500/10">
-              <p className="text-xs font-semibold text-primary-700 dark:text-primary-400">Đặc quyền tài khoản Poxy:</p>
+              <p className="text-xs font-semibold text-primary-700 dark:text-primary-400">Đặc quyền tài khoản Kiro:</p>
               <ul className="mt-2.5 space-y-2 text-xs text-slate-600 dark:text-slate-300">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
@@ -514,7 +516,7 @@ export function ProfilePage() {
                     <Users className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold">Discord Poxy Devs</h3>
+                    <h3 className="text-sm font-semibold">Discord Kiro Devs</h3>
                     <p className="text-xs text-emerald-600 dark:text-emerald-400">● Cộng đồng sinh viên CNTT</p>
                   </div>
                 </div>

@@ -56,7 +56,7 @@ export function OrderPayPage() {
       {/* Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="text-slate-500">
-          Poxy / Đơn hàng / <code className="font-mono">#{order.orderCode}</code> / Thanh toán
+          Kiro / Đơn hàng / <code className="font-mono">#{order.orderCode}</code> / Thanh toán
         </span>
         <Link to="/app/orders" className="inline-flex items-center gap-1 font-medium text-primary-500 hover:underline">
           <ArrowLeft className="h-3.5 w-3.5" /> Quay lại danh sách đơn hàng
@@ -64,14 +64,14 @@ export function OrderPayPage() {
       </div>
 
       {/* Header Card */}
-      <div className="rounded-xl border border-border bg-surface p-6">
+      <div className="rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-primary-500">
               Cổng thanh toán tự động VietQR 24/7
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-bold">Thanh toán đơn hàng</h1>
+              <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">Thanh toán đơn hàng</h1>
               <span className="rounded-full bg-primary-50 px-3 py-0.5 font-mono text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
                 #{order.orderCode}
               </span>

@@ -127,7 +127,7 @@ export function AdminPlansPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Quản lý Gói VPS</h1>
+          <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">Quản lý Gói VPS</h1>
           <p className="mt-1 text-sm text-slate-500">
             Cấu hình tài nguyên, giá niêm yết, % ưu đãi sinh viên và trạng thái mở bán.
           </p>

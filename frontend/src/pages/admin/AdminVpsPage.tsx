@@ -137,7 +137,7 @@ export function AdminVpsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `poxy-vps-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `kiro-vps-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -153,9 +153,11 @@ export function AdminVpsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500">Poxy Admin / Quản lý Máy chủ &amp; IP / Quản lý VPS toàn hệ thống</p>
+          <p className="text-xs text-slate-500">Kiro Admin / Quản lý Máy chủ &amp; IP / Quản lý VPS toàn hệ thống</p>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold">Quản lý VPS toàn hệ thống</h1>
+            <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+              Quản lý VPS toàn hệ thống
+            </h1>
             <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
               Tổng: {all.length} VPS
             </span>

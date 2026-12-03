@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, Home, Menu, Moon, Package, Search, Server, Sparkles, Sun, Terminal, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, BookOpen, Home, Menu, Moon, Package, Search, Sparkles, Sun, Terminal, X } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth.store';
 import { useUiStore } from '@/stores/ui.store';
 import { usePlans } from '@/hooks/useQueries';
@@ -15,17 +16,22 @@ const NAV_LINKS = [
   { href: '/use-cases', label: 'Dùng làm gì?', icon: Terminal, isRoute: true },
 ];
 
-function Logo({ compact = false }: { compact?: boolean }) {
+function Logo({ compact = false, onHero = false }: { compact?: boolean; onHero?: boolean }) {
   return (
     <Link
       to="/"
-      aria-label="Poxy — Trang chủ"
-      className="flex items-center gap-2 rounded-full text-lg font-bold text-slate-900 dark:text-slate-100"
+      aria-label="Kiro — Trang chủ"
+      className={cn(
+        'flex items-center gap-2 rounded-full text-lg font-bold transition-colors duration-300',
+        onHero ? 'text-white' : 'text-slate-900 dark:text-slate-100',
+      )}
     >
-      <span className="inline-grid size-[38px] shrink-0 place-items-center rounded-full bg-primary-500 text-white shadow-sm shadow-primary-500/30 transition-transform duration-300">
-        <Server className="h-4 w-4" />
-      </span>
-      <span className={cn('transition-all duration-300', compact ? 'hidden' : 'hidden sm:inline')}>Poxy</span>
+      <img
+        src="/images/logos/64x64.svg"
+        alt="Kiro logo"
+        className="size-[38px] shrink-0 rounded-xl object-cover shadow-sm transition-transform duration-300"
+      />
+      <span className={cn('transition-all duration-300', compact ? 'hidden' : 'hidden sm:inline')}>Kiro</span>
     </Link>
   );
 }
@@ -117,6 +123,8 @@ export function PublicLayout() {
     return -1;
   })();
 
+  const isTransparentHero = location.pathname === '/' && !compact;
+
   return (
     <div className="flex min-h-screen flex-col bg-app">
       <header
@@ -129,20 +137,29 @@ export function PublicLayout() {
             compact ? 'h-[50px] max-w-[420px] sm:max-w-[540px] lg:max-w-[780px]' : 'h-14 max-w-[1600px]',
           )}
         >
-          <span aria-hidden="true" className="fuo-glass" />
+          <span
+            aria-hidden="true"
+            className={cn(
+              'fuo-glass transition-opacity duration-300',
+              isTransparentHero ? 'opacity-0' : 'opacity-100',
+            )}
+          />
 
           {/* Left: Logo + Search pill */}
           <div className="relative z-10 flex min-w-0 items-center gap-2 justify-self-start transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
-            <Logo compact={compact} />
+            <Logo compact={compact} onHero={isTransparentHero} />
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-haspopup="dialog"
               aria-expanded={searchOpen}
               aria-keyshortcuts="Control+K Meta+K /"
-              aria-label="Tìm kiếm trên Poxy"
+              aria-label="Tìm kiếm trên Kiro"
               className={cn(
-                'glass-hover flex h-[38px] items-center gap-2 rounded-full bg-white/55 text-slate-500 transition-[width,background-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none active:scale-95 dark:bg-white/[0.07] dark:text-slate-300',
+                'flex h-[38px] items-center gap-2 rounded-full transition-[width,background-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none active:scale-95',
+                isTransparentHero
+                  ? 'bg-white/15 text-white/90 backdrop-blur-md hover:bg-white/25'
+                  : 'glass-hover bg-white/55 text-slate-500 dark:bg-white/[0.07] dark:text-slate-300',
                 compact ? 'w-[38px] justify-center px-0' : 'w-[38px] justify-center xl:w-[230px] xl:justify-start xl:px-3',
               )}
             >
@@ -157,7 +174,10 @@ export function PublicLayout() {
               </span>
               <kbd
                 className={cn(
-                  'shrink-0 rounded-full bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-white/10 dark:text-slate-300',
+                  'shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[10px]',
+                  isTransparentHero
+                    ? 'bg-white/15 text-white/85'
+                    : 'bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300',
                   compact ? 'hidden' : 'hidden xl:inline',
                 )}
               >
@@ -171,10 +191,18 @@ export function PublicLayout() {
             {activeIndex >= 0 && (
               <span
                 aria-hidden="true"
-                className="liquid-pill absolute inset-y-0 left-0 my-auto h-11 w-[72px] origin-left rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:w-24 [transform:translateX(calc(var(--i)*76px))] xl:[transform:translateX(calc(var(--i)*100px))]"
+                className={cn(
+                  'absolute inset-y-0 left-0 my-auto h-11 w-[72px] origin-left rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:w-24 [transform:translateX(calc(var(--i)*76px))] xl:[transform:translateX(calc(var(--i)*100px))]',
+                  isTransparentHero ? 'bg-white/15 backdrop-blur-md' : 'liquid-pill',
+                )}
                 style={{ '--i': activeIndex } as React.CSSProperties}
               >
-                <span className="absolute bottom-1 left-1/2 h-[3px] w-4 -translate-x-1/2 rounded-full bg-primary-500 dark:bg-white" />
+                <span
+                  className={cn(
+                    'absolute bottom-1 left-1/2 h-[3px] w-4 -translate-x-1/2 rounded-full',
+                    isTransparentHero ? 'bg-white' : 'bg-primary-500 dark:bg-white',
+                  )}
+                />
               </span>
             )}
             {NAV_LINKS.map((l, idx) => {
@@ -182,9 +210,13 @@ export function PublicLayout() {
               const Icon = l.icon;
               const itemCls = cn(
                 'relative z-10 grid h-11 w-[72px] place-items-center rounded-full transition-colors duration-200 xl:w-24',
-                isActive
-                  ? 'text-primary-600 dark:text-white'
-                  : 'glass-hover text-slate-500 dark:text-slate-400',
+                isTransparentHero
+                  ? isActive
+                    ? 'text-white'
+                    : 'text-white/75 hover:bg-white/15 hover:text-white'
+                  : isActive
+                    ? 'text-primary-600 dark:text-white'
+                    : 'glass-hover text-slate-500 dark:text-slate-400',
               );
               const content = (
                 <Icon
@@ -212,7 +244,12 @@ export function PublicLayout() {
               type="button"
               onClick={toggleDark}
               aria-label="Đổi giao diện sáng/tối"
-              className="glass-hover grid size-[38px] place-items-center rounded-full bg-white/55 text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:bg-white/[0.07] dark:text-slate-200"
+              className={cn(
+                'grid size-[38px] place-items-center rounded-full transition-[background-color,box-shadow,transform] duration-200 active:scale-90',
+                isTransparentHero
+                  ? 'bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
+                  : 'glass-hover bg-white/55 text-slate-700 dark:bg-white/[0.07] dark:text-slate-200',
+              )}
             >
               {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
             </button>
@@ -235,7 +272,10 @@ export function PublicLayout() {
                 <Link
                   to="/register"
                   className={cn(
-                    'glass-hover h-[38px] shrink-0 items-center rounded-full bg-white/55 px-4 text-sm font-semibold text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-95 dark:bg-white/[0.07] dark:text-slate-200',
+                    'h-[38px] shrink-0 items-center rounded-full px-4 text-sm font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-95',
+                    isTransparentHero
+                      ? 'bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
+                      : 'glass-hover bg-white/55 text-slate-700 dark:bg-white/[0.07] dark:text-slate-200',
                     compact ? 'hidden' : 'hidden sm:flex',
                   )}
                 >
@@ -253,7 +293,12 @@ export function PublicLayout() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Mở menu"
-              className="glass-hover grid size-[38px] shrink-0 place-items-center rounded-full bg-white/55 text-slate-700 transition-[background-color,box-shadow,transform] duration-200 active:scale-90 dark:bg-white/[0.07] dark:text-slate-200 lg:hidden"
+              className={cn(
+                'grid size-[38px] shrink-0 place-items-center rounded-full transition-[background-color,box-shadow,transform] duration-200 active:scale-90 lg:hidden',
+                isTransparentHero
+                  ? 'bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
+                  : 'glass-hover bg-white/55 text-slate-700 dark:bg-white/[0.07] dark:text-slate-200',
+              )}
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -262,59 +307,86 @@ export function PublicLayout() {
       </header>
 
       {/* Mobile glassmorphism menu drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <aside className="relative z-50 m-3 h-[calc(100%-1.5rem)] w-64 overflow-hidden rounded-3xl">
-            <span aria-hidden="true" className="fuo-glass" />
-            <div className="relative z-10 flex h-full flex-col p-4">
-              <div className="flex items-center justify-between pb-3">
-                <Logo />
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Đóng menu"
-                  className="glass-hover grid size-9 place-items-center rounded-full active:scale-90"
-                >
-                  <X className="h-5 w-5" />
-                </button>
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="relative z-50 m-3 h-[calc(100%-1.5rem)] w-64 overflow-hidden rounded-3xl"
+            >
+              <span aria-hidden="true" className="fuo-glass" />
+              <div className="relative z-10 flex h-full flex-col p-4">
+                <div className="flex items-center justify-between pb-3">
+                  <Logo />
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpen(false)}
+                    aria-label="Đóng menu"
+                    className="glass-hover grid size-9 place-items-center rounded-full active:scale-90"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+                <nav className="mt-2 flex flex-1 flex-col gap-1">
+                  {NAV_LINKS.map((l, idx) => {
+                    const Icon = l.icon;
+                    const isActive = idx === activeIndex;
+                    const cls = cn(
+                      'flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors',
+                      isActive
+                        ? 'liquid-pill text-primary-600 dark:text-white'
+                        : 'glass-hover text-slate-500 dark:text-slate-400',
+                    );
+                    return l.isRoute ? (
+                      <Link key={l.label} to={l.href} onClick={() => setMobileOpen(false)} className={cls}>
+                        <Icon className="h-4 w-4" /> {l.label}
+                      </Link>
+                    ) : (
+                      <a key={l.label} href={l.href} onClick={() => setMobileOpen(false)} className={cls}>
+                        <Icon className="h-4 w-4" /> {l.label}
+                      </a>
+                    );
+                  })}
+                </nav>
               </div>
-              <nav className="mt-2 flex flex-1 flex-col gap-1">
-                {NAV_LINKS.map((l, idx) => {
-                  const Icon = l.icon;
-                  const isActive = idx === activeIndex;
-                  const cls = cn(
-                    'flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'liquid-pill text-primary-600 dark:text-white'
-                      : 'glass-hover text-slate-500 dark:text-slate-400',
-                  );
-                  return l.isRoute ? (
-                    <Link key={l.label} to={l.href} onClick={() => setMobileOpen(false)} className={cls}>
-                      <Icon className="h-4 w-4" /> {l.label}
-                    </Link>
-                  ) : (
-                    <a key={l.label} href={l.href} onClick={() => setMobileOpen(false)} className={cls}>
-                      <Icon className="h-4 w-4" /> {l.label}
-                    </a>
-                  );
-                })}
-              </nav>
-            </div>
-          </aside>
-        </div>
-      )}
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Search Dialog (Ctrl+K / /) */}
-      {searchOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-20 sm:pt-24">
-          <div className="fixed inset-0 bg-black/45 backdrop-blur-sm" onClick={() => setSearchOpen(false)} />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Tìm kiếm trên Poxy"
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white/85 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#121618]/90"
-          >
+      <AnimatePresence>
+        {searchOpen && (
+          <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-20 sm:pt-24">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="fixed inset-0 bg-black/45 backdrop-blur-sm"
+              onClick={() => setSearchOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: -8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Tìm kiếm trên Kiro"
+              className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white/85 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#121618]/90"
+            >
             <div className="flex items-center gap-2.5 border-b border-slate-200/60 px-4 py-3 dark:border-white/10">
               <Search className="h-4 w-4 shrink-0 text-primary-500" />
               <input
@@ -377,16 +449,21 @@ export function PublicLayout() {
                 </ul>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
+      </AnimatePresence>
 
       <main className="flex-1">
         <Outlet />
       </main>
 
-      <footer className="border-t border-border bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-4">
+      <footer className="relative overflow-hidden border-t border-border bg-surface">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(161,98,7,0.14),transparent)] dark:bg-[radial-gradient(60%_80%_at_50%_100%,rgba(224,180,82,0.12),transparent)]"
+        />
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-1">
             <Logo />
             <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
@@ -425,9 +502,17 @@ export function PublicLayout() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-border py-4">
+
+        {/* Oversized Editorial Wordmark (Kero-inspired) */}
+        <div aria-hidden="true" className="relative z-10 mx-auto max-w-6xl select-none overflow-hidden px-4 pt-2">
+          <p className="text-center font-serif text-[clamp(4.5rem,18vw,13rem)] leading-[0.82] tracking-tight text-slate-900/[0.06] dark:text-white/[0.06]">
+            Kiro
+          </p>
+        </div>
+
+        <div className="relative z-10 border-t border-border py-4">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-slate-500">
-            <span>© {new Date().getFullYear()} Poxy Cloud. Thiết kế cho cộng đồng sinh viên Việt Nam.</span>
+            <span>© {new Date().getFullYear()} Kiro Cloud. Thiết kế cho cộng đồng sinh viên Việt Nam.</span>
             <span>Proxmox VE · VietQR · xterm.js</span>
           </div>
         </div>

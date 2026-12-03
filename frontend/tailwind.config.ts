@@ -23,6 +23,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Hedvig Letters Serif"', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
     },

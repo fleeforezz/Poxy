@@ -121,7 +121,7 @@ export function AdminPaymentsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `poxy-payments-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `kiro-payments-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -132,10 +132,12 @@ export function AdminPaymentsPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span>Poxy Admin / Quản trị giao dịch / Giao dịch thanh toán &amp; Webhook</span>
+            <span>Kiro Admin / Quản trị giao dịch / Giao dịch thanh toán &amp; Webhook</span>
             <code className="rounded bg-app px-1.5 py-0.5 font-mono text-[11px]">/admin/payments</code>
           </div>
-          <h1 className="mt-1 text-2xl font-bold">Giao dịch thanh toán &amp; Lịch sử Webhook</h1>
+          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+            Giao dịch thanh toán &amp; Lịch sử Webhook
+          </h1>
           <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Webhook Gateway: ONLINE (Auto-Sync 10s)
           </span>

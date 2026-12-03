@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -44,9 +45,18 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-16">
-      <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
-        <h1 className="text-2xl font-bold">Đăng nhập</h1>
-        <p className="mt-1 text-sm text-slate-500">Quản lý VPS và đơn hàng của bạn.</p>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-3xl border border-border bg-surface p-8 shadow-sm dark:border-white/[0.08]"
+      >
+        <div className="mb-4 flex items-center gap-2.5">
+          <img src="/images/logos/64x64.svg" alt="Kiro logo" className="h-9 w-9 rounded-xl object-cover shadow-sm" />
+          <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">Kiro</span>
+        </div>
+        <h1 className="font-serif text-3xl text-slate-900 dark:text-white">Đăng nhập</h1>
+        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">Quản lý VPS và đơn hàng của bạn.</p>
 
         {serverError && (
           <div className="mt-4 rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400">
@@ -101,7 +111,7 @@ export function LoginPage() {
             Đăng ký ngay
           </Link>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

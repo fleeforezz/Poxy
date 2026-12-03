@@ -108,7 +108,7 @@ export function VpsRenewPage() {
                 <p className="text-[11px] font-bold uppercase tracking-wider text-primary-500">
                   Dịch vụ {vps.status}
                 </p>
-                <h1 className="mt-1 text-2xl font-bold">
+                <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
                   Gia hạn máy chủ <span className="text-primary-500">{vps.hostname}</span>
                 </h1>
               </div>
@@ -258,7 +258,7 @@ export function VpsRenewPage() {
             <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-primary-500/20 bg-primary-50/60 p-4 text-xs dark:bg-primary-500/10">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
               <div>
-                <p className="font-bold">Lưu ý quan trọng khi gia hạn tại Poxy:</p>
+                <p className="font-bold">Lưu ý quan trọng khi gia hạn tại Kiro:</p>
                 <p className="mt-0.5 leading-relaxed text-slate-600 dark:text-slate-300">
                   Nếu máy chủ của bạn từng bị tạm khóa (SUSPENDED do quá hạn), hệ thống sẽ lập tức khởi động lại VM và
                   giữ nguyên cấu hình cũ cùng toàn bộ dữ liệu sau khi xác nhận thanh toán.

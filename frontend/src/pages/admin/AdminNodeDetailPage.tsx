@@ -436,7 +436,7 @@ export function AdminNodeDetailPage() {
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-1.5">
             <Link to="/admin" className="hover:text-primary-500">
-              Poxy Admin
+              Kiro Admin
             </Link>
             <span>/</span>
             <Link to="/admin/nodes" className="hover:text-primary-500">
@@ -459,7 +459,7 @@ export function AdminNodeDetailPage() {
               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-500/15 text-primary-500">
                 <Server className="h-5 w-5" />
               </span>
-              <h1 className="text-2xl font-bold tracking-tight">{node.name}</h1>
+              <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">{node.name}</h1>
               {!node.active ? (
                 <span
                   title="Node đang bảo trì"

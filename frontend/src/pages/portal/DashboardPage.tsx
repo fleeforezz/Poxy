@@ -61,7 +61,9 @@ export function DashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold">Xin chào, {user?.fullName} 👋</h1>
+            <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+              Xin chào, {user?.fullName} 👋
+            </h1>
             {user?.studentVerified && (
               <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
                 <GraduationCap className="h-3.5 w-3.5" /> Sinh viên
@@ -85,36 +87,36 @@ export function DashboardPage() {
 
       {/* 4 Stat Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-3xl border border-border bg-surface p-5 dark:border-white/[0.08]">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>VPS đang chạy</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
               <Server className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-bold">{runningCount}</p>
+          <p className="mt-2 font-serif text-3xl text-slate-900 dark:text-white">{runningCount}</p>
           <p className="mt-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             ● {vpsList?.length ? 'Hoạt động ổn định' : 'Chưa có máy chủ'}
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-3xl border border-border bg-surface p-5 dark:border-white/[0.08]">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Sắp hết hạn (≤ 3 ngày)</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
               <Clock className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-bold">{expiringVps.length}</p>
+          <p className="mt-2 font-serif text-3xl text-slate-900 dark:text-white">{expiringVps.length}</p>
           <p className="mt-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
             {expiringVps.length > 0 ? 'Cần gia hạn sớm' : 'Tất cả còn hạn dài'}
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-3xl border border-border bg-surface p-5 dark:border-white/[0.08]">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Đơn chờ thanh toán</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
               <QrCode className="h-4 w-4" />
             </span>
           </div>

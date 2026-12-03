@@ -182,7 +182,7 @@ export function AdminIpsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `poxy-ip-pools-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `kiro-ip-pools-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -201,9 +201,11 @@ export function AdminIpsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500">Poxy Admin / Quản lý Máy chủ &amp; IP / Pool IP</p>
+          <p className="text-xs text-slate-500">Kiro Admin / Quản lý Máy chủ &amp; IP / Pool IP</p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-bold">Quản lý Pool IP &amp; Subnet</h1>
+            <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+              Quản lý Pool IP &amp; Subnet
+            </h1>
             <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
               Tổng: {ips?.length ?? 0} IP
             </span>

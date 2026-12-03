@@ -125,9 +125,11 @@ export function AdminJobsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500">Poxy Admin / Hệ thống &amp; Hạ tầng / Quản lý Tác vụ Jobs</p>
+          <p className="text-xs text-slate-500">Kiro Admin / Hệ thống &amp; Hạ tầng / Quản lý Tác vụ Jobs</p>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold">Quản lý Tác vụ Jobs &amp; Hàng đợi hệ thống</h1>
+            <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+              Quản lý Tác vụ Jobs &amp; Hàng đợi hệ thống
+            </h1>
             <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
               ● Provisioning Worker: Active
             </span>

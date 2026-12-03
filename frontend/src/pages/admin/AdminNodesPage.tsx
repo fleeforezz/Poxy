@@ -268,12 +268,14 @@ export function AdminNodesPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span>Poxy Admin / Quản lý Máy chủ &amp; IP / Node Proxmox VE</span>
+            <span>Kiro Admin / Quản lý Máy chủ &amp; IP / Node Proxmox VE</span>
             <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-medium text-emerald-600 dark:text-emerald-400">
               ● {activeNodes}/{totalNodes} Nodes Active
             </span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold">Cụm Máy chủ Proxmox VE (Compute Nodes)</h1>
+          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+            Cụm Máy chủ Proxmox VE (Compute Nodes)
+          </h1>
           <p className="mt-1 text-sm text-slate-500">
             Quản lý kết nối API Proxmox VE, cấu hình Storage pool, Network Bridges (Public/NAT) và giới hạn tài nguyên
             phân bổ cho sinh viên.

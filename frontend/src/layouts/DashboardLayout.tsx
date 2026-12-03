@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, matchPath, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
   Cpu,
@@ -60,10 +61,12 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
     <div className="relative z-10 flex h-full flex-col">
       <div className="flex h-16 items-center justify-between border-b border-slate-200/50 px-4 dark:border-white/10">
         <Link to="/" className="flex items-center gap-2.5 text-lg font-bold">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-500 text-white shadow-sm shadow-primary-500/30">
-            <Server className="h-4 w-4" />
-          </span>
-          <span>Poxy</span>
+          <img
+            src="/images/logos/64x64.svg"
+            alt="Kiro logo"
+            className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm"
+          />
+          <span>Kiro</span>
           {admin && (
             <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-500">
               ADMIN
@@ -189,15 +192,30 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
       </aside>
 
       {/* Mobile fuo-glass drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-40 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <aside className="relative z-50 m-3 h-[calc(100%-1.5rem)] w-64 overflow-hidden rounded-3xl">
-            <span aria-hidden="true" className="fuo-glass" />
-            {sidebarContent}
-          </aside>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-40 flex lg:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="relative z-50 m-3 h-[calc(100%-1.5rem)] w-64 overflow-hidden rounded-3xl"
+            >
+              <span aria-hidden="true" className="fuo-glass" />
+              {sidebarContent}
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-surface/75 px-4 backdrop-blur-md lg:px-6">
@@ -238,7 +256,14 @@ export function DashboardLayout({ admin = false }: { admin?: boolean }) {
         </header>
 
         <main className="flex-1 p-4 lg:p-6">
-          <Outlet />
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
     </div>
