@@ -55,14 +55,14 @@ Tất cả API sử dụng prefix `/api/v1` và chuẩn phản hồi JSON thốn
 
 ## 2. Cấu trúc thư mục dự án đề xuất
 
-Sử dụng mô hình **Monorepo** trong thư mục `Poxy/`:
+Sử dụng mô hình **Monorepo** trong thư mục `Kiro/`:
 
 ```text
-Poxy/
+Kiro/
 ├── docs/                           # Tài liệu thiết kế dự án
 ├── docker-compose.yml              # PostgreSQL + Redis cho môi trường dev
 ├── backend/                        # Spring Boot 3 (Java 21 + Maven/Gradle)
-│   ├── src/main/java/com/poxy/
+│   ├── src/main/java/com/kiro/
 │   │   ├── config/                 # Security, JWT, Redis, WebClient (Proxmox SSL), WebSocket
 │   │   ├── common/                 # Exception, ApiResponse, Crypto (AES), DistributedLock
 │   │   ├── modules/

@@ -1,10 +1,10 @@
-# Poxy — Quy tắc phát triển dự án (rule.md)
+# Kiro — Quy tắc phát triển dự án (rule.md)
 
-Tài liệu quy tắc chung cho toàn bộ monorepo **Poxy** (`backend/` + `frontend/`).
+Tài liệu quy tắc chung cho toàn bộ monorepo **Kiro** (`backend/` + `frontend/`).
 
 ## 1. Kiến trúc & Tech Stack
-- **Backend (`backend/`):** Spring Boot 3.3.5 (Java 21), PostgreSQL (Flyway), Redis, Spring Security JWT, Swagger (`/swagger-ui.html`).
-- **Frontend (`frontend/`):** Vite + React 18 + TypeScript (`strict: true`), Tailwind CSS, TanStack Query v5, Zustand, React Hook Form + Zod, Axios, Lucide Icons.
+- **Backend (`backend/`):** Spring Boot 3.3.5 (Java 21, package `com.kiro`), PostgreSQL (Flyway), Redis, Spring Security JWT, Swagger (`/swagger-ui.html`).
+- **Frontend (`frontend/`):** Vite + React 18 + TypeScript (`strict: true`), Tailwind CSS, Framer Motion, TanStack Query v5, Zustand, React Hook Form + Zod, Axios, Lucide Icons.
 - **Quy tắc chi tiết Frontend:** xem [frontend/rule.md](./frontend/rule.md), [frontend/design.md](./frontend/design.md), [frontend/screens.md](./frontend/screens.md).
 
 ## 2. Quy tắc giao tiếp API & Nghiệp vụ

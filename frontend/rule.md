@@ -1,6 +1,6 @@
-# Poxy Frontend — Quy tắc phát triển (rule.md)
+# Kiro Frontend — Quy tắc phát triển (rule.md)
 
-Áp dụng cho mọi code frontend (kể cả code sinh bởi AI/Stitch). Xem thêm [design.md](./design.md) và [screens.md](./screens.md).
+Áp dụng cho mọi code frontend. Xem thêm [design.md](./design.md) và [screens.md](./screens.md).
 
 ## 1. Công nghệ bắt buộc
 | Hạng mục | Lựa chọn |
@@ -10,14 +10,12 @@
 | Server state | **TanStack Query v5** |
 | Client state | **Zustand** (chỉ cho auth + UI toàn cục) |
 | Form & validate | **React Hook Form** + **Zod** |
-| Style | **Tailwind CSS** + design tokens trong `design.md` (khai báo ở `tailwind.config.ts` / CSS variables) |
-| UI primitives | **shadcn/ui** (Radix) + icon **lucide-react** |
+| Style | **Tailwind CSS** + design tokens trong `design.md` (`globals.css` / `tailwind.config.ts`) |
+| Animation | **Framer Motion** (`<MotionConfig reducedMotion="user">` + `components/ui/Motion.tsx`) |
+| UI & Icon | **lucide-react** + custom pill/glass components |
 | HTTP | **Axios** (một instance duy nhất) |
-| Biểu đồ | Recharts |
-| Console | `@novnc/novnc` |
+| Console | `@xterm/xterm` + `@xterm/addon-fit` |
 | Format ngày | `date-fns` |
-| Test | Vitest + React Testing Library; (tùy chọn) Playwright cho luồng mua hàng |
-| Lint/format | ESLint + Prettier |
 
 Không thêm thư viện mới nếu thư viện đã có làm được việc đó.
 

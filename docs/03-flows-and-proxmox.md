@@ -26,7 +26,7 @@ sequenceDiagram
     API->>DB: BEGIN TX: Insert payment_transactions (UNIQUE gateway_tx_id)
     API->>DB: Update Order (PENDING_PAYMENT -> PAID), IP (RESERVED -> ASSIGNED)
     API->>DB: Tạo vps_instances (PROVISIONING) & provisioning_jobs (QUEUED)
-    API->>RD: XADD stream poxy:provisioning:jobs
+    API->>RD: XADD stream kiro:provisioning:jobs
     API-->>GW: 200 OK
 
     WK->>RD: Đọc job từ stream
@@ -46,7 +46,7 @@ sequenceDiagram
 
 Mọi request tới Proxmox sử dụng Header:
 ```http
-Authorization: PVEAPIToken=poxy-api@pve!backend=<TOKEN_SECRET>
+Authorization: PVEAPIToken=kiro-api@pve!backend=<TOKEN_SECRET>
 ```
 
 ### 2.1. Quy trình tạo mới KVM VPS (`CREATE_VPS`)

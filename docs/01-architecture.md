@@ -2,7 +2,7 @@
 
 ## 1. Tổng quan kiến trúc
 
-Hệ thống **Poxy** được thiết kế theo mô hình **Client – API Backend – Worker/Scheduler – Proxmox Hypervisor**, tách biệt hoàn toàn người dùng cuối khỏi giao diện quản trị Proxmox VE.
+Hệ thống **Kiro** được thiết kế theo mô hình **Client – API Backend – Worker/Scheduler – Proxmox Hypervisor**, tách biệt hoàn toàn người dùng cuối khỏi giao diện quản trị Proxmox VE.
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
    - Cấu hình `qemu-guest-agent` giúp Spring Boot đọc được IP thực tế, trạng thái OS và đổi mật khẩu an toàn hơn.
 4. **Phân quyền API (Least Privilege):**
    - Không dùng `root@pam` trong cấu hình Backend.
-   - Tạo user riêng trên Proxmox (ví dụ `poxy-api@pve`), tạo Resource Pool (ví dụ `poxy-vms`), cấp API Token với các quyền cần thiết (`VM.Allocate`, `VM.Clone`, `VM.Config.*`, `VM.PowerMgmt`, `VM.Console`, `Datastore.AllocateSpace`, `SDN.Use`...).
+   - Tạo user riêng trên Proxmox (ví dụ `kiro-api@pve`), tạo Resource Pool (ví dụ `kiro-vms`), cấp API Token với các quyền cần thiết (`VM.Allocate`, `VM.Clone`, `VM.Config.*`, `VM.PowerMgmt`, `VM.Console`, `Datastore.AllocateSpace`, `SDN.Use`...).
 
 ---
 

@@ -1,4 +1,4 @@
-# Poxy — Nền tảng Thuê Cloud VPS cho Sinh viên
+# Kiro — Nền tảng Thuê Cloud VPS cho Sinh viên
 
 Nền tảng cho thuê Cloud VPS tối ưu chi phí cho sinh viên Việt Nam, sử dụng **Proxmox VE** làm hạ tầng ảo hóa, thanh toán trước **theo từng đơn hàng** qua **VietQR** (Pay-per-order) và cung cấp giao diện quản trị trực quan kèm **Web Console (`xterm.js`)** cùng **giám sát Node Proxmox thời gian thực qua WebSocket**.
 
@@ -6,7 +6,7 @@ Nền tảng cho thuê Cloud VPS tối ưu chi phí cho sinh viên Việt Nam, s
 
 ## 1. Công nghệ sử dụng (Tech Stack)
 
-- **Frontend (`frontend/`)**: Vite 5 + React 18 + TypeScript (`strict: true`), Tailwind CSS, TanStack Query v5, Zustand, React Hook Form + Zod, Lucide Icons, `@xterm/xterm`.
+- **Frontend (`frontend/`)**: Vite 5 + React 18 + TypeScript (`strict: true`), Tailwind CSS, Framer Motion, TanStack Query v5, Zustand, React Hook Form + Zod, Lucide Icons, `@xterm/xterm`.
 - **Backend (`backend/`)**: Spring Boot 3 (Java 21), Spring Security (JWT Bearer), Spring WebSocket, Spring Data JPA + Flyway.
 - **Database & Cache**: PostgreSQL + Redis.
 - **Ảo hóa**: Proxmox VE REST API + Cloud-Init + Serial Terminal (`termproxy` WebSocket relay `/ws/console`) + Live Node Telemetry (`/ws/admin/nodes`).
@@ -17,7 +17,7 @@ Nền tảng cho thuê Cloud VPS tối ưu chi phí cho sinh viên Việt Nam, s
 ## 2. Tính năng nổi bật
 
 ### Cổng công khai & Sinh viên (`/`, `/pricing`, `/features`, `/guide`, `/use-cases`, `/app/*`)
-- **Giao diện Glassmorphism & Pill Design**: Header nổi tự thu gọn khi cuộn, thanh điều hướng `.liquid-pill`, tìm kiếm nhanh (`Ctrl + K` / `/`), sidebar `<aside>` kính mờ, hỗ trợ Light/Dark mode (tông vàng đậm `#A16207` + nền tối `#0B0E0F`, nút hành động chính chuyển trắng nổi bật ở Dark mode).
+- **Giao diện Editorial Glassmorphism & Framer Motion**: Header trong suốt ở đầu trang chủ (`/`) và thu gọn thành `.fuo-glass` pill khi cuộn, thanh điều hướng `.liquid-pill`, tìm kiếm nhanh (`Ctrl + K` / `/`), tiêu đề `.playfair-display` (`Playfair Display`), chuyển động mượt mà với `framer-motion`, hỗ trợ Light/Dark mode (tông vàng đậm `#A16207` / `#E0B452` + nền tối `#0B0E0F`).
 - **Ưu đãi sinh viên (`.edu.vn`)**: Tự động giảm 20% cho đơn thuê mới và mọi chu kỳ gia hạn.
 - **Thuê VPS 3 bước**: Chọn gói (KVM Dedicated IPv4 / NAT VPS) → Chọn hệ điều hành, Hostname, Chu kỳ (1/3/6/12 tháng), SSH Public Key → Quét VietQR kích hoạt tự động (~60s).
 - **Quản trị VPS**: Bật/Tắt/Khởi động lại, đổi mật khẩu root (qua QEMU Guest Agent), cài lại OS, gia hạn dịch vụ và **Web Console (`xterm.js`) tự động kết nối & auto-reconnect qua WebSocket**.
@@ -44,7 +44,7 @@ cd backend
 mvn spring-boot:run
 ```
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
-- Mặc định `poxy.proxmox.mock=true` để test đầy đủ luồng không cần Proxmox thật. Để dùng Proxmox thật, đặt `PROXMOX_MOCK=false` (xem thêm [backend/README.md](./backend/README.md)).
+- Mặc định `kiro.proxmox.mock=true` để test đầy đủ luồng không cần Proxmox thật. Để dùng Proxmox thật, đặt `PROXMOX_MOCK=false` (xem thêm [backend/README.md](./backend/README.md)).
 
 ### Bước 3: Chạy Frontend (Vite + React)
 ```bash
@@ -52,7 +52,7 @@ cd frontend
 npm install
 npm run dev
 ```
-- Mở `http://localhost:5173`. Tài khoản Admin seed mặc định (khi `SEED_DEMO_DATA=true`): `admin@poxy.local` / `Admin@12345`.
+- Mở `http://localhost:5173`. Tài khoản Admin seed mặc định (khi `SEED_DEMO_DATA=true`): `admin@kiro.local` / `Admin@12345`.
 
 ---
 

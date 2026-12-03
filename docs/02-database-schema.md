@@ -47,7 +47,7 @@ erDiagram
 | `id` | `UUID` (PK) | Mã node |
 | `name` | `VARCHAR(64)` (UNIQUE) | Tên node trên Proxmox (vd: `pve-hn-01`) |
 | `api_base_url` | `VARCHAR(255)` | URL API (vd: `https://10.8.0.10:8006/api2/json`) |
-| `token_id` | `VARCHAR(128)` | `poxy-api@pve!backend` |
+| `token_id` | `VARCHAR(128)` | `kiro-api@pve!backend` |
 | `token_secret_enc` | `TEXT` | Token secret đã mã hóa AES-256-GCM |
 | `tls_fingerprint` | `VARCHAR(128)` | SHA-256 cert fingerprint của node (tăng bảo mật TLS) |
 | `default_storage` | `VARCHAR(64)` | Storage chứa disk VM (vd: `local-lvm`, `zfs-nvme`) |
@@ -109,7 +109,7 @@ erDiagram
 | Cột | Kiểu dữ liệu | Mô tả |
 | --- | --- | --- |
 | `id` | `UUID` (PK) | Mã đơn hàng |
-| `order_code` | `VARCHAR(32)` (UNIQUE) | Mã hiển thị ngắn gọn (vd: `POXY261201001`, dùng làm nội dung CK) |
+| `order_code` | `VARCHAR(32)` (UNIQUE) | Mã hiển thị ngắn gọn (vd: `KIRO261201001`, dùng làm nội dung CK) |
 | `user_id` | `UUID` (FK -> `users.id`) | Khách đặt hàng |
 | `order_type` | `VARCHAR(20)` | `NEW_VPS`, `RENEW_VPS` |
 | `plan_id` | `UUID` (FK -> `plans.id`) | Gói dịch vụ |
@@ -187,4 +187,4 @@ Ghi lại mọi hành động quan trọng (`actor_id`, `action`, `target_type`,
 | Cache metrics VPS | `vps:metrics:{vpsId}` | 10 giây | Giảm tải gọi Proxmox `status/current` |
 | Vé mở Console noVNC | `console:ticket:{ticketId}` | 30 giây | Lưu JSON `{userId, vpsId, nodeId, vmid, pveTicket, port}`, dùng 1 lần (`GETDEL`) |
 | Khóa phân tán | `lock:ip_alloc:{nodeId}` / `lock:vmid:{nodeId}` | 10 giây | Đảm bảo không trùng `vmid` hoặc `ip` |
-| Tín hiệu Queue | Stream `poxy:provisioning:jobs` | — | Đánh thức Worker xử lý `provisioning_jobs` ngay lập tức |
+| Tín hiệu Queue | Stream `kiro:provisioning:jobs` | — | Đánh thức Worker xử lý `provisioning_jobs` ngay lập tức |

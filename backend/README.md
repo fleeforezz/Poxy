@@ -1,6 +1,6 @@
-# Poxy Backend
+# Kiro Backend
 
-Spring Boot 3 (Java 21) + PostgreSQL + Redis. Swagger UI để test API.
+Spring Boot 3 (Java 21, `com.kiro`) + PostgreSQL + Redis. Swagger UI để test API.
 
 ## Yêu cầu
 - JDK 21
@@ -19,11 +19,11 @@ mvn spring-boot:run
 
 Mở **http://localhost:8080/swagger-ui.html**.
 
-Mặc định `poxy.proxmox.mock=true`: dùng Proxmox giả lập nên **không cần server Proxmox thật**; mọi luồng (đặt hàng → thanh toán → cấp VPS → bật/tắt → gia hạn) đều chạy được.
+Mặc định `kiro.proxmox.mock=true`: dùng Proxmox giả lập nên **không cần server Proxmox thật**; mọi luồng (đặt hàng → thanh toán → cấp VPS → bật/tắt → gia hạn) đều chạy được.
 
 ## Tài khoản & dữ liệu demo
 Khi khởi động lần đầu (`SEED_DEMO_DATA=true`) hệ thống tạo:
-- Admin: `admin@poxy.local` / `Admin@12345`
+- Admin: `admin@kiro.local` / `Admin@12345`
 - 1 node giả lập, 3 gói (KVM 1, KVM 2, NAT 1), 2 hệ điều hành, 20 IP
 
 ## Kịch bản test trên Swagger
@@ -38,7 +38,7 @@ Khi khởi động lần đầu (`SEED_DEMO_DATA=true`) hệ thống tạo:
 
 ### Tạo chữ ký webhook (PowerShell)
 ```powershell
-$body = '{"gatewayTxId":"TX001","orderCode":"POXYXXXXXXXX","amount":48000}'
+$body = '{"gatewayTxId":"TX001","orderCode":"KIROXXXXXXXX","amount":48000}'
 $h = [System.Security.Cryptography.HMACSHA256]::new([Text.Encoding]::UTF8.GetBytes("dev-webhook-secret"))
 ($h.ComputeHash([Text.Encoding]::UTF8.GetBytes($body)) | ForEach-Object { $_.ToString("x2") }) -join ""
 ```

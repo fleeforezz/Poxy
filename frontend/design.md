@@ -1,9 +1,9 @@
-# Poxy — Design System (design.md)
+# Kiro — Design System (design.md)
 
-Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng cho cả dev và công cụ sinh UI (Stitch). Khi sinh UI, hãy luôn đính kèm file này cùng [screens.md](./screens.md).
+Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng cho cả dev và công cụ sinh UI. Khi sinh UI, hãy luôn đính kèm file này cùng [screens.md](./screens.md).
 
 ## 1. Tổng quan sản phẩm
-- **Poxy**: nền tảng thuê VPS giá rẻ cho **sinh viên** Việt Nam. Thanh toán trước bằng chuyển khoản QR (VietQR), VPS được cấp tự động.
+- **Kiro**: nền tảng thuê VPS giá rẻ cho **sinh viên** Việt Nam. Thanh toán trước bằng chuyển khoản QR (VietQR), VPS được cấp tự động.
 - **Người dùng chính:** sinh viên 18–24 tuổi, quen công nghệ ở mức cơ bản, nhạy cảm về giá, hay thao tác nhầm (khóa SSH, hỏng OS).
 - **Tính cách thương hiệu:** thân thiện, rõ ràng, đáng tin cậy, hơi "dev". Không màu mè, không thuật ngữ khó khi không cần.
 - **Ngôn ngữ giao diện:** Tiếng Việt (có dấu). Thuật ngữ kỹ thuật giữ nguyên tiếng Anh (VPS, IP, SSH, Console, RAM, CPU).
@@ -54,7 +54,10 @@ Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng 
 - Độ tương phản chữ/nền tối thiểu **WCAG AA (4.5:1)**.
 
 ## 4. Typography
-- **Font chữ:** `Inter` (UI), `JetBrains Mono` (IP, mật khẩu, lệnh SSH, mã đơn hàng, log).
+- **Font chữ:**
+  - **Display / Editorial Headings / Pricing / Quotes:** `Playfair Display` (class `.playfair-display` trong `src/styles/globals.css`, `font-optical-sizing: auto`).
+  - **UI & Body:** `Inter` (mặc định).
+  - **Kỹ thuật:** `JetBrains Mono` (IP, mật khẩu, lệnh SSH, mã đơn hàng, log).
 - Thang cỡ chữ (px / line-height / weight):
 
 | Style | Size / LH | Weight | Dùng cho |
@@ -135,11 +138,13 @@ Tài liệu này là **nguồn sự thật duy nhất** về giao diện. Dùng 
 - Định dạng: tiền `60.000 ₫` (dấu chấm ngăn cách, ký hiệu ₫ sau số); ngày `dd/MM/yyyy HH:mm` (múi giờ Asia/Ho_Chi_Minh); dung lượng `1,0 GB`.
 
 ## 8. Icon & hình ảnh
-- Bộ icon: **Lucide** (nét 1.5–2px, bo tròn). Logo: chữ "Poxy" + biểu tượng khối server cách điệu, màu `primary-500`.
-- Minh họa: phong cách phẳng, tối giản, tông tím–xanh; hero landing có mockup terminal/dashboard.
+- **Bộ icon:** **Lucide** (nét 1.5–2px, bo tròn).
+- **Logo & Favicon (`public/images/logos/`):** Sử dụng bộ SVG thiết kế (`16x16.svg`, `32x32.svg`, `64x64.svg`, `128x128.svg`) cho favicon (`index.html`), header (`PublicLayout`), sidebar (`DashboardLayout`) và trang đăng nhập (`LoginPage`).
+- **Header trang chủ:** Trong suốt hoàn toàn ở đầu trang (`/`) trên ảnh nền Hero, tự động chuyển sang thanh pill `.fuo-glass` khi cuộn (`window.scrollY > 40`).
 
-## 9. Chuyển động
-- Thời lượng 150–200ms, easing `ease-out`. Hiệu ứng: fade/slide nhẹ cho modal & toast, spinner cho trạng thái chờ. Tôn trọng `prefers-reduced-motion`.
+## 9. Chuyển động (Framer Motion)
+- Sử dụng **`framer-motion`** bọc toàn cục bởi `<MotionConfig reducedMotion="user">` trong `App.tsx` để tôn trọng `prefers-reduced-motion`.
+- Các primitive tái sử dụng đặt tại `src/components/ui/Motion.tsx` (`FadeIn`, `StaggerGrid`, `StaggerItem`, `EditorialPageHeader`), dùng easing `[0.22, 1, 0.36, 1]` cho chuyển trang, modal (`AnimatePresence`), toast, accordion FAQ và tab pill (`layoutId`).
 
 ## 10. Khả năng truy cập (A11y)
 - Điều hướng bàn phím đầy đủ, focus ring luôn hiển thị, `aria-label` cho nút chỉ có icon, badge luôn có chữ, modal bẫy focus, hình QR có `alt` và kèm thông tin chuyển khoản dạng chữ.
