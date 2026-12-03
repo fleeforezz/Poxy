@@ -298,7 +298,7 @@ function PlanCard({ plan, featured, soldOut }: { plan: PlanView; featured: boole
           <div>
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{plan.name}</h3>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="font-serif text-4xl tracking-tight text-slate-900 dark:text-white">
+              <span className="playfair-display text-4xl tracking-tight text-slate-900 dark:text-white">
                 {formatVnd(hasDiscount ? discounted : plan.priceMonthly)}
               </span>
               <span className="text-xs text-slate-400">/ tháng</span>
@@ -467,7 +467,7 @@ function ShowcaseVisual({ item }: { item: ShowcaseItem }) {
             <div className="mt-3.5 rounded-xl border border-white/10 bg-white/[0.04] p-3">
               <div className="flex items-baseline justify-between">
                 <span className="text-[11px] text-white/60">Tổng thanh toán (.edu.vn −20%)</span>
-                <span className="font-serif text-xl text-white">32.000 ₫</span>
+                <span className="playfair-display text-xl text-white">32.000 ₫</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {['Vietcombank', 'MB Bank', 'MoMo', 'ZaloPay'].map((bank) => (
@@ -531,7 +531,7 @@ function EditorialStatement() {
 
       <motion.p
         style={{ opacity }}
-        className="mx-auto mt-10 max-w-3xl text-center font-serif text-2xl leading-[1.35] tracking-tight text-slate-900 dark:text-white sm:text-4xl"
+        className="mx-auto mt-10 max-w-3xl text-center playfair-display text-2xl leading-[1.35] tracking-tight text-slate-900 dark:text-white sm:text-4xl"
       >
         Từ đồ án môn học đầu tiên đến hệ thống production thực thụ — Kiro mang đến hạ tầng Proxmox VE ổn định, minh
         bạch và vừa túi tiền cho mọi sinh viên công nghệ.
@@ -588,7 +588,7 @@ export function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
-            className="font-serif text-4xl leading-[1.1] tracking-tight text-white drop-shadow-sm sm:text-6xl md:text-[64px]"
+            className="playfair-display text-4xl leading-[1.1] tracking-tight text-white drop-shadow-sm sm:text-6xl md:text-[64px]"
           >
             Cloud VPS cho sinh viên
             <br />
@@ -659,7 +659,7 @@ export function LandingPage() {
           transition={{ duration: 0.5, ease: EASE_OUT }}
           className="mx-auto max-w-2xl text-center"
         >
-          <h2 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+          <h2 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
             Hạ tầng tối ưu cho sinh viên công nghệ
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
@@ -686,7 +686,7 @@ export function LandingPage() {
                   <item.icon className="h-3.5 w-3.5" />
                   {item.eyebrow}
                 </span>
-                <h3 className="mt-3 font-serif text-2xl leading-snug text-slate-900 dark:text-white sm:text-3xl">
+                <h3 className="mt-3 playfair-display text-2xl leading-snug text-slate-900 dark:text-white sm:text-3xl">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.desc}</p>
@@ -711,7 +711,7 @@ export function LandingPage() {
           transition={{ duration: 0.5, ease: EASE_OUT }}
           className="mx-auto max-w-2xl text-center"
         >
-          <h2 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+          <h2 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
             Được tin dùng bởi sinh viên các trường kỹ thuật
           </h2>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
@@ -784,7 +784,7 @@ export function LandingPage() {
               <div className="relative z-10 mt-6">
                 <p
                   className={cn(
-                    'line-clamp-3 font-serif text-lg leading-snug',
+                    'line-clamp-3 playfair-display text-lg leading-snug',
                     t.type === 'photo' ? 'text-white' : 'text-slate-800 dark:text-slate-100',
                   )}
                 >
@@ -834,7 +834,7 @@ export function LandingPage() {
               <span className="inline-block rounded-full bg-primary-500/12 px-3 py-1 text-xs font-semibold text-primary-600 dark:text-primary-400">
                 {selectedTestimonial.org}
               </span>
-              <p className="mt-5 font-serif text-2xl leading-relaxed text-slate-900 dark:text-white">
+              <p className="mt-5 playfair-display text-2xl leading-relaxed text-slate-900 dark:text-white">
                 “{selectedTestimonial.quote}”
               </p>
               <div className="mt-6 border-t border-border pt-4 dark:border-white/10">
@@ -856,7 +856,7 @@ export function LandingPage() {
           className="text-center"
         >
           <span className="text-xs font-bold uppercase tracking-widest text-primary-500">Bảng giá minh bạch</span>
-          <h2 className="mt-2 font-serif text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+          <h2 className="mt-2 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
             Chọn cấu hình phù hợp với túi tiền
           </h2>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
@@ -903,7 +903,7 @@ export function LandingPage() {
           transition={{ duration: 0.5, ease: EASE_OUT }}
           className="text-center"
         >
-          <h2 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+          <h2 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
             Một máy chủ, mọi bài toán thực tế
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-slate-400">
@@ -959,7 +959,7 @@ export function LandingPage() {
                   {activePersona.id === 'game' && <Gamepad2 className="h-3.5 w-3.5" />}
                   {activePersona.badge}
                 </span>
-                <h3 className="mt-4 font-serif text-2xl text-white sm:text-3xl">{activePersona.title}</h3>
+                <h3 className="mt-4 playfair-display text-2xl text-white sm:text-3xl">{activePersona.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/75">{activePersona.subtitle}</p>
                 <Link
                   to="/use-cases"
@@ -1037,7 +1037,7 @@ export function LandingPage() {
       {/* 7. FAQ with Smooth Framer Motion Accordion */}
       <section id="faq" className="mx-auto max-w-3xl px-4 pb-20">
         <div className="text-center">
-          <h2 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          <h2 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Câu hỏi thường gặp
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -1104,7 +1104,7 @@ export function LandingPage() {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/25 bg-primary-500/10 px-3.5 py-1 text-[11px] font-semibold text-primary-600 dark:border-white/15 dark:bg-white/10 dark:text-[#E0B452]">
               <Sparkles className="h-3.5 w-3.5" /> Khởi chạy tức thì
             </span>
-            <h2 className="mt-5 font-serif text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+            <h2 className="mt-5 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-5xl">
               Sẵn sàng có VPS đầu tiên cho kỳ học này?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">

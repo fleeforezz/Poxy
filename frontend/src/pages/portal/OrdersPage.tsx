@@ -104,7 +104,7 @@ export function OrdersPage() {
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08]">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">Đơn hàng của tôi</h1>
+            <h1 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">Đơn hàng của tôi</h1>
             <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
               {all.length} đơn hàng
             </span>
@@ -220,7 +220,7 @@ export function OrdersPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm theo mã đơn (#POXY...), tên gói hoặc hostname..."
+              placeholder="Tìm theo mã đơn (#KIRO...), tên gói hoặc hostname..."
               className="h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-xs outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>

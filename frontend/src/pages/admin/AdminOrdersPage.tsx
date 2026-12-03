@@ -154,7 +154,7 @@ export function AdminOrdersPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs text-slate-500">Kiro Admin / Quản trị giao dịch / Đơn hàng toàn hệ thống</p>
-          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-1 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">
             Quản lý Đơn hàng &amp; Đối soát VietQR
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -252,7 +252,7 @@ export function AdminOrdersPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm theo mã đơn (POXY...), hostname hoặc User ID..."
+              placeholder="Tìm theo mã đơn (KIRO...), hostname hoặc User ID..."
               className="h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-xs outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>

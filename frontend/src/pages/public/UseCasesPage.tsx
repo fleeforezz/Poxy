@@ -75,7 +75,7 @@ export function UseCasesPage() {
                   {u.badge}
                 </span>
               </div>
-              <h2 className="mt-4 font-serif text-2xl text-slate-900 dark:text-white">{u.title}</h2>
+              <h2 className="mt-4 playfair-display text-2xl text-slate-900 dark:text-white">{u.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{u.desc}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {u.tags.map((t) => (
@@ -109,7 +109,7 @@ export function UseCasesPage() {
         />
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="flex items-center gap-2 font-serif text-2xl text-slate-900 dark:text-white">
+            <h2 className="flex items-center gap-2 playfair-display text-2xl text-slate-900 dark:text-white">
               <Terminal className="h-5 w-5 text-primary-500 dark:text-[#E0B452]" /> Sẵn sàng khởi chạy project của bạn?
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

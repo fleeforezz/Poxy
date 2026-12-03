@@ -138,7 +138,7 @@ export function RegisterPage() {
             </span>
           </div>
 
-          <h1 className="mt-4 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">Bắt đầu với Kiro</h1>
+          <h1 className="mt-4 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">Bắt đầu với Kiro</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Khởi tạo máy chủ Cloud VPS chỉ trong 1 phút. Hoàn toàn tự động, thanh toán VietQR không cần thẻ tín dụng.
           </p>

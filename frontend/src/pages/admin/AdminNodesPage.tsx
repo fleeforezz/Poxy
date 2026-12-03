@@ -147,7 +147,7 @@ export function AdminNodesPage() {
   // Create node form state
   const [name, setName] = useState('pve');
   const [apiBaseUrl, setApiBaseUrl] = useState('https://proxmox.fleeforezz.casa/api2/json');
-  const [tokenId, setTokenId] = useState('poxy-api@pve!backend');
+  const [tokenId, setTokenId] = useState('kiro-api@pve!backend');
   const [tokenSecret, setTokenSecret] = useState('');
   const [consolePassword, setConsolePassword] = useState('');
   const [defaultStorage, setDefaultStorage] = useState('local-lvm');
@@ -273,7 +273,7 @@ export function AdminNodesPage() {
               ● {activeNodes}/{totalNodes} Nodes Active
             </span>
           </div>
-          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-1 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">
             Cụm Máy chủ Proxmox VE (Compute Nodes)
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -626,7 +626,7 @@ export function AdminNodesPage() {
                   required
                   value={tokenId}
                   onChange={(e) => setTokenId(e.target.value)}
-                  placeholder="poxy-api@pve!backend"
+                  placeholder="kiro-api@pve!backend"
                   className="mt-1 h-9 w-full rounded-lg border border-border bg-app px-3 font-mono text-xs"
                 />
               </div>
@@ -647,7 +647,7 @@ export function AdminNodesPage() {
                   type="password"
                   value={consolePassword}
                   onChange={(e) => setConsolePassword(e.target.value)}
-                  placeholder="Mật khẩu user poxy-api@pve"
+                  placeholder="Mật khẩu user kiro-api@pve"
                   className="mt-1 h-9 w-full rounded-lg border border-border bg-app px-3 text-sm"
                 />
               </div>

@@ -64,7 +64,7 @@ export function GuidePage() {
               </span>
               <span className="font-mono text-xs font-bold text-slate-400">BƯỚC {s.step}</span>
             </div>
-            <h2 className="mt-4 font-serif text-xl text-slate-900 dark:text-white">{s.title}</h2>
+            <h2 className="mt-4 playfair-display text-xl text-slate-900 dark:text-white">{s.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{s.desc}</p>
           </StaggerItem>
         ))}
@@ -73,7 +73,7 @@ export function GuidePage() {
       {/* SSH & Console Guides */}
       <FadeIn className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08]">
-          <h2 className="flex items-center gap-2 font-serif text-xl text-slate-900 dark:text-white">
+          <h2 className="flex items-center gap-2 playfair-display text-xl text-slate-900 dark:text-white">
             <KeyRound className="h-5 w-5 text-primary-500 dark:text-[#E0B452]" /> Kết nối SSH vào VPS
           </h2>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
@@ -92,7 +92,7 @@ ssh-keygen -t ed25519 -C "sv@kiro"`}
         </div>
 
         <div className="rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08]">
-          <h2 className="flex items-center gap-2 font-serif text-xl text-slate-900 dark:text-white">
+          <h2 className="flex items-center gap-2 playfair-display text-xl text-slate-900 dark:text-white">
             <LifeBuoy className="h-5 w-5 text-emerald-500" /> Cứu hộ khi lỗi mạng / quên mật khẩu
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">

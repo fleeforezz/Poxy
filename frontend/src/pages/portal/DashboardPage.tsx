@@ -61,7 +61,7 @@ export function DashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+            <h1 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">
               Xin chào, {user?.fullName} 👋
             </h1>
             {user?.studentVerified && (
@@ -94,7 +94,7 @@ export function DashboardPage() {
               <Server className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 font-serif text-3xl text-slate-900 dark:text-white">{runningCount}</p>
+          <p className="mt-2 playfair-display text-3xl text-slate-900 dark:text-white">{runningCount}</p>
           <p className="mt-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             ● {vpsList?.length ? 'Hoạt động ổn định' : 'Chưa có máy chủ'}
           </p>
@@ -107,7 +107,7 @@ export function DashboardPage() {
               <Clock className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 font-serif text-3xl text-slate-900 dark:text-white">{expiringVps.length}</p>
+          <p className="mt-2 playfair-display text-3xl text-slate-900 dark:text-white">{expiringVps.length}</p>
           <p className="mt-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
             {expiringVps.length > 0 ? 'Cần gia hạn sớm' : 'Tất cả còn hạn dài'}
           </p>

@@ -28,7 +28,7 @@ export function VpsConsole({ vpsId, running }: VpsConsoleProps) {
   const [state, setState] = useState<ConnState>('idle');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const storageKey = `poxy_console_buf_${vpsId}`;
+  const storageKey = `kiro_console_buf_${vpsId}`;
 
   const cleanup = useCallback(() => {
     if (reconnectRef.current !== null) {

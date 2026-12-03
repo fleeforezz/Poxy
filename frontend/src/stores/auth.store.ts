@@ -9,7 +9,7 @@ interface AuthState {
   logout: () => void;
 }
 
-const STORAGE_KEY = 'poxy_auth';
+const STORAGE_KEY = 'kiro_auth';
 
 function loadInitial(): { accessToken: string | null; user: UserInfo | null } {
   try {

@@ -32,7 +32,7 @@ function applyTheme(theme: ThemeMode): boolean {
 }
 
 const initialTheme: ThemeMode = (() => {
-  const saved = localStorage.getItem('poxy_theme');
+  const saved = localStorage.getItem('kiro_theme');
   if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
   return 'system';
 })();
@@ -44,14 +44,14 @@ export const useUiStore = create<UiState>((set) => ({
   dark: initialDark,
   toasts: [],
   setTheme: (theme) => {
-    localStorage.setItem('poxy_theme', theme);
+    localStorage.setItem('kiro_theme', theme);
     const dark = applyTheme(theme);
     set({ theme, dark });
   },
   toggleDark: () =>
     set((s) => {
       const next: ThemeMode = s.dark ? 'light' : 'dark';
-      localStorage.setItem('poxy_theme', next);
+      localStorage.setItem('kiro_theme', next);
       const dark = applyTheme(next);
       return { theme: next, dark };
     }),

@@ -459,7 +459,7 @@ export function AdminNodeDetailPage() {
               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-500/15 text-primary-500">
                 <Server className="h-5 w-5" />
               </span>
-              <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">{node.name}</h1>
+              <h1 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">{node.name}</h1>
               {!node.active ? (
                 <span
                   title="Node đang bảo trì"

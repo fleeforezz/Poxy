@@ -198,7 +198,7 @@ export function ProfilePage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs text-slate-500">Kiro / Tài khoản &amp; Cài đặt / Hồ sơ cá nhân</p>
-          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-1 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">
             Hồ sơ cá nhân &amp; Cài đặt
           </h1>
           <p className="mt-1 text-sm text-slate-500">

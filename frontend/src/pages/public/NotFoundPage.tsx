@@ -21,8 +21,8 @@ export function NotFoundPage() {
           <SearchX className="h-10 w-10" />
         </div>
 
-        <p className="mt-4 font-serif text-5xl tracking-tight text-slate-300 dark:text-slate-700">404</p>
-        <h1 className="mt-2 font-serif text-2xl text-slate-900 dark:text-white">Không tìm thấy trang yêu cầu</h1>
+        <p className="mt-4 playfair-display text-5xl tracking-tight text-slate-300 dark:text-slate-700">404</p>
+        <h1 className="mt-2 playfair-display text-2xl text-slate-900 dark:text-white">Không tìm thấy trang yêu cầu</h1>
         <p className="mt-2 text-sm text-slate-500">
           Đường dẫn có thể đã bị thay đổi, nhập sai hoặc tài nguyên bạn đang tìm không còn tồn tại trên hệ thống.
         </p>

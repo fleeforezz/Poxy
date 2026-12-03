@@ -64,7 +64,7 @@ function RevenueChart({ points }: { points: DayPoint[] }) {
       )}
       <svg viewBox={`0 0 ${w} ${h}`} className="h-52 w-full overflow-visible">
         <defs>
-          <linearGradient id="poxyRevFill" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="kiroRevFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#A16207" stopOpacity="0.25" />
             <stop offset="100%" stopColor="#A16207" stopOpacity="0" />
           </linearGradient>
@@ -73,7 +73,7 @@ function RevenueChart({ points }: { points: DayPoint[] }) {
           const y = h - padY - ratio * (h - padY * 2);
           return <line key={ratio} x1={padX} x2={w - padX} y1={y} y2={y} stroke="currentColor" className="text-border" strokeDasharray="3 3" />;
         })}
-        {areaPath && <path d={areaPath} fill="url(#poxyRevFill)" />}
+        {areaPath && <path d={areaPath} fill="url(#kiroRevFill)" />}
         {cntPath && (
           <path d={cntPath} fill="none" stroke="#D4A017" strokeWidth="1.75" strokeDasharray="4 4" />
         )}
@@ -212,7 +212,7 @@ export function AdminDashboardPage() {
               ● {nodes?.filter((n) => n.active).length ?? 0} Node hoạt động
             </span>
           </div>
-          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-1 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">
             Tổng quan điều hành
           </h1>
           <p className="mt-1 text-sm text-slate-500">

@@ -131,7 +131,7 @@ export function VpsDetailPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-serif text-3xl tracking-tight text-primary-600 dark:text-[#E0B452]">{vps.hostname}</h1>
+            <h1 className="playfair-display text-3xl tracking-tight text-primary-600 dark:text-[#E0B452]">{vps.hostname}</h1>
             <StatusBadge status={vps.status} />
           </div>
           <p className="mt-1.5 font-mono text-xs text-slate-500">

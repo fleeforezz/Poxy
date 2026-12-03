@@ -53,7 +53,7 @@ export function ConfirmModal({
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div className="flex-1">
-                <h3 className="font-serif text-lg text-slate-900 dark:text-white">{title}</h3>
+                <h3 className="playfair-display text-lg text-slate-900 dark:text-white">{title}</h3>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{description}</p>
               </div>
             </div>

@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.poxy</groupId>
-    <artifactId>poxy-backend</artifactId>
+    <groupId>com.kiro</groupId>
+    <artifactId>kiro-backend</artifactId>
     <version>0.1.0</version>
-    <name>poxy-backend</name>
+    <name>kiro-backend</name>
     <description>Student VPS rental platform backend</description>
 
     <properties>

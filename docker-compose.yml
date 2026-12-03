@@ -1,21 +1,21 @@
 services:
   postgres:
     image: postgres:16
-    container_name: poxy-postgres
+    container_name: kiro-postgres
     environment:
-      POSTGRES_DB: poxy
-      POSTGRES_USER: poxy
-      POSTGRES_PASSWORD: poxy
+      POSTGRES_DB: kiro
+      POSTGRES_USER: kiro
+      POSTGRES_PASSWORD: kiro
     ports:
       - "5432:5432"
     volumes:
-      - poxy-pgdata:/var/lib/postgresql/data
+      - kiro-pgdata:/var/lib/postgresql/data
 
   redis:
     image: redis:7
-    container_name: poxy-redis
+    container_name: kiro-redis
     ports:
       - "6379:6379"
 
 volumes:
-  poxy-pgdata:
+  kiro-pgdata:

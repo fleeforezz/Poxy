@@ -108,7 +108,7 @@ export function VpsRenewPage() {
                 <p className="text-[11px] font-bold uppercase tracking-wider text-primary-500">
                   Dịch vụ {vps.status}
                 </p>
-                <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+                <h1 className="mt-1 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">
                   Gia hạn máy chủ <span className="text-primary-500">{vps.hostname}</span>
                 </h1>
               </div>

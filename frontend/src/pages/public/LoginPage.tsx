@@ -55,7 +55,7 @@ export function LoginPage() {
           <img src="/images/logos/64x64.svg" alt="Kiro logo" className="h-9 w-9 rounded-xl object-cover shadow-sm" />
           <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">Kiro</span>
         </div>
-        <h1 className="font-serif text-3xl text-slate-900 dark:text-white">Đăng nhập</h1>
+        <h1 className="playfair-display text-3xl text-slate-900 dark:text-white">Đăng nhập</h1>
         <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">Quản lý VPS và đơn hàng của bạn.</p>
 
         {serverError && (

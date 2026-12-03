@@ -45,6 +45,12 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
   }
+
+  .playfair-display {
+    font-family: 'Playfair Display', serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+  }
 }
 
 @layer components {

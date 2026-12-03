@@ -505,7 +505,7 @@ export function PublicLayout() {
 
         {/* Oversized Editorial Wordmark (Kero-inspired) */}
         <div aria-hidden="true" className="relative z-10 mx-auto max-w-6xl select-none overflow-hidden px-4 pt-2">
-          <p className="text-center font-serif text-[clamp(4.5rem,18vw,13rem)] leading-[0.82] tracking-tight text-slate-900/[0.06] dark:text-white/[0.06]">
+          <p className="text-center playfair-display text-[clamp(4.5rem,18vw,13rem)] leading-[0.82] tracking-tight text-slate-900/[0.06] dark:text-white/[0.06]">
             Kiro
           </p>
         </div>

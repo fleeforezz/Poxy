@@ -95,7 +95,7 @@ export function EditorialPageHeader({
     >
       <div className={cn(centered && 'mx-auto max-w-2xl')}>
         {eyebrow && <div className="mb-2">{eyebrow}</div>}
-        <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           {title}
         </h1>
         {subtitle && (

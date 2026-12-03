@@ -81,7 +81,7 @@ function PlanGridCard({
           <div>
             <h3 className="text-sm font-semibold">{plan.name}</h3>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="font-serif text-4xl tracking-tight text-slate-900 dark:text-white">
+              <span className="playfair-display text-4xl tracking-tight text-slate-900 dark:text-white">
                 {formatVnd(displayPrice)}
               </span>
               <span className="text-xs text-slate-400">/ {months === 1 ? 'tháng' : '3 tháng'}</span>
@@ -193,7 +193,7 @@ export function PricingPage() {
       {/* Header */}
       <FadeIn className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white md:text-5xl">
+          <h1 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white md:text-5xl">
             Bảng giá VPS Sinh Viên — <span className="text-primary-600 dark:text-[#E0B452]">Minh bạch &amp; Tiết kiệm</span>
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
@@ -567,7 +567,7 @@ export function PricingPage() {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/20 bg-primary-500/10 px-3 py-1 text-[11px] font-semibold text-primary-600 dark:border-white/15 dark:bg-white/10 dark:text-[#E0B452]">
             <Sparkles className="h-3.5 w-3.5" /> Dành riêng cho sinh viên Việt Nam
           </span>
-          <h2 className="mt-3 font-serif text-2xl text-slate-900 dark:text-white md:text-3xl">
+          <h2 className="mt-3 playfair-display text-2xl text-slate-900 dark:text-white md:text-3xl">
             Sẵn sàng khởi tạo Cloud VPS đầu tiên của bạn?
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">

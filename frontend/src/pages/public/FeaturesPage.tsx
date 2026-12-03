@@ -102,7 +102,7 @@ export function FeaturesPage() {
                 {f.tag}
               </span>
             </div>
-            <h2 className="mt-4 font-serif text-xl leading-snug text-slate-900 dark:text-white">{f.title}</h2>
+            <h2 className="mt-4 playfair-display text-xl leading-snug text-slate-900 dark:text-white">{f.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.desc}</p>
           </StaggerItem>
         ))}
@@ -112,7 +112,7 @@ export function FeaturesPage() {
       <FadeIn className="rounded-3xl border border-border bg-surface p-6 dark:border-white/[0.08] md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 font-serif text-2xl text-slate-900 dark:text-white">
+            <h2 className="flex items-center gap-2 playfair-display text-2xl text-slate-900 dark:text-white">
               <Cpu className="h-5 w-5 text-primary-500 dark:text-[#E0B452]" /> Hai dòng máy chủ tối ưu chi phí
             </h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -130,7 +130,7 @@ export function FeaturesPage() {
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-primary-500/25 bg-app p-6 dark:border-white/10">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif text-lg text-primary-600 dark:text-[#E0B452]">VPS KVM Dedicated IPv4</h3>
+              <h3 className="playfair-display text-lg text-primary-600 dark:text-[#E0B452]">VPS KVM Dedicated IPv4</h3>
               <ShieldCheck className="h-5 w-5 text-primary-500 dark:text-[#E0B452]" />
             </div>
             <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -142,7 +142,7 @@ export function FeaturesPage() {
 
           <div className="rounded-2xl border border-amber-500/25 bg-app p-6 dark:border-white/10">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif text-lg text-amber-600 dark:text-amber-400">VPS NAT Siêu Rẻ</h3>
+              <h3 className="playfair-display text-lg text-amber-600 dark:text-amber-400">VPS NAT Siêu Rẻ</h3>
               <Zap className="h-5 w-5 text-amber-500" />
             </div>
             <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">

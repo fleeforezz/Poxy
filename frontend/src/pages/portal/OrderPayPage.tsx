@@ -71,7 +71,7 @@ export function OrderPayPage() {
               Cổng thanh toán tự động VietQR 24/7
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2.5">
-              <h1 className="font-serif text-3xl tracking-tight text-slate-900 dark:text-white">Thanh toán đơn hàng</h1>
+              <h1 className="playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">Thanh toán đơn hàng</h1>
               <span className="rounded-full bg-primary-50 px-3 py-0.5 font-mono text-xs font-semibold text-primary-600 dark:bg-primary-500/15 dark:text-primary-400">
                 #{order.orderCode}
               </span>

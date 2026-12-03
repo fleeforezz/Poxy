@@ -135,7 +135,7 @@ export function AdminPaymentsPage() {
             <span>Kiro Admin / Quản trị giao dịch / Giao dịch thanh toán &amp; Webhook</span>
             <code className="rounded bg-app px-1.5 py-0.5 font-mono text-[11px]">/admin/payments</code>
           </div>
-          <h1 className="mt-1 font-serif text-3xl tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-1 playfair-display text-3xl tracking-tight text-slate-900 dark:text-white">
             Giao dịch thanh toán &amp; Lịch sử Webhook
           </h1>
           <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
@@ -221,7 +221,7 @@ export function AdminPaymentsPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm theo mã GD cổng, mã đơn POXY..., nhà cung cấp..."
+              placeholder="Tìm theo mã GD cổng, mã đơn KIRO..., nhà cung cấp..."
               className="h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-xs outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
